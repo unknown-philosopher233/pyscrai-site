@@ -1,0 +1,719 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1252" width="1600" height="1252" role="img" aria-labelledby="prism-title prism-desc">
+  <title id="prism-title">PyScrAi Scenario Prism — Eight-Dimension Compositional Ontology</title>
+  <desc id="prism-desc">A descriptive diagram showing reusable Library assets pinned into an authored PyScrAi Scenario entering the Scenario Prism and refracting across eight nonexclusive compositional dimensions: Simulation Emphasis, Operational Scale, Granularity, World Representation, World Progression, Situations and Initiative, Epistemic Access, and Adjudicative Spectrum. A Canonical Commit and Evidence panel highlights the versioned CAS and replayable journal path. Below, Orthogonal Runtime Axes (Execution Foundation, Scheduling Strategy including planned event-driven simulated time, Commitment Authority, Seat Perspectives and Controllers, and Out-of-World Surfaces), the Situations four-part Authored-to-Generated matrix with guardrails, and the Catalyst zoom live session shift appear with a bidirectional link between Situations and Catalysts.</desc>
+  <defs>
+    <style>
+      .font-sans { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 25px; font-weight: 800; fill: #DCE6EA; letter-spacing: 0.04em; }
+      .subtitle { font-size: 13px; font-weight: 500; fill: #9CAEB8; }
+      .badge-text { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+      .sec-label { font-size: 10.5px; font-weight: 700; fill: #9CAEB8; letter-spacing: 0.08em; text-transform: uppercase; }
+      .card-title { font-size: 14.5px; font-weight: 700; fill: #DCE6EA; }
+      .card-sub { font-size: 11.5px; font-weight: 500; fill: #9CAEB8; }
+      .pill-text { font-size: 10.5px; font-weight: 600; }
+      .anchor-text { font-size: 9.5px; font-weight: 500; fill: #9CAEB8; }
+      .layer-title { font-size: 12px; font-weight: 700; fill: #DCE6EA; }
+      .layer-sub { font-size: 10px; font-weight: 500; fill: #9CAEB8; }
+      .matrix-head { font-size: 9.5px; font-weight: 700; fill: #A0C5F6; letter-spacing: 0.06em; text-transform: uppercase; }
+      .matrix-part { font-size: 10.5px; font-weight: 700; fill: #DCE6EA; }
+      .matrix-cell { font-size: 10px; font-weight: 500; fill: #C3D0D6; }
+      .footer-text { font-size: 11.5px; font-weight: 500; fill: #C3D0D6; }
+      .footer-strong { font-size: 11.5px; font-weight: 700; fill: #DCE6EA; }
+    </style>
+
+    <!-- Subtle canvas dot grid -->
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#3D5561" opacity="0.52"/>
+    </pattern>
+
+    <!-- Soft shadows -->
+    <filter id="card-shadow" x="-5%" y="-10%" width="110%" height="124%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.055"/>
+    </filter>
+    <filter id="prism-shadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.16"/>
+    </filter>
+    <filter id="beam-glow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Incident beam -->
+    <linearGradient id="incident-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C3D0D6" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#9CAEB8" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#30434D" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <!-- Prism glass faces -->
+    <linearGradient id="prism-front" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#19232B" stop-opacity="0.95"/>
+      <stop offset="48%" stop-color="#213143" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#213143" stop-opacity="0.84"/>
+    </linearGradient>
+    <linearGradient id="prism-side" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D5561" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#7A8F9A" stop-opacity="0.66"/>
+    </linearGradient>
+    <linearGradient id="prism-inner" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#19232B" stop-opacity="0.88"/>
+      <stop offset="48%" stop-color="#272F43" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#2F2F38" stop-opacity="0.62"/>
+    </linearGradient>
+
+    <!-- Spectral ribbon gradients (D1..D8) -->
+    <linearGradient id="grad-d1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8E84F5" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#8E84F5" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="grad-d2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7EB8C4" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#7EB8C4" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="grad-d3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#40C4B5" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#40C4B5" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="grad-d4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E4B46C" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#E4B46C" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="grad-d5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#72C6A0" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#72C6A0" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="grad-d6" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5B9BF0" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#5B9BF0" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="grad-d7" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B28CF7" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#B28CF7" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="grad-d8" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4899A" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#D4899A" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <!-- Spectrum bars -->
+    <linearGradient id="gran-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E363C"/>
+      <stop offset="50%" stop-color="#225856"/>
+      <stop offset="100%" stop-color="#225856"/>
+    </linearGradient>
+    <linearGradient id="spec-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2F2F38"/>
+      <stop offset="35%" stop-color="#5A424C"/>
+      <stop offset="70%" stop-color="#5A424C"/>
+      <stop offset="100%" stop-color="#5A424C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer frame & dot-grid background -->
+  <rect x="10" y="10" width="1580" height="1232" rx="18" fill="#141C23" stroke="#3D5561" stroke-width="1.5"/>
+  <rect x="22" y="22" width="1556" height="1208" rx="12" fill="url(#dot-grid)"/>
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- HEADER                                                             -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <g transform="translate(36, 32)">
+    <rect x="0" y="0" width="6" height="50" rx="3" fill="#DCE6EA"/>
+    <text x="18" y="23" class="font-sans title">THE SCENARIO PRISM</text>
+    <text x="18" y="43" class="font-sans subtitle">Eight nonexclusive compositional dimensions refracting an authored Scenario inside PyScrAi’s single canonical Runtime</text>
+
+    <!-- Status Legend -->
+    <g transform="translate(966, 10)">
+      <rect x="0" y="0" width="256" height="32" rx="8" fill="#19232B" stroke="#3D5561" stroke-width="1"/>
+      <rect x="12" y="7" width="38" height="18" rx="9" fill="#272F43" stroke="#8E84F5" stroke-width="1.2"/>
+      <text x="54" y="20" class="font-sans" font-size="9.5" font-weight="600" fill="#C3D0D6">Works today</text>
+      <line x1="112" y1="6" x2="112" y2="26" stroke="#30434D" stroke-width="1"/>
+      <rect x="124" y="7" width="38" height="18" rx="9" fill="#213143" stroke="#5B9BF0" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <text x="170" y="20" class="font-sans" font-size="10.5" font-weight="600" fill="#C3D0D6">Planned</text>
+    </g>
+
+    <!-- Guiding principle badge -->
+    <g transform="translate(1238, 2)">
+      <rect x="0" y="0" width="290" height="46" rx="10" fill="#1E363C"/>
+      <text x="145" y="18" text-anchor="middle" class="font-sans badge-text" fill="#90DDD4">GUIDING PRINCIPLE · INV-01</text>
+      <text x="145" y="35" text-anchor="middle" class="font-sans" font-size="12" font-weight="600" fill="#DCE6EA">Composition of capabilities, not class</text>
+    </g>
+  </g>
+  <line x1="36" y1="96" x2="1564" y2="96" stroke="#30434D" stroke-width="1.5"/>
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- UPPER MAIN BAND (y=114..878)                                       -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+
+  <!-- A. LEFT COLUMN: LIBRARY STRIP + AUTHORED SCENARIO -->
+  <g transform="translate(36, 114)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="320" height="74" rx="12" fill="#19232B" stroke="#2C496D" stroke-width="1.4"/>
+    <rect x="0" y="0" width="320" height="24" rx="12" fill="#213143"/>
+    <rect x="0" y="12" width="320" height="12" fill="#213143"/>
+    <text x="14" y="16" class="font-sans badge-text" fill="#5B9BF0">LIBRARY ASSETS · REUSABLE · INV-02</text>
+    <g transform="translate(14, 34)">
+      <rect x="0" y="0" width="54" height="24" rx="6" fill="#141C23" stroke="#3D5561"/>
+      <text x="27" y="16" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#C3D0D6">Prefabs</text>
+      <rect x="59" y="0" width="56" height="24" rx="6" fill="#141C23" stroke="#3D5561"/>
+      <text x="87" y="16" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#C3D0D6">Prompts</text>
+      <rect x="120" y="0" width="44" height="24" rx="6" fill="#141C23" stroke="#3D5561"/>
+      <text x="142" y="16" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#C3D0D6">Packs</text>
+      <rect x="169" y="0" width="50" height="24" rx="6" fill="#141C23" stroke="#3D5561"/>
+      <text x="194" y="16" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#C3D0D6">Presets</text>
+      <rect x="224" y="0" width="68" height="24" rx="6" fill="#213143" stroke="#2C496D" stroke-dasharray="3 2"/>
+      <text x="258" y="16" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#A0C5F6">Templates*</text>
+    </g>
+  </g>
+  <!-- Connector arrow Library -> Scenario -->
+  <line x1="196" y1="188" x2="196" y2="199" stroke="#9CAEB8" stroke-width="1.6"/>
+  <polygon points="191,197 201,197 196,204" fill="#9CAEB8"/>
+  <text x="207" y="199" class="font-mono" font-size="8.5" fill="#9CAEB8">versioned pin</text>
+
+  <!-- Authored Scenario Card (y=204..878, h=674) -->
+  <g transform="translate(36, 204)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="320" height="674" rx="14" fill="#19232B" stroke="#3D5561" stroke-width="1.5"/>
+    <rect x="0" y="0" width="320" height="54" rx="14" fill="#1E363C"/>
+    <rect x="0" y="40" width="320" height="14" fill="#1E363C"/>
+    <text x="16" y="21" class="font-sans badge-text" fill="#90DDD4">UNIFIED INPUT · SCENARIO MANIFEST</text>
+    <text x="16" y="41" class="font-sans" font-size="15.5" font-weight="700" fill="#DCE6EA">Authored Scenario</text>
+
+    <!-- 7 Input Layer Boxes (w=292, h=76, gap=9) -->
+    <g transform="translate(14, 66)">
+      <!-- 1. Entities, Prompts & Memory -->
+      <rect x="0" y="0" width="292" height="76" rx="8" fill="#141C23" stroke="#30434D"/>
+      <circle cx="15" cy="24" r="5" fill="#8E84F5"/>
+      <text x="27" y="28" class="font-sans layer-title">Entities, Prompts &amp; Memory</text>
+      <text x="27" y="46" class="font-mono anchor-text">actor · object · polity · persona_v1</text>
+      <text x="27" y="61" class="font-mono anchor-text">behavioral prompts · episodic memory</text>
+
+      <!-- 2. Locations, Groups & Edges -->
+      <rect x="0" y="85" width="292" height="76" rx="8" fill="#141C23" stroke="#30434D"/>
+      <circle cx="15" cy="109" r="5" fill="#7EB8C4"/>
+      <text x="27" y="113" class="font-sans layer-title">Locations, Groups &amp; Edges</text>
+      <text x="27" y="131" class="font-mono anchor-text">locations[] · ScenarioGroup · edges</text>
+      <text x="27" y="146" class="font-mono anchor-text">member_of · reports_to · on_behalf_of</text>
+
+      <!-- 3. Operations & Primitives -->
+      <rect x="0" y="170" width="292" height="76" rx="8" fill="#141C23" stroke="#30434D"/>
+      <circle cx="15" cy="194" r="5" fill="#72C6A0"/>
+      <text x="27" y="198" class="font-sans layer-title">Operations &amp; Primitives</text>
+      <text x="27" y="216" class="font-mono anchor-text">11 primitives · authored ops · readiness</text>
+      <text x="27" y="231" class="font-mono anchor-text">alias · action · spine packs</text>
+
+      <!-- 4. Systems, Logic Mesh & Clock -->
+      <rect x="0" y="255" width="292" height="76" rx="8" fill="#141C23" stroke="#30434D"/>
+      <circle cx="15" cy="279" r="5" fill="#E4B46C"/>
+      <text x="27" y="283" class="font-sans layer-title">Systems, Logic Mesh &amp; Clock</text>
+      <text x="27" y="301" class="font-mono anchor-text">state · floor · phase · rules · events</text>
+      <text x="27" y="316" class="font-mono anchor-text">prompt layers · temporal_policy · clock</text>
+
+      <!-- 5. Situations -->
+      <rect x="0" y="340" width="292" height="76" rx="8" fill="#213143" stroke="#5B9BF0" stroke-width="1.4"/>
+      <circle cx="15" cy="364" r="5" fill="#5B9BF0"/>
+      <text x="27" y="368" class="font-sans layer-title" fill="#A0C5F6">Situations</text>
+      <rect x="210" y="352" width="70" height="17" rx="8.5" fill="#213143" stroke="#5B9BF0" stroke-width="1"/>
+      <text x="245" y="364" text-anchor="middle" class="font-sans" font-size="8.2" font-weight="700" fill="#5B9BF0" letter-spacing="0.04em">BUILT</text>
+      <text x="27" y="386" class="font-mono anchor-text" fill="#A0C5F6">extensions.situations · urgency · holds</text>
+      <text x="27" y="401" class="font-mono anchor-text" fill="#A0C5F6">deadlines · choices · ops · free text</text>
+
+      <!-- 6. Roles, Controllers & Scope -->
+      <rect x="0" y="425" width="292" height="76" rx="8" fill="#141C23" stroke="#30434D"/>
+      <circle cx="15" cy="449" r="5" fill="#B28CF7"/>
+      <text x="27" y="453" class="font-sans layer-title">Roles, Controllers &amp; Scope</text>
+      <text x="27" y="471" class="font-mono anchor-text">actor · director · observer · grants</text>
+      <text x="27" y="486" class="font-mono anchor-text">human/model · visible_state · briefings</text>
+
+      <!-- 7. Consequence & Authority -->
+      <rect x="0" y="510" width="292" height="76" rx="8" fill="#141C23" stroke="#30434D"/>
+      <circle cx="15" cy="534" r="5" fill="#D4899A"/>
+      <text x="27" y="538" class="font-sans layer-title">Consequence &amp; Authority</text>
+      <text x="27" y="556" class="font-mono anchor-text">consequence_spectrum · authority_policy</text>
+      <text x="27" y="571" class="font-mono anchor-text">continuity · narration · situation caps</text>
+    </g>
+    <text x="16" y="661" class="font-sans" font-size="9" fill="#7A8F9A">*Templates planned</text>
+  </g>
+
+  <!-- B. CENTER OPTICAL ZONE (x=356..760) -->
+  <!-- Subtle top runtime label -->
+  <text x="530" y="268" text-anchor="middle" class="font-sans sec-label" fill="#C3D0D6">ONE CANONICAL RUNTIME</text>
+  <text x="530" y="285" text-anchor="middle" class="font-sans layer-sub">No genre classes or domain pipelines</text>
+
+  <!-- Incident beam (x=356 to prism left face ~465/452, centered on y=496) -->
+  <g filter="url(#beam-glow)">
+    <polygon points="356,480 465,480 452,512 356,512" fill="url(#incident-beam)"/>
+    <line x1="356" y1="487" x2="462" y2="487" stroke="#19232B" stroke-width="1.3" opacity="0.72"/>
+    <line x1="356" y1="496" x2="458" y2="496" stroke="#213143" stroke-width="1.7" opacity="0.90"/>
+    <line x1="356" y1="505" x2="454" y2="505" stroke="#141C23" stroke-width="1.3" opacity="0.72"/>
+  </g>
+  <text x="404" y="468" text-anchor="middle" class="font-sans sec-label">SINGLE INPUT</text>
+
+  <!-- 8 Spectral Ribbons (right face exit points -> D1..D8 midpoints at x=760) -->
+  <g>
+    <!-- D1: (568, 416) -> (760, 156.5) -->
+    <path d="M 564,406 C 650,406 678,144 760,144 L 760,169 C 686,169 658,426 572,426 Z" fill="url(#grad-d1)"/>
+    <path d="M 568,416 C 654,416 682,156.5 760,156.5" fill="none" stroke="#8E84F5" stroke-width="2.2" opacity="0.88"/>
+
+    <!-- D2: (577, 438) -> (760, 253.5) -->
+    <path d="M 573,428 C 652,428 680,241 760,241 L 760,266 C 688,266 660,448 581,448 Z" fill="url(#grad-d2)"/>
+    <path d="M 577,438 C 656,438 684,253.5 760,253.5" fill="none" stroke="#7EB8C4" stroke-width="2.2" opacity="0.88"/>
+
+    <!-- D3: (587, 460) -> (760, 350.5) -->
+    <path d="M 582,450 C 655,450 682,338 760,338 L 760,363 C 690,363 663,470 591,470 Z" fill="url(#grad-d3)"/>
+    <path d="M 587,460 C 659,460 686,350.5 760,350.5" fill="none" stroke="#40C4B5" stroke-width="2.2" opacity="0.88"/>
+
+    <!-- D4: (596, 482) -> (760, 447.5) -->
+    <path d="M 592,472 C 660,472 688,435 760,435 L 760,460 C 694,460 666,492 600,492 Z" fill="url(#grad-d4)"/>
+    <path d="M 596,482 C 663,482 691,447.5 760,447.5" fill="none" stroke="#E4B46C" stroke-width="2.2" opacity="0.88"/>
+
+    <!-- D5: (605, 504) -> (760, 544.5) -->
+    <path d="M 601,494 C 666,494 692,532 760,532 L 760,557 C 696,557 670,514 609,514 Z" fill="url(#grad-d5)"/>
+    <path d="M 605,504 C 668,504 694,544.5 760,544.5" fill="none" stroke="#72C6A0" stroke-width="2.2" opacity="0.88"/>
+
+    <!-- D6: (615, 526) -> (760, 641.5) -->
+    <path d="M 610,516 C 674,516 696,629 760,629 L 760,654 C 700,654 678,536 619,536 Z" fill="url(#grad-d6)"/>
+    <path d="M 615,526 C 676,526 698,641.5 760,641.5" fill="none" stroke="#5B9BF0" stroke-width="2.4" opacity="0.92"/>
+
+    <!-- D7: (624, 548) -> (760, 738.5) -->
+    <path d="M 619,538 C 685,538 701,726 760,726 L 760,751 C 706,751 690,558 628,558 Z" fill="url(#grad-d7)"/>
+    <path d="M 624,548 C 688,548 703,738.5 760,738.5" fill="none" stroke="#B28CF7" stroke-width="2.2" opacity="0.88"/>
+
+    <!-- D8: (633, 570) -> (760, 835.5) (clears Commit Box right edge x=656) -->
+    <path d="M 629,560 C 696,560 706,823 760,823 L 760,848 C 712,848 701,580 637,580 Z" fill="url(#grad-d8)"/>
+    <path d="M 633,570 C 699,570 709,835.5 760,835.5" fill="none" stroke="#D4899A" stroke-width="2.2" opacity="0.88"/>
+  </g>
+
+  <!-- 3D Glass Prism -->
+  <g filter="url(#prism-shadow)">
+    <!-- Right depth face -->
+    <polygon points="530,326 556,342 676,626 650,610" fill="url(#prism-side)" stroke="#9CAEB8" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Bottom depth face -->
+    <polygon points="410,610 650,610 676,626 436,626" fill="#7A8F9A" opacity="0.54" stroke="#9CAEB8" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- Front glass face -->
+    <polygon points="530,326 410,610 650,610" fill="url(#prism-front)" stroke="#DCE6EA" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Internal dispersion fan -->
+    <polygon points="462,480 568,416 633,570 454,512" fill="url(#prism-inner)" opacity="0.82"/>
+    <line x1="461" y1="487" x2="568" y2="416" stroke="#8E84F5" stroke-width="1.4" opacity="0.68"/>
+    <line x1="460" y1="490" x2="577" y2="438" stroke="#7EB8C4" stroke-width="1.4" opacity="0.68"/>
+    <line x1="459" y1="493" x2="587" y2="460" stroke="#40C4B5" stroke-width="1.4" opacity="0.68"/>
+    <line x1="458" y1="496" x2="596" y2="482" stroke="#E4B46C" stroke-width="1.4" opacity="0.68"/>
+    <line x1="457" y1="499" x2="605" y2="504" stroke="#72C6A0" stroke-width="1.4" opacity="0.68"/>
+    <line x1="456" y1="502" x2="615" y2="526" stroke="#5B9BF0" stroke-width="1.5" opacity="0.76"/>
+    <line x1="455" y1="505" x2="624" y2="548" stroke="#B28CF7" stroke-width="1.4" opacity="0.68"/>
+    <line x1="454" y1="508" x2="633" y2="570" stroke="#D4899A" stroke-width="1.4" opacity="0.68"/>
+    <!-- Glass specular highlight -->
+    <polygon points="530,335 504,394 528,394" fill="#19232B" opacity="0.72"/>
+    <line x1="527" y1="341" x2="424" y2="594" stroke="#19232B" stroke-width="2" opacity="0.62"/>
+    <text x="530" y="576" text-anchor="middle" class="font-sans badge-text" fill="#C3D0D6">SCENARIO</text>
+    <text x="530" y="593" text-anchor="middle" class="font-sans badge-text" fill="#DCE6EA">PRISM</text>
+  </g>
+
+  <!-- Canonical Commit & Evidence Box beneath Prism (x=384..656, y=682..826) -->
+  <g transform="translate(384, 682)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="272" height="144" rx="12" fill="#19232B" stroke="#3D5561" stroke-width="1.5"/>
+    <rect x="0" y="0" width="272" height="28" rx="12" fill="#1E2A33"/>
+    <rect x="0" y="16" width="272" height="12" fill="#1E2A33"/>
+    <text x="136" y="18" text-anchor="middle" class="font-sans badge-text" fill="#C3D0D6">CANONICAL COMMIT · INV-05/12/33</text>
+
+    <!-- 4-step pipeline pills -->
+    <g transform="translate(10, 42)">
+      <rect x="0" y="0" width="54" height="22" rx="6" fill="#272F43" stroke="#40406E"/>
+      <text x="27" y="15" text-anchor="middle" class="font-sans" font-size="9" font-weight="700" fill="#BDB8F9">Propose</text>
+      <text x="60" y="15" text-anchor="middle" class="font-sans" font-size="10" fill="#9CAEB8">→</text>
+      <rect x="66" y="0" width="54" height="22" rx="6" fill="#25353D" stroke="#3A545C"/>
+      <text x="93" y="15" text-anchor="middle" class="font-sans" font-size="9" font-weight="700" fill="#B4D6DD">Validate</text>
+      <text x="126" y="15" text-anchor="middle" class="font-sans" font-size="10" fill="#9CAEB8">→</text>
+      <rect x="132" y="0" width="48" height="22" rx="6" fill="#313433" stroke="#61523A"/>
+      <text x="156" y="15" text-anchor="middle" class="font-sans" font-size="9" font-weight="700" fill="#EFD4AA">Review</text>
+      <text x="186" y="15" text-anchor="middle" class="font-sans" font-size="10" fill="#9CAEB8">→</text>
+      <rect x="192" y="0" width="60" height="22" rx="6" fill="#243739" stroke="#72C6A0"/>
+      <text x="222" y="15" text-anchor="middle" class="font-sans" font-size="9" font-weight="700" fill="#ADDEC8">Commit</text>
+    </g>
+
+    <line x1="14" y1="76" x2="258" y2="76" stroke="#30434D"/>
+    <g transform="translate(18, 93)">
+      <circle cx="4" cy="-3.5" r="2.8" fill="#DCE6EA"/>
+      <text x="13" y="0" class="font-sans layer-sub">Isolated Session state (CAS boundary)</text>
+      <circle cx="4" cy="14.5" r="2.8" fill="#DCE6EA"/>
+      <text x="13" y="18" class="font-sans layer-sub">Hash-chained Journal · replayable</text>
+      <circle cx="4" cy="32.5" r="2.8" fill="#5B9BF0"/>
+      <text x="13" y="36" class="font-sans layer-sub">Covers ops, Situations &amp; Catalysts</text>
+    </g>
+  </g>
+
+  <!-- C. RIGHT COLUMN: 8 NONEXCLUSIVE COMPOSITIONAL DIMENSIONS (x=760, w=804, h=85, gap=12) -->
+
+  <!-- 01 Simulation Emphasis (y=114) -->
+  <g transform="translate(760, 114)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="804" height="85" rx="12" fill="#19232B" stroke="#40406E" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="85" rx="4" fill="#8E84F5"/>
+    <rect x="22" y="11" width="28" height="19" rx="6" fill="#272F43"/>
+    <text x="36" y="24" text-anchor="middle" class="font-mono pill-text" fill="#BDB8F9">01</text>
+    <text x="58" y="25" class="font-sans card-title">Simulation Emphasis</text>
+    <text x="234" y="25" class="font-sans card-sub">— Dominant domain tensions and decision pressures</text>
+    <g transform="translate(22, 36)">
+      <rect x="0" y="0" width="66" height="22" rx="11" fill="#272F43" stroke="#40406E"/>
+      <text x="33" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#BDB8F9">Social</text>
+      <rect x="74" y="0" width="104" height="22" rx="11" fill="#272F43" stroke="#40406E"/>
+      <text x="126" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#BDB8F9">Investigative</text>
+      <rect x="186" y="0" width="84" height="22" rx="11" fill="#272F43" stroke="#40406E"/>
+      <text x="228" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#BDB8F9">Systemic</text>
+      <rect x="278" y="0" width="88" height="22" rx="11" fill="#272F43" stroke="#40406E"/>
+      <text x="322" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#BDB8F9">Economic</text>
+      <rect x="374" y="0" width="98" height="22" rx="11" fill="#272F43" stroke="#40406E"/>
+      <text x="423" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#BDB8F9">Operational</text>
+      <rect x="480" y="0" width="98" height="22" rx="11" fill="#272F43" stroke="#40406E"/>
+      <text x="529" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#BDB8F9">Adversarial</text>
+      <rect x="586" y="0" width="92" height="22" rx="11" fill="#141C23" stroke="#3D5561" stroke-dasharray="3 2"/>
+      <text x="632" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#9CAEB8">+ hybrids</text>
+    </g>
+    <text x="22" y="75" class="font-mono anchor-text">Anchors: Operations · scenario_state_v1 · relationships · behavioral_composition · authority_policy</text>
+  </g>
+
+  <!-- 02 Operational Scale (y=211) -->
+  <g transform="translate(760, 211)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="804" height="85" rx="12" fill="#19232B" stroke="#3A545C" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="85" rx="4" fill="#7EB8C4"/>
+    <rect x="22" y="11" width="28" height="19" rx="6" fill="#25353D"/>
+    <text x="36" y="24" text-anchor="middle" class="font-mono pill-text" fill="#B4D6DD">02</text>
+    <text x="58" y="25" class="font-sans card-title">Operational Scale</text>
+    <text x="214" y="25" class="font-sans card-sub">— Unit of participating agency and delegation</text>
+    <g transform="translate(22, 36)">
+      <rect x="0" y="0" width="84" height="22" rx="11" fill="#25353D" stroke="#3A545C"/>
+      <text x="42" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#B4D6DD">Individual</text>
+      <rect x="92" y="0" width="66" height="22" rx="11" fill="#25353D" stroke="#3A545C"/>
+      <text x="125" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#B4D6DD">Group</text>
+      <rect x="166" y="0" width="72" height="22" rx="11" fill="#25353D" stroke="#3A545C"/>
+      <text x="202" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#B4D6DD">Facility</text>
+      <rect x="246" y="0" width="116" height="22" rx="11" fill="#25353D" stroke="#3A545C"/>
+      <text x="304" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#B4D6DD">Organizational</text>
+      <rect x="370" y="0" width="78" height="22" rx="11" fill="#25353D" stroke="#3A545C"/>
+      <text x="409" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#B4D6DD">Societal</text>
+      <rect x="456" y="0" width="90" height="22" rx="11" fill="#25353D" stroke="#3A545C"/>
+      <text x="501" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#B4D6DD">Multiscale</text>
+      <rect x="556" y="0" width="142" height="22" rx="11" fill="#1E363C" stroke="#40C4B5"/>
+      <text x="627" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#90DDD4">↔ Catalyst zoom</text>
+    </g>
+    <text x="22" y="75" class="font-mono anchor-text">Anchors: actor · polity · ScenarioGroup · asset_assignments · on_behalf_of · floor_queue_v1</text>
+  </g>
+
+  <!-- 03 Granularity (y=308) -->
+  <g transform="translate(760, 308)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="804" height="85" rx="12" fill="#19232B" stroke="#225856" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="85" rx="4" fill="#40C4B5"/>
+    <rect x="22" y="11" width="28" height="19" rx="6" fill="#1E363C"/>
+    <text x="36" y="24" text-anchor="middle" class="font-mono pill-text" fill="#90DDD4">03</text>
+    <text x="58" y="25" class="font-sans card-title">Granularity</text>
+    <text x="160" y="25" class="font-sans card-sub">— How finely space, cast, and simulated time are carved</text>
+    <g transform="translate(22, 36)">
+      <rect x="0" y="0" width="756" height="22" rx="11" fill="url(#gran-bar)" stroke="#40C4B5"/>
+      <text x="128" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#90DDD4">Coarse · regions · weeks</text>
+      <text x="256" y="14.5" text-anchor="middle" class="font-sans" font-size="11" fill="#90DDD4">→</text>
+      <text x="380" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#90DDD4">Middle · sites · days</text>
+      <text x="504" y="14.5" text-anchor="middle" class="font-sans" font-size="11" fill="#90DDD4">→</text>
+      <text x="630" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#90DDD4">Fine · rooms · minutes</text>
+    </g>
+    <text x="22" y="75" class="font-mono anchor-text">Anchors: locations[] carving · cast density · temporal_policy · Catalyst zoom (pauses clock &amp; deadlines)</text>
+  </g>
+
+  <!-- 04 World Representation (y=405) -->
+  <g transform="translate(760, 405)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="804" height="85" rx="12" fill="#19232B" stroke="#61523A" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="85" rx="4" fill="#E4B46C"/>
+    <rect x="22" y="11" width="28" height="19" rx="6" fill="#313433"/>
+    <text x="36" y="24" text-anchor="middle" class="font-mono pill-text" fill="#EFD4AA">04</text>
+    <text x="58" y="25" class="font-sans card-title">World Representation</text>
+    <text x="242" y="25" class="font-sans card-sub">— Mediums encoding entities, space, ties, and quantities</text>
+    <g transform="translate(22, 36)">
+      <rect x="0" y="0" width="102" height="22" rx="11" fill="#313433" stroke="#61523A"/>
+      <text x="51" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#EFD4AA">Narrative</text>
+      <rect x="110" y="0" width="90" height="22" rx="11" fill="#313433" stroke="#61523A"/>
+      <text x="155" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#EFD4AA">Spatial</text>
+      <rect x="208" y="0" width="106" height="22" rx="11" fill="#313433" stroke="#61523A"/>
+      <text x="261" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#EFD4AA">Relational</text>
+      <rect x="322" y="0" width="118" height="22" rx="11" fill="#313433" stroke="#61523A"/>
+      <text x="381" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#EFD4AA">Quantitative</text>
+      <text x="458" y="14.5" class="font-sans layer-sub">independent opt-in layers (INV-15)</text>
+    </g>
+    <text x="22" y="75" class="font-mono anchor-text">Anchors: persona/prompts · locations[] · relationships/tracker · state pools · condition_v1 · briefing boards</text>
+  </g>
+
+  <!-- 05 World Progression (y=502) -->
+  <g transform="translate(760, 502)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="804" height="85" rx="12" fill="#19232B" stroke="#35594E" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="85" rx="4" fill="#72C6A0"/>
+    <rect x="22" y="11" width="28" height="19" rx="6" fill="#243739"/>
+    <text x="36" y="24" text-anchor="middle" class="font-mono pill-text" fill="#ADDEC8">05</text>
+    <text x="58" y="25" class="font-sans card-title">World Progression</text>
+    <text x="218" y="25" class="font-sans card-sub">— Causal engines advancing state across clock and turns</text>
+    <g transform="translate(22, 36)">
+      <rect x="0" y="0" width="128" height="22" rx="11" fill="#243739" stroke="#35594E"/>
+      <text x="64" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#ADDEC8">Actor-driven</text>
+      <rect x="136" y="0" width="138" height="22" rx="11" fill="#243739" stroke="#35594E"/>
+      <text x="205" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#ADDEC8">Process-driven</text>
+      <rect x="282" y="0" width="128" height="22" rx="11" fill="#243739" stroke="#35594E"/>
+      <text x="346" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#ADDEC8">Event-driven</text>
+      <text x="428" y="14.5" class="font-sans layer-sub">co-active across turns &amp; simulated clock</text>
+    </g>
+    <text x="22" y="75" class="font-mono anchor-text">Anchors: turns &amp; ops · activities · continuity · scheduled_events · scene_graph · cooldowns</text>
+  </g>
+
+  <!-- 06 Situations & Initiative (y=599) — NEW FIRST-CLASS DIMENSION -->
+  <g transform="translate(760, 599)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="804" height="85" rx="12" fill="#141C23" stroke="#5B9BF0" stroke-width="1.6"/>
+    <rect x="0" y="0" width="8" height="85" rx="4" fill="#5B9BF0"/>
+    <rect x="22" y="11" width="28" height="19" rx="6" fill="#213143"/>
+    <text x="36" y="24" text-anchor="middle" class="font-mono pill-text" fill="#5B9BF0">06</text>
+    <text x="58" y="25" class="font-sans card-title" fill="#A0C5F6">Situations &amp; Initiative</text>
+    <text x="242" y="25" class="font-sans card-sub">— How the world prompts, holds, and engages seats</text>
+    <rect x="676" y="10" width="112" height="19" rx="9.5" fill="#213143" stroke="#5B9BF0" stroke-width="1"/>
+    <text x="732" y="23" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="#5B9BF0" letter-spacing="0.04em">BUILT · NEW</text>
+    <g transform="translate(22, 36)">
+      <rect x="0" y="0" width="112" height="22" rx="11" fill="#213143" stroke="#2C496D"/>
+      <text x="56" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#A0C5F6">Self-directed</text>
+      <rect x="120" y="0" width="128" height="22" rx="11" fill="#213143" stroke="#2C496D"/>
+      <text x="184" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#A0C5F6">One-way signals</text>
+      <rect x="256" y="0" width="142" height="22" rx="11" fill="#19232B" stroke="#5B9BF0" stroke-width="1.2"/>
+      <text x="327" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#5B9BF0">Optional Situation</text>
+      <rect x="406" y="0" width="194" height="22" rx="11" fill="#19232B" stroke="#5B9BF0" stroke-width="1.2"/>
+      <text x="503" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#5B9BF0">Required (Hold + Deadline)</text>
+      <rect x="608" y="0" width="148" height="22" rx="11" fill="#1E363C" stroke="#40C4B5" stroke-width="1.2"/>
+      <text x="682" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#90DDD4">↔ Catalyst scene</text>
+    </g>
+    <text x="22" y="75" class="font-mono anchor-text" fill="#A0C5F6">Anchors: extensions.situations · held_by_situation · situation.raised/.answered/.ignored · authority_policy.situations</text>
+  </g>
+
+  <!-- 07 Epistemic Access (y=696) -->
+  <g transform="translate(760, 696)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="804" height="85" rx="12" fill="#19232B" stroke="#4E436F" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="85" rx="4" fill="#B28CF7"/>
+    <rect x="22" y="11" width="28" height="19" rx="6" fill="#2B3043"/>
+    <text x="36" y="24" text-anchor="middle" class="font-mono pill-text" fill="#D2BCFA">07</text>
+    <text x="58" y="25" class="font-sans card-title">Epistemic Access</text>
+    <text x="208" y="25" class="font-sans card-sub">— How truth, memory, secrecy, and lag are bounded</text>
+    <g transform="translate(22, 36)">
+      <rect x="0" y="0" width="102" height="22" rx="11" fill="#2B3043" stroke="#4E436F"/>
+      <text x="51" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#D2BCFA">Omniscient</text>
+      <rect x="110" y="0" width="82" height="22" rx="11" fill="#2B3043" stroke="#4E436F"/>
+      <text x="151" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#D2BCFA">Shared</text>
+      <rect x="200" y="0" width="88" height="22" rx="11" fill="#2B3043" stroke="#4E436F"/>
+      <text x="244" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#D2BCFA">Situated</text>
+      <rect x="296" y="0" width="150" height="22" rx="11" fill="#2B3043" stroke="#4E436F"/>
+      <text x="371" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#D2BCFA">Compartmentalized</text>
+      <rect x="454" y="0" width="94" height="22" rx="11" fill="#2B3043" stroke="#4E436F"/>
+      <text x="501" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#D2BCFA">Mediated</text>
+    </g>
+    <text x="22" y="75" class="font-mono anchor-text">Anchors: observer_omniscient · visible_state · awareness_v1 · confidential · situation.visible_to · actor memory · clock view</text>
+  </g>
+
+  <!-- 08 Adjudicative Spectrum (y=793) -->
+  <g transform="translate(760, 793)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="804" height="85" rx="12" fill="#19232B" stroke="#5A424C" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="85" rx="4" fill="#D4899A"/>
+    <rect x="22" y="11" width="28" height="19" rx="6" fill="#2F2F38"/>
+    <text x="36" y="24" text-anchor="middle" class="font-mono pill-text" fill="#E6BBC4">08</text>
+    <text x="58" y="25" class="font-sans card-title">Adjudicative Spectrum</text>
+    <text x="242" y="25" class="font-sans card-sub">— Determinism-to-generation continuum for actions, Situations, and outcomes</text>
+    <g transform="translate(22, 36)">
+      <rect x="0" y="0" width="756" height="22" rx="11" fill="url(#spec-bar)" stroke="#5A424C"/>
+      <text x="90" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#E6BBC4">Authored</text>
+      <text x="180" y="14.5" text-anchor="middle" class="font-sans" font-size="11" fill="#E6BBC4">→</text>
+      <text x="274" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#E6BBC4">Assisted (Gaps)</text>
+      <text x="372" y="14.5" text-anchor="middle" class="font-sans" font-size="11" fill="#E6BBC4">→</text>
+      <text x="478" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#E6BBC4">Bounded Generative</text>
+      <text x="582" y="14.5" text-anchor="middle" class="font-sans" font-size="11" fill="#E6BBC4">→</text>
+      <text x="670" y="14.5" text-anchor="middle" class="font-sans pill-text" fill="#E6BBC4">Open Generative</text>
+    </g>
+    <text x="22" y="75" class="font-mono anchor-text">Anchors: consequence_spectrum.source · action_adjudication · declared_gaps · adjudicate · Situation 4-part mix</text>
+  </g>
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- LOWER BAND (y=898..1168, h=270)                                    -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+
+  <!-- Card 1: ORTHOGONAL RUNTIME AXES (x=36, w=456, h=270) -->
+  <g transform="translate(36, 898)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="456" height="270" rx="12" fill="#19232B" stroke="#3D5561" stroke-width="1.5"/>
+    <text x="18" y="22" class="font-sans sec-label">ORTHOGONAL RUNTIME AXES</text>
+    <text x="18" y="38" class="font-sans card-sub">Independent of the 8 compositional dimensions</text>
+    <line x1="18" y1="47" x2="438" y2="47" stroke="#30434D"/>
+
+    <!-- Execution Foundation -->
+    <text x="18" y="65" class="font-sans layer-title">Execution Foundation</text>
+    <rect x="18" y="71" width="136" height="21" rx="6" fill="#213143" stroke="#2C496D"/>
+    <text x="86" y="85" text-anchor="middle" class="font-mono pill-text" fill="#5B9BF0">hybrid_world_v1</text>
+    <text x="164" y="85" class="font-sans layer-sub">Shared canonical runtime (INV-01)</text>
+
+    <!-- Scheduling Strategy -->
+    <text x="18" y="109" class="font-sans layer-title">Scheduling Strategy</text>
+    <rect x="18" y="115" width="144" height="21" rx="6" fill="#1E2A33" stroke="#3D5561"/>
+    <text x="90" y="129" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#C3D0D6">standard_sequential</text>
+    <rect x="168" y="115" width="144" height="21" rx="6" fill="#1E2A33" stroke="#3D5561"/>
+    <text x="240" y="129" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#C3D0D6">reactive_sequential</text>
+    <rect x="318" y="115" width="120" height="21" rx="6" fill="#1E2A33" stroke="#3D5561"/>
+    <text x="378" y="129" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#C3D0D6">simultaneous</text>
+    <rect x="18" y="141" width="420" height="21" rx="6" fill="#141C23" stroke="#7A8F9A" stroke-dasharray="3 2"/>
+    <text x="228" y="155" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#9CAEB8">event-driven · simulated time · planned</text>
+
+    <!-- Commitment Authority -->
+    <text x="18" y="180" class="font-sans layer-title">Commitment Authority</text>
+    <rect x="18" y="186" width="112" height="21" rx="6" fill="#1E2A33" stroke="#3D5561"/>
+    <text x="74" y="200" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#C3D0D6">Automatic</text>
+    <rect x="138" y="186" width="126" height="21" rx="6" fill="#1E2A33" stroke="#3D5561"/>
+    <text x="201" y="200" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#C3D0D6">Policy-gated</text>
+    <rect x="272" y="186" width="166" height="21" rx="6" fill="#1E2A33" stroke="#3D5561"/>
+    <text x="355" y="200" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#C3D0D6">Human-reviewed</text>
+
+    <!-- Perspectives & Controllers -->
+    <text x="18" y="227" class="font-sans layer-title">Perspectives</text>
+    <text x="108" y="227" class="font-mono" font-size="9.5" font-weight="500" fill="#C3D0D6">Actor · Director · Observer  ×  Human · Model · Det.</text>
+
+    <!-- Out-of-World Surfaces -->
+    <line x1="18" y1="238" x2="438" y2="238" stroke="#30434D"/>
+    <text x="18" y="255" class="font-sans" font-size="9.5" font-weight="700" fill="#9CAEB8">OUT-OF-WORLD:</text>
+    <text x="114" y="255" class="font-mono" font-size="9.5" fill="#9CAEB8">Rehearsal · Poll (read-only) · Decision Branch</text>
+  </g>
+
+  <!-- Card 2: LIVE SESSION LOOP — SITUATIONS (x=512, w=564, h=270) -->
+  <g transform="translate(512, 898)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="564" height="270" rx="12" fill="#19232B" stroke="#5B9BF0" stroke-width="1.6"/>
+    <rect x="0" y="0" width="8" height="270" rx="4" fill="#5B9BF0"/>
+
+    <text x="22" y="22" class="font-sans sec-label" fill="#5B9BF0">LIVE SESSION LOOP</text>
+    <rect x="426" y="9" width="120" height="19" rx="9.5" fill="#213143" stroke="#5B9BF0" stroke-width="1"/>
+    <text x="486" y="22" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="#5B9BF0" letter-spacing="0.04em">BUILT</text>
+
+    <text x="22" y="43" class="font-sans card-title" fill="#A0C5F6">Situations</text>
+    <text x="102" y="43" class="font-sans card-sub">— World prompts one role to respond</text>
+
+    <!-- 4-Part Authored <-> Generated Matrix -->
+    <g transform="translate(22, 54)">
+      <rect x="0" y="0" width="524" height="140" rx="8" fill="#141C23" stroke="#2C496D" stroke-width="1"/>
+      <rect x="0" y="0" width="524" height="24" rx="8" fill="#213143"/>
+      <rect x="0" y="12" width="524" height="12" fill="#213143"/>
+
+      <text x="14" y="16" class="font-sans matrix-head">Part</text>
+      <text x="104" y="16" class="font-sans matrix-head">Authored</text>
+      <text x="312" y="16" text-anchor="middle" class="font-sans matrix-head" fill="#5B9BF0">↔</text>
+      <text x="330" y="16" class="font-sans matrix-head">Generated</text>
+
+      <!-- Row dividers -->
+      <line x1="0" y1="24" x2="524" y2="24" stroke="#213143"/>
+      <line x1="0" y1="53" x2="524" y2="53" stroke="#30434D"/>
+      <line x1="0" y1="82" x2="524" y2="82" stroke="#30434D"/>
+      <line x1="0" y1="111" x2="524" y2="111" stroke="#30434D"/>
+      <!-- Vertical column dividers -->
+      <line x1="92" y1="0" x2="92" y2="140" stroke="#213143"/>
+
+      <!-- Row 1: Cause -->
+      <text x="14" y="42" class="font-sans matrix-part">Cause</text>
+      <text x="104" y="42" class="font-sans matrix-cell">Start · date · event · condition</text>
+      <text x="312" y="42" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#5B9BF0">↔</text>
+      <text x="330" y="42" class="font-sans matrix-cell">World update (Continuity)</text>
+
+      <!-- Row 2: Content -->
+      <text x="14" y="71" class="font-sans matrix-part">Content</text>
+      <text x="104" y="71" class="font-sans matrix-cell">Authored text</text>
+      <text x="312" y="71" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#5B9BF0">↔</text>
+      <text x="330" y="71" class="font-sans matrix-cell">Model-written from world state</text>
+
+      <!-- Row 3: Response -->
+      <text x="14" y="100" class="font-sans matrix-part">Response</text>
+      <text x="104" y="100" class="font-sans matrix-cell">Fixed choices · scenario ops</text>
+      <text x="312" y="100" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#5B9BF0">↔</text>
+      <text x="330" y="100" class="font-sans matrix-cell">Free text (referee) · Catalyst</text>
+
+      <!-- Row 4: Outcome -->
+      <text x="14" y="129" class="font-sans matrix-part">Outcome</text>
+      <text x="104" y="129" class="font-sans matrix-cell">Authored effects</text>
+      <text x="312" y="129" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#5B9BF0">↔</text>
+      <text x="330" y="129" class="font-sans matrix-cell">Referee / world (ans. &amp; ign.)</text>
+    </g>
+
+    <!-- Guardrails pills -->
+    <g transform="translate(22, 206)">
+      <rect x="0" y="0" width="128" height="22" rx="11" fill="#213143" stroke="#2C496D"/>
+      <text x="64" y="14.5" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#A0C5F6">Optional / Required</text>
+      <rect x="135" y="0" width="70" height="22" rx="11" fill="#213143" stroke="#2C496D"/>
+      <text x="170" y="14.5" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#A0C5F6">Op holds</text>
+      <rect x="212" y="0" width="72" height="22" rx="11" fill="#213143" stroke="#2C496D"/>
+      <text x="248" y="14.5" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#A0C5F6">Deadline</text>
+      <rect x="291" y="0" width="140" height="22" rx="11" fill="#213143" stroke="#2C496D"/>
+      <text x="361" y="14.5" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#A0C5F6">Per-responder caps</text>
+      <rect x="438" y="0" width="86" height="22" rx="11" fill="#213143" stroke="#2C496D"/>
+      <text x="481" y="14.5" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="600" fill="#A0C5F6">No dodge</text>
+    </g>
+
+    <line x1="22" y1="238" x2="546" y2="238" stroke="#30434D"/>
+    <text x="22" y="255" class="font-mono anchor-text" fill="#A0C5F6">extensions.situations · authority_policy.situations · responder-scoped · replayable</text>
+  </g>
+
+  <!-- Bidirectional Bridge: Situations <-> Catalyst zoom (x=1076..1120, y=898..1168) -->
+  <g transform="translate(1076, 1004)">
+    <!-- Top arrow: Situation -> Catalyst -->
+    <line x1="4" y1="10" x2="34" y2="10" stroke="#5B9BF0" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="32,5 41,10 32,15" fill="#5B9BF0"/>
+
+    <text x="22" y="33" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="#9CAEB8" letter-spacing="0.06em">LINKS</text>
+
+    <!-- Bottom arrow: Catalyst -> Situation -->
+    <line x1="40" y1="48" x2="10" y2="48" stroke="#40C4B5" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="12,43 3,48 12,53" fill="#40C4B5"/>
+  </g>
+
+  <!-- Card 3: LIVE SESSION SHIFT — CATALYST ZOOM (x=1120, w=444, h=270) -->
+  <g transform="translate(1120, 898)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="444" height="270" rx="12" fill="#19232B" stroke="#40C4B5" stroke-width="1.6"/>
+    <rect x="0" y="0" width="8" height="270" rx="4" fill="#40C4B5"/>
+
+    <text x="22" y="22" class="font-sans sec-label" fill="#90DDD4">LIVE SESSION SHIFT</text>
+    <rect x="312" y="9" width="116" height="19" rx="9.5" fill="#1E363C" stroke="#40C4B5" stroke-width="1"/>
+    <text x="370" y="22" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="#90DDD4" letter-spacing="0.04em">BUILT · ONE TO ONE</text>
+
+    <text x="22" y="43" class="font-sans card-title" fill="#90DDD4">Catalyst zoom</text>
+    <text x="132" y="43" class="font-sans card-sub">— Paused-clock scene &amp; fold-back</text>
+    <text x="22" y="65" class="font-sans layer-sub">Shifts a running Session to a conversation scene, then folds back:</text>
+
+    <!-- 6 Shift Rows (label x=36, target x=184) -->
+    <g transform="translate(0, 92)">
+      <circle cx="26" cy="-4" r="4.5" fill="#7EB8C4"/>
+      <text x="36" y="0" class="font-sans layer-title">02 Scale</text>
+      <text x="184" y="0" class="font-mono anchor-text" font-size="9.5" fill="#DCE6EA">→ Individual (few participants)</text>
+
+      <circle cx="26" cy="20" r="4.5" fill="#40C4B5"/>
+      <text x="36" y="24" class="font-sans layer-title">03 Granularity</text>
+      <text x="184" y="24" class="font-mono anchor-text" font-size="9.5" fill="#DCE6EA">→ Fine (clock &amp; deadlines paused)</text>
+
+      <circle cx="26" cy="44" r="4.5" fill="#E4B46C"/>
+      <text x="36" y="48" class="font-sans layer-title">04 Representation</text>
+      <text x="184" y="48" class="font-mono anchor-text" font-size="9.5" fill="#DCE6EA">→ Narrative (scene transcript)</text>
+
+      <circle cx="26" cy="68" r="4.5" fill="#72C6A0"/>
+      <text x="36" y="72" class="font-sans layer-title">05 Progression</text>
+      <text x="184" y="72" class="font-mono anchor-text" font-size="9.5" fill="#DCE6EA">→ Conversation (message-paced)</text>
+
+      <circle cx="26" cy="92" r="4.5" fill="#B28CF7"/>
+      <text x="36" y="96" class="font-sans layer-title">07 Epistemic</text>
+      <text x="184" y="96" class="font-mono anchor-text" font-size="9.5" fill="#DCE6EA">→ Situated (scene-scoped)</text>
+
+      <circle cx="26" cy="116" r="4.5" fill="#D4899A"/>
+      <text x="36" y="120" class="font-sans layer-title">08 Spectrum</text>
+      <text x="184" y="120" class="font-mono anchor-text" font-size="9.5" fill="#DCE6EA">→ Generative (novel adjudication)</text>
+    </g>
+
+    <line x1="22" y1="238" x2="426" y2="238" stroke="#30434D"/>
+    <text x="22" y="255" class="font-mono anchor-text" fill="#90DDD4">Axes fixed · Situation opens scene ↔ Scene raises Situation</text>
+  </g>
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- FOOTER BANNER (y=1182, h=40)                                       -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <g transform="translate(36, 1182)">
+    <rect x="0" y="0" width="1528" height="40" rx="10" fill="#1E363C"/>
+    <text x="20" y="25" class="font-sans footer-strong">NON-CONTRACTUAL ONTOLOGY:</text>
+    <text x="228" y="25" class="font-sans footer-text">Provisional, nonexclusive, and nonexhaustive. Introduces zero manifest fields, enums, validation rules, or Runtime classes.</text>
+    <text x="1508" y="25" text-anchor="end" class="font-mono" font-size="11" fill="#7A8F9A">PyScrAi · Scenario Prism</text>
+  </g>
+</svg>
