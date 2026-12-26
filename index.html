@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Michroma&family=Oxanium:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=d0c1c852">
+  <link rel="stylesheet" href="site.css?v=e1b600ad">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,12 +31,11 @@
     <section class="hero" id="hero">
       <div class="stage">
         <picture>
-          <source media="(max-aspect-ratio: 3/5)" srcset="art/hero-tall.webp" width="1080" height="2160">
-          <img src="art/hero-wide.webp" width="2400" height="1350" fetchpriority="high" alt="A crystal splits light into overlapping slices of many worlds: Roman-style legions, modern armor and autonomous units, a town square, a glowing molecule in a research lab, a night pier and a liner, a factory line, a harbor city in a blackout, a city a century from now, and satellites over the Earth.">
+          <source media="(max-aspect-ratio: 3/5)" srcset="art/city-tall.webp" width="1080" height="2160">
+          <img src="art/city-wide.webp" width="2400" height="1350" fetchpriority="high" alt="A holographic city at night in blue and amber light. A glowing network arches over it. Below are a hologram of the Earth, a glowing human brain wired into the city, and a human eye drawn in light.">
         </picture>
         <div class="peek" id="hero-lens" aria-hidden="true"></div>
         <span class="ring" id="hero-ring" aria-hidden="true"></span>
-        <span class="rays one"></span><span class="rays two"></span><span class="gleam"></span>
         <canvas data-motion="dust" aria-hidden="true"></canvas>
       </div>
       <div class="pitch">
@@ -62,7 +61,7 @@
           <span class="ring" id="ring" aria-hidden="true"></span>
         </div>
         <span class="edges" aria-hidden="true"></span>
-        <div class="source" aria-hidden="true"><span id="beam"></span><img src="art/crystal.webp" width="300" height="440" alt=""></div>
+        <div class="source" aria-hidden="true"><span id="beam"></span><img src="art/prism-light.webp" width="420" height="660" alt=""></div>
         <div class="time" id="time" hidden></div>
         <div class="reading" id="reading" aria-live="polite">
           <p id="question"></p>
@@ -200,6 +199,6 @@
     <header><strong id="viewer-title"></strong><button type="button" id="viewer-close">Close</button></header>
     <div tabindex="0"><img id="viewer-img" alt=""></div>
   </dialog>
-  <script src="site.js?v=27d7abdc"></script>
+  <script src="site.js?v=023fa80e"></script>
 </body>
 </html>

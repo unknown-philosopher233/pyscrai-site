@@ -158,7 +158,7 @@
     camera.style.transform = `translate(${camX.toFixed(1)}px, ${camY.toFixed(1)}px)`;
   };
   const aim = (x, y) => { // point the crystal's beam at the lens
-    const dx = x + camX - view.clientWidth / 2, dy = Math.max(40, y + camY - beam.parentElement.offsetTop - 58);
+    const dx = x + camX - beam.parentElement.offsetLeft, dy = Math.max(40, y + camY - beam.parentElement.offsetTop - beam.offsetTop);
     beam.style.transform = `rotate(${(-Math.atan2(dx, dy)).toFixed(3)}rad) scale(1.5, ${((Math.hypot(dx, dy) + 30) / 100).toFixed(2)})`;
   };
   const prismLens = glass(view, camera, lens, ring, () => clamp(Math.min(view.clientWidth * .155, view.clientHeight * .25), 118, 290), spot, aim);
@@ -213,11 +213,11 @@
   addEventListener('resize', frameUp);
   words(); clock(); frameUp();
 
-  // The opening has a lens of its own: every slice seen under another light.
+  // The opening has a lens of its own: the same city under the prism's light.
   const hero = $('hero'), stage = hero.querySelector('.stage');
   if (!matchMedia('(max-aspect-ratio: 3/5)').matches) {
-    addEventListener('load', () => load('art/hero-lens.webp').then(() => {
-      $('hero-lens').style.backgroundImage = 'url(art/hero-lens.webp)';
+    addEventListener('load', () => load('art/city-lens.webp').then(() => {
+      $('hero-lens').style.backgroundImage = 'url(art/city-lens.webp)';
       glass(hero, stage, $('hero-lens'), $('hero-ring'), () => clamp(innerWidth * .105, 90, 200), () => [stage.offsetWidth * (.5 + .36 * Math.sin(performance.now() / 5200)), stage.offsetHeight * .77]);
     }));
   }
