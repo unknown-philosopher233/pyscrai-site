@@ -319,3 +319,7 @@ footer { align-items: flex-end; padding-top: 80px; } footer img { width: 100%; m
   .modes { gap: 6px; } .modes button { padding: 12px; min-height: 48px; text-align: center; } .modes b { font-size: 19px; } .modes span { display: none; }
   .draft { padding: 22px 18px; min-height: 500px; } .draft .said { font-size: 21px; } .draft .facts-list li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
+/* Over the opening, the logo is on the page itself: the status takes its place on the left, so the links stay clear of the crystal */
+@media (min-width: 721px) { .bar:not(.solid) > a { display: none; } .bar:not(.solid) .status { order: -1; } }
+@media (min-width: 721px) and (max-width: 1160px) { .bar:not(.solid) nav { gap: 14px; } .bar:not(.solid) nav a { font-size: 14px; } }
+@media (min-width: 721px) and (max-width: 1000px) { .bar:not(.solid) nav { visibility: hidden; } }
