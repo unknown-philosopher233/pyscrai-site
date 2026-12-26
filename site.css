@@ -323,3 +323,69 @@ footer { align-items: flex-end; padding-top: 80px; } footer img { width: 100%; m
 @media (min-width: 721px) { .bar:not(.solid) > a { display: none; } .bar:not(.solid) .status { order: -1; } }
 @media (min-width: 721px) and (max-width: 1160px) { .bar:not(.solid) nav { gap: 14px; } .bar:not(.solid) nav a { font-size: 14px; } }
 @media (min-width: 721px) and (max-width: 1000px) { .bar:not(.solid) nav { visibility: hidden; } }
+
+/* The deck: on a desktop-sized window each section fills the screen, and scrolling moves one section at a time.
+   site.js adds the class and sets --z, the scale at which each section's content fits. */
+html.deck { scroll-snap-type: y mandatory; scroll-padding-top: 0; scrollbar-width: none; }
+.deck::-webkit-scrollbar { display: none; }
+.deck main > section { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+.deck .fit { display: flex; flex-direction: column; padding-top: 80px; padding-bottom: 26px; }
+.deck .fit > .wide, .deck .judge.fit > * { flex: none; }
+.deck .fit > .wide { zoom: var(--z, 1); margin-top: auto; margin-bottom: auto; padding-left: calc(var(--gut) / var(--z, 1)); padding-right: calc(var(--gut) / var(--z, 1)); }
+.deck .hero { --hh: 100svh; }
+.deck .pitch { zoom: min(1, var(--h, 1)); padding-top: calc(22.5svh / min(1, var(--h, 1))); }
+.dots { display: none; }
+.deck .dots { position: fixed; z-index: 6; right: 6px; top: 50%; transform: translateY(-50%); display: grid; }
+.dots a { display: grid; place-items: center; width: 24px; height: 26px; }
+.dots a::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #dfe8ff; opacity: .4; transition: opacity .2s, transform .2s; }
+.dots a:hover::before { opacity: .9; } .dots a[aria-current]::before { opacity: 1; background: #a9b4ff; transform: scale(1.5); box-shadow: 0 0 12px #8f9bff; }
+
+/* Prism: the scene is the whole screen, the words and controls sit on it */
+.deck .prism { --vh: 100svh; --low: 160px; display: flex; flex-direction: column; padding: 84px 0 0; }
+.deck .prism .view { --vh: 100svh; position: absolute; inset: 0; height: 100%; }
+.deck .prism > :not(.view) { position: relative; z-index: 1; pointer-events: none; }
+.deck .prism button, .deck .prism input { pointer-events: auto; }
+.deck .prism .intro { margin: 0; } .deck .prism .intro h2 { font-size: clamp(23px, min(2.6vw, 4.4svh), 38px); }
+.deck .prism .intro p { max-width: min(600px, 44vw); margin-top: 10px; font-size: clamp(15px, 2svh, 18px); line-height: 1.5; color: #cbd7df; }
+.deck .picker { display: flex; margin-top: 1.4svh; gap: 0 21px; } .deck .picker button { min-height: 44px; font-size: clamp(15.5px, min(1.3vw, 2.2svh), 16.5px); text-shadow: 0 1px 10px #05080c; color: #c9d5dc; }
+.deck .could { min-height: 0; max-width: calc(var(--gut) * 2 + 640px); margin-top: 8px; font-size: clamp(15px, 2svh, 18px); line-height: 1.5; text-shadow: 0 1px 10px #05080c; }
+.deck .edges { background: linear-gradient(180deg, rgba(7, 11, 16, .94) 0%, rgba(7, 11, 16, .72) 24%, rgba(7, 11, 16, 0) 42%, rgba(7, 11, 16, 0) 52%, rgba(7, 11, 16, .82) 76%, #070b10 100%); }
+.deck .source { top: 62px; } .deck .time { top: 88px; }
+.deck .reading { bottom: var(--low); } .deck .reading strong { font-size: clamp(27px, min(3.8vw, 6svh), 58px); } .deck .reading p { font-size: clamp(16px, 2.2svh, 20px); } .deck .reading ol { margin-top: 1.4svh; }
+.deck .lights { margin-top: auto; } .deck .lights button { min-height: 66px; padding-top: 8px; font-size: 15px; line-height: 1.2; }
+.deck .after { margin: 0; padding-top: 8px; padding-bottom: 16px; flex-wrap: nowrap; } .deck .after p { font-size: clamp(16px, 2.2svh, 20px); } .deck .after .quiet { min-height: 44px; padding: 6px 18px; background: rgba(7, 11, 16, .7); }
+
+/* Watch */
+.deck .crisis .scene { position: absolute; inset: 0; height: 100%; } .deck .crisis .scene img { object-position: 60% 0; }
+.deck .crisis .scene::after { background: linear-gradient(180deg, rgba(7, 11, 16, .85), rgba(7, 11, 16, .30) 16%, rgba(7, 11, 16, .74) 52%, rgba(7, 11, 16, .97) 82%), linear-gradient(90deg, rgba(7, 11, 16, .72), rgba(7, 11, 16, 0) 62%); }
+.deck .crisis .intro { max-width: 900px; margin-bottom: 26px; } .deck .crisis .intro p { max-width: 760px; margin-top: 12px; font-size: 18px; }
+.deck .call { grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; } .deck .clock { margin-bottom: 10px; } .deck .clock b { font-size: 60px; }
+.deck .call .who { margin-bottom: 6px; } .deck blockquote { font-size: 23px; line-height: 1.34; }
+.deck .answers { grid-template-columns: 1fr 1fr; margin-top: 18px; } .deck .answers button { font-size: 17px; line-height: 1.3; }
+.deck .fate { min-height: 436px; padding: 24px 28px; background: rgba(14, 21, 29, .93); } .deck .fate > * + * { margin-top: 12px; } .deck .fate, .deck .fate li { font-size: 16px; line-height: 1.45; } .deck .fate ol { gap: 9px; } .deck .fate .cost { font-size: 24px; } .deck .fate q { font-size: 21px; }
+.deck .call .note { margin-top: 8px; font-size: 13.5px; line-height: 1.45; }
+.deck .facts { margin-top: 24px; gap: 36px; } .deck .facts h3 { font-size: 21px; } .deck .facts p { margin-top: 5px; font-size: 15.5px; line-height: 1.45; }
+
+/* Last word */
+.deck .judge .intro { margin-bottom: 26px; } .deck .judge .intro p { max-width: 900px; margin-top: 12px; font-size: 18px; }
+.deck .console { grid-template-columns: 330px minmax(0, 1fr); gap: 48px; align-items: center; } .deck .verdict { position: static; display: block; } .deck .verdict p { min-height: 8.4em; font-size: 20px; }
+.deck .dials { gap: 17px; }
+.deck .dials .dial { height: auto; overflow: visible; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 3px 24px; align-items: center; }
+.deck .dial h3 { font-size: 21px; } .deck .dial > p { margin: 0; font-size: 14.5px; line-height: 1.4; align-self: start; } .deck .dial div { margin: 0; grid-row: 1; grid-column: 2; } .deck .dial button { min-height: 44px; padding: 6px 8px; } .deck .dial .said { grid-column: 2; min-height: 2.8em; font-size: 15px; }
+.deck .judge .last { margin-top: 20px; font-size: 22px; }
+
+/* Architect */
+.deck .architect.fit > .wide { padding-top: 0; } .deck .architect .scene { height: 82svh; } .deck .architect .scene img { object-position: 78% 40%; }
+.deck .architect .intro { max-width: 470px; min-height: 236px; margin: 0; } .deck .architect .intro p { margin-top: 12px; font-size: 17.5px; line-height: 1.5; }
+.deck .desk { grid-template-columns: 310px minmax(0, 1fr); } .deck .modes { grid-template-columns: 1fr; } .deck .modes button { padding: 13px 20px; }
+.deck .draft { min-height: 426px; padding: 22px 28px; } .deck .draft > * + * { margin-top: 13px; } .deck .draft .said { font-size: 21px; } .deck .draft .facts-list li { padding: 8px 14px; line-height: 1.4; } .deck .draft .diff li { padding: 7px 14px; } .deck .draft .facts-list button { min-height: 40px; }
+.deck .pledge { margin-top: 18px; font-size: 24px; } .deck .architect .note { margin-top: 2px; }
+
+/* Workstation, horizon, close */
+.deck .work { display: flex; flex-direction: column; justify-content: center; padding: 76px 0 16px; }
+.deck .work .intro { margin-bottom: 22px; } .deck .work .intro p { margin-top: 10px; font-size: 17px; max-width: 780px; } .deck .work .steps { margin-bottom: 22px; } .deck .work h2 { font-size: clamp(24px, min(3.2vw, 5svh), 46px); }
+.deck .shots { flex: none; } .deck .shots figure { flex-basis: min(86vw, calc((100svh - 390px) * 1.7778)); } .deck .shots figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; } .deck .shots figcaption strong { font-size: 22px; margin: 0; }
+.deck .horizon { padding-top: 50svh; background-size: max(100vw, 250svh) auto; }
+.deck .end { height: 58svh; padding-top: 68px; padding-bottom: 0; display: grid; place-content: center; justify-items: center; }
+.deck .end h2 { font-size: clamp(28px, min(4.3vw, 7.4svh), 66px); margin-bottom: 3.4svh; }
+.deck footer { flex-wrap: nowrap; height: 42svh; padding-top: 0; padding-bottom: 20px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; } .deck footer img { width: min(100%, calc(33svh * 5.28)); margin: 0 auto 14px; }

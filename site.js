@@ -3,6 +3,53 @@
   const press = (group, chosen) => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === chosen)));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // ---- The deck --------------------------------------------------------------------------------
+  // On a desktop-sized window every section fills the screen, and one scroll moves one section.
+  const root = document.documentElement, panels = [...document.querySelectorAll('main > section')];
+  const deck = () => root.classList.contains('deck');
+  const fit = () => { // the largest scale at which each section's content is all on screen
+    root.classList.toggle('deck', innerWidth >= 1000 && innerHeight >= 600);
+    root.style.setProperty('--h', (innerHeight / 860).toFixed(3));
+    if (!deck()) return;
+    for (const p of panels) {
+      if (!p.classList.contains('fit')) continue;
+      let z = Math.min(p.id === 'horizon' ? 1 : 1.4, innerWidth / 1180);
+      do { p.style.setProperty('--z', z.toFixed(2)); z -= .03; } while (z > .5 && p.scrollHeight > p.clientHeight + 1);
+    }
+  };
+  const here = () => Math.min(panels.length - 1, Math.round(scrollY / innerHeight));
+  const go = (i) => { const n = Math.min(panels.length - 1, Math.max(0, i)); scrollTo({ top: n * innerHeight, behavior: still.matches ? 'auto' : 'smooth' }); };
+  {
+    const names = ['Opening', 'Prism', 'Watch', 'Authority', 'Architect', 'Workstation', 'Horizon', 'Build'];
+    $('dots').append(...panels.map((p, i) => { const a = document.createElement('a'); a.href = '#' + p.id; a.title = names[i]; a.setAttribute('aria-label', names[i]); return a; }));
+    const mark = () => [...$('dots').children].forEach((a, i) => i === here() ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    addEventListener('scroll', mark, { passive: true }); mark();
+    let sum = 0, last = 0, rest = 0, coasting = false;
+    addEventListener('wheel', (e) => {
+      if (!deck() || e.ctrlKey || $('viewer').open || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const now = performance.now(), gap = now - last; last = now;
+      if (now < rest) return;
+      if (coasting && gap < 140 && now < rest + 800) return; // a trackpad still gliding from the last swipe
+      if (coasting || gap > 200) sum = 0;
+      coasting = false; sum += e.deltaY * (e.deltaMode ? 40 : 1);
+      if (Math.abs(sum) < 30) return;
+      go(here() + Math.sign(sum)); sum = 0; rest = now + 650; coasting = true;
+    }, { passive: false });
+    addEventListener('keydown', (e) => {
+      if (!deck() || $('viewer').open || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, #shots')) return;
+      const way = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key] ?? (e.key === ' ' && !e.target.closest('button, a') ? (e.shiftKey ? -1 : 1) : 0);
+      if (way) { e.preventDefault(); go(here() + way); }
+    });
+    let at = 0; // keep the same section on screen while the window changes size
+    addEventListener('scroll', () => { clearTimeout(at); at = setTimeout(() => { root.dataset.at = here(); }, 120); }, { passive: true });
+    addEventListener('resize', () => { const i = +(root.dataset.at || 0), was = deck(); fit(); if (was && deck()) scrollTo({ top: i * innerHeight, behavior: 'instant' }); });
+  }
+  fit();
+  addEventListener('load', fit); document.fonts?.ready.then(fit);
+  // An answer longer than the space kept for it shrinks its section to match.
+  for (const id of ['fate', 'draft']) { const n = $(id), p = n.closest('section'); new MutationObserver(() => { if (deck() && p.scrollHeight > p.clientHeight + 1) fit(); }).observe(n, { childList: true }); }
+
   new IntersectionObserver(([e]) => $('bar').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' }).observe(document.querySelector('.hero'));
 
   // ---- The prism -------------------------------------------------------------------------------
@@ -88,14 +135,14 @@
   const frameUp = () => { // slide the wide picture so the lit part is in view
     const [x, y] = spot();
     camX = clamp(view.clientWidth / 2 - x, view.clientWidth - camera.offsetWidth, 0);
-    camY = clamp(view.clientHeight * .40 - y, view.clientHeight - camera.offsetHeight, 0);
+    camY = clamp(view.clientHeight * (deck() ? .47 : .40) - y, view.clientHeight - camera.offsetHeight, 0);
     camera.style.transform = `translate(${camX.toFixed(1)}px, ${camY.toFixed(1)}px)`;
   };
   const aim = (x, y) => { // point the crystal's beam at the lens
-    const dx = x + camX - view.clientWidth / 2, dy = Math.max(40, y + camY - 58);
+    const dx = x + camX - view.clientWidth / 2, dy = Math.max(40, y + camY - beam.parentElement.offsetTop - 58);
     beam.style.transform = `rotate(${(-Math.atan2(dx, dy)).toFixed(3)}rad) scale(1.5, ${((Math.hypot(dx, dy) + 30) / 100).toFixed(2)})`;
   };
-  const prismLens = glass(view, camera, lens, ring, () => clamp(view.clientWidth * .155, 118, 270), spot, aim);
+  const prismLens = glass(view, camera, lens, ring, () => clamp(Math.min(view.clientWidth * .155, view.clientHeight * .25), 118, 290), spot, aim);
 
   const ready = new Map();
   const load = (src) => { if (!ready.has(src)) { const i = new Image(); i.src = src; ready.set(src, i.decode().catch(() => ready.delete(src))); } return ready.get(src); };
@@ -271,6 +318,7 @@
     $('modes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; press($('modes'), b); MODES[b.dataset.mode](); });
     MODES.action();
   }
+  fit();
 
   // Screenshots: scroll, arrows and full size.
   const shots = $('shots');
