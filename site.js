@@ -60,7 +60,13 @@
     addEventListener('resize', () => { const i = +(root.dataset.at || 0), was = deck(); halt(); fit(); if (was && deck()) from = i, scrollTo({ top: i * innerHeight, behavior: 'instant' }); });
   }
   fit();
-  addEventListener('load', fit); document.fonts?.ready.then(fit);
+  const landed = () => { // a link straight to a section opens on that section
+    fit(); const i = panels.findIndex((p) => '#' + p.id === location.hash);
+    if (deck() && i > 0 && !moved) { halt(); from = i; scrollTo({ top: i * innerHeight, behavior: 'instant' }); }
+  };
+  let moved = false;
+  for (const x of ['wheel', 'keydown', 'pointerdown', 'touchstart']) addEventListener(x, () => { moved = true; }, { passive: true, once: true });
+  landed(); addEventListener('load', landed); document.fonts?.ready.then(landed);
   // An answer longer than the space kept for it shrinks its section to match.
   for (const id of ['fate', 'draft']) { const n = $(id), p = n.closest('section'); new MutationObserver(() => { if (deck() && p.scrollHeight > p.clientHeight + 1) fit(); }).observe(n, { childList: true }); }
 
@@ -216,19 +222,15 @@
     }));
   }
 
-  // ---- Ninety seconds --------------------------------------------------------------------------
+  // ---- The call --------------------------------------------------------------------------
   const FATES = {
     launch: [['cost', 'Your missiles are away. Then the screen goes clear.'], ['who', 'Radar room'], ['q', '“The tracks are gone. All of them. It was sunlight on high cloud. There was never anything there.”'], ['turn', 'Theirs are launching now. Those ones are real.']],
     hold: [['cost', 'Seventy seconds of nothing. Then the tracks vanish.'], ['who', 'Colonel Reyes'], ['q', '“It was sunlight on high cloud. You were right, and you had no way to know it. Command wants you in front of a board by morning.”'], ['turn', 'What’s true can be drawn fresh for every Session. Next time, they could be real.']],
     talk: [['cost', 'The world stops. It’s just the two of you.'], ['who', 'General Orlov'], ['q', '“You see five missiles. I see your bombers turning. Tell me why I shouldn’t believe you are about to strike.”'], ['turn', 'Talk it out in your own words, and he answers as himself. When you hang up, a referee rules on what you settled, and the clock starts again.']],
-    silence: [['cost', 'Zero. Silence was your answer.'], ['who', 'Colonel Reyes'], ['q', '“No word from the watch. Command is going with the standing order.”'], ['turn', 'A Situation with a deadline doesn’t wait for you. Ignoring it has consequences of its own.']],
     words: [['cost', 'You’re not stuck with the buttons.'], ['turn', 'Say what you do in plain language, like “Stall Command for thirty seconds and get a second radar site on the phone.” Here’s what happens to it:'],
       ['ol', [['It’s read.', 'A model works out what you mean and looks for an action the Scenario allows.'], ['It’s judged.', 'If nothing fits, a referee can rule on it as something new, ask what you meant, or turn it down. The author picks which.'], ['It’s checked.', 'Every change has to stay inside the author’s limits before it counts.'], ['It’s real.', 'The result goes on the record, and the world reacts to it.']]],
       ['turn', 'How free your words are is up to the author, from set actions only to open invention.']],
   };
-  let left = 90, running = false, started = false, timer = 0;
-  const face = () => { $('clock').textContent = `0${left / 60 | 0}:${String(left % 60).padStart(2, '0')}`; };
-  const stop = (note) => { running = false; clearInterval(timer); $('clock-note').textContent = note; $('again').hidden = false; };
   const tell = (fate) => {
     $('fate').classList.toggle('how', fate === 'words');
     $('fate').replaceChildren(...FATES[fate].map(([kind, text]) => {
@@ -236,14 +238,7 @@
       return el(kind === 'q' ? 'q' : 'p', { textContent: text, className: kind === 'q' ? '' : kind });
     }));
   };
-  const begin = () => {
-    clearInterval(timer); left = 90; running = started = true; face(); $('clock-note').textContent = 'to answer'; $('again').hidden = true;
-    timer = setInterval(() => { if (!running || document.hidden) return; left--; face(); if (left <= 0) { stop('no answer given'); press($('answers'), null); tell('silence'); } }, 1000);
-  };
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !started) begin(); }, { threshold: .6 }).observe($('answers'));
-  $('again').addEventListener('click', () => { press($('answers'), null); $('fate').classList.remove('how'); $('fate').replaceChildren(...openingFate.map((n) => n.cloneNode(true))); begin(); });
-  const openingFate = [...$('fate').children].map((n) => n.cloneNode(true));
-  $('answers').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; press($('answers'), b); if (running || !started) { started = true; stop(b.dataset.fate === 'words' ? 'clock paused' : 'left when you answered'); } tell(b.dataset.fate); });
+  $('answers').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; press($('answers'), b); tell(b.dataset.fate); });
 
   // ---- Who gets the last word ------------------------------------------------------------------
   // Name, what it sets, colour, options: label, what it means, how it reads in the summary.
