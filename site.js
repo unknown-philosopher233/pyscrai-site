@@ -3,8 +3,10 @@
   const press = (group, chosen) => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === chosen)));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   // ---- The deck --------------------------------------------------------------------------------
-  // On a desktop-sized window every section fills the screen, and one scroll moves one section.
+  // On a desktop-sized window every section fills the screen. Scrolling is free; when it stops, the page
+  // glides on to the section you were heading for.
   const root = document.documentElement, panels = [...document.querySelectorAll('main > section')];
   const deck = () => root.classList.contains('deck');
   const fit = () => { // the largest scale at which each section's content is all on screen
@@ -18,32 +20,44 @@
     }
   };
   const here = () => Math.min(panels.length - 1, Math.round(scrollY / innerHeight));
-  const go = (i) => { const n = Math.min(panels.length - 1, Math.max(0, i)); scrollTo({ top: n * innerHeight, behavior: still.matches ? 'auto' : 'smooth' }); };
+  let gliding = 0, goal = 0, from = 0, idle = 0, touching = false;
+  const halt = () => { cancelAnimationFrame(gliding); gliding = 0; };
+  const go = (i) => {
+    halt(); clearTimeout(idle);
+    goal = clamp(i, 0, panels.length - 1);
+    const a = scrollY, d = goal * innerHeight - a, t0 = performance.now(), ms = clamp(380 + Math.abs(d) * .45, 420, 900);
+    if (still.matches || Math.abs(d) < 2) { scrollTo({ top: a + d, behavior: 'instant' }); from = goal; return; }
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, now - t0) / ms), s = 1 - (1 - t) ** 1.7, k = s * s * (3 - 2 * s);
+      scrollTo({ top: a + d * k, behavior: 'instant' });
+      if (t < 1) gliding = requestAnimationFrame(step); else { gliding = 0; from = goal; }
+    };
+    gliding = requestAnimationFrame(step);
+  };
+  const settle = () => { // a real push carries on to the next section; a small nudge drifts back
+    if (!deck() || gliding || touching || still.matches || $('viewer').open) return;
+    const at = scrollY / innerHeight, way = Math.sign(at - from), edge = way > 0 ? Math.floor(at + .002) : Math.ceil(at - .002);
+    go(Math.abs(at - edge) * innerHeight > 60 ? edge + way : edge);
+  };
+  const soon = () => { clearTimeout(idle); if (!gliding) idle = setTimeout(settle, 110); };
   {
     const names = ['Opening', 'Prism', 'Watch', 'Authority', 'Architect', 'Workstation', 'Horizon', 'Build'];
     $('dots').append(...panels.map((p, i) => { const a = document.createElement('a'); a.href = '#' + p.id; a.title = names[i]; a.setAttribute('aria-label', names[i]); return a; }));
     const mark = () => [...$('dots').children].forEach((a, i) => i === here() ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     addEventListener('scroll', mark, { passive: true }); mark();
-    let sum = 0, last = 0, rest = 0, coasting = false;
-    addEventListener('wheel', (e) => {
-      if (!deck() || e.ctrlKey || $('viewer').open || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      const now = performance.now(), gap = now - last; last = now;
-      if (now < rest) return;
-      if (coasting && gap < 140 && now < rest + 800) return; // a trackpad still gliding from the last swipe
-      if (coasting || gap > 200) sum = 0;
-      coasting = false; sum += e.deltaY * (e.deltaMode ? 40 : 1);
-      if (Math.abs(sum) < 30) return;
-      go(here() + Math.sign(sum)); sum = 0; rest = now + 650; coasting = true;
-    }, { passive: false });
+    from = here();
+    addEventListener('scroll', soon, { passive: true });
+    addEventListener('wheel', (e) => { if (deck() && !e.ctrlKey && e.deltaY) { halt(); soon(); } }, { passive: true });
+    addEventListener('touchstart', () => { touching = true; halt(); }, { passive: true });
+    for (const x of ['touchend', 'touchcancel']) addEventListener(x, () => { touching = false; soon(); }, { passive: true });
     addEventListener('keydown', (e) => {
       if (!deck() || $('viewer').open || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, #shots')) return;
       const way = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key] ?? (e.key === ' ' && !e.target.closest('button, a') ? (e.shiftKey ? -1 : 1) : 0);
-      if (way) { e.preventDefault(); go(here() + way); }
+      if (way) { e.preventDefault(); go((gliding ? goal : here()) + way); }
     });
     let at = 0; // keep the same section on screen while the window changes size
     addEventListener('scroll', () => { clearTimeout(at); at = setTimeout(() => { root.dataset.at = here(); }, 120); }, { passive: true });
-    addEventListener('resize', () => { const i = +(root.dataset.at || 0), was = deck(); fit(); if (was && deck()) scrollTo({ top: i * innerHeight, behavior: 'instant' }); });
+    addEventListener('resize', () => { const i = +(root.dataset.at || 0), was = deck(); halt(); fit(); if (was && deck()) from = i, scrollTo({ top: i * innerHeight, behavior: 'instant' }); });
   }
   fit();
   addEventListener('load', fit); document.fonts?.ready.then(fit);
@@ -66,13 +80,13 @@
   ];
   // Where each lens rests, across and down (0 to 1).
   const AT = {
-    disaster: [[.54, .58], [.55, .42], [.50, .60], [.54, .42], [.52, .60], [.54, .39], [.62, .46], [.45, .42]],
-    strategic: [[.39, .57], [.30, .55], [.40, .58], [.54, .56], [.37, .44], [.40, .50], [.42, .40], [.39, .45]],
-    social: [[.44, .60], [.42, .56], [.45, .60], [.44, .60], [.55, .58], [.44, .60], [.80, .48], [.42, .46]],
-    narrative: [[.47, .60], [.53, .56], [.47, .60], [.59, .56], [.53, .62], [.48, .56], [.47, .44], [.52, .48]],
-    tactical: [[.48, .57], [.55, .50], [.48, .58], [.87, .55], [.38, .60], [.50, .54], [.24, .52], [.44, .49]],
-    industrial: [[.48, .36], [.60, .58], [.50, .60], [.62, .58], [.52, .62], [.54, .30], [.55, .24], [.56, .38]],
-    research: [[.52, .52], [.44, .40], [.52, .58], [.40, .54], [.46, .50], [.53, .34], [.44, .28], [.50, .30]],
+    disaster: [[.54, .58], [.55, .42], [.54, .50], [.54, .42], [.52, .60], [.54, .39], [.62, .46], [.45, .42]],
+    strategic: [[.39, .57], [.30, .55], [.42, .52], [.54, .56], [.37, .44], [.40, .50], [.42, .40], [.39, .45]],
+    social: [[.65, .55], [.42, .56], [.46, .50], [.44, .60], [.55, .58], [.44, .60], [.80, .48], [.42, .46]],
+    narrative: [[.47, .55], [.53, .56], [.48, .50], [.59, .56], [.53, .62], [.48, .56], [.47, .44], [.52, .48]],
+    tactical: [[.48, .57], [.55, .50], [.49, .50], [.87, .55], [.38, .60], [.50, .54], [.24, .52], [.44, .49]],
+    industrial: [[.48, .36], [.60, .58], [.55, .51], [.62, .58], [.52, .62], [.54, .30], [.55, .24], [.56, .38]],
+    research: [[.52, .52], [.44, .40], [.52, .48], [.40, .54], [.46, .50], [.53, .34], [.44, .28], [.50, .30]],
   };
   // Each answer: the words, then which parts of the range it could sit on. "at" is where each lens rests (0 to 1).
   const WORLDS = {
@@ -99,10 +113,9 @@
       ['Agents read, test and argue', [0, 1]], ['A result comes in that breaks the plan', [0, 1, 2]], ['Each agent holds one piece of the truth', [2, 3]], ['Open ideas, checked against fixed limits', [1, 2, 3]]] },
   };
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const view = $('view'), camera = $('camera'), base = $('base'), next = $('incoming'), lens = $('lens'), ring = $('ring'), beam = $('beam');
   let world = 'disaster', light = 0;
-  const art = (n) => { const w = WORLDS[world]; return `art/w/${world}${w.era === undefined ? '' : '-' + w.era}-${n}.webp`; };
+  const art = (n) => { const w = WORLDS[world]; return `art/w/${world}${w.era === undefined ? '' : '-' + w.era}-${n}.webp${n === 1 || n === 3 ? '?v=2' : ''}`; };
 
   Object.entries(WORLDS).forEach(([key, w]) => $('picker').append(el('button', { type: 'button', textContent: w.name, value: key })));
   DIMS.forEach(([name, colour], i) => { const b = el('button', { type: 'button', value: i }, el('i'), el('span', { textContent: name })); b.style.setProperty('--c', colour); $('lights').append(b); });

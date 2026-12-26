@@ -324,11 +324,11 @@ footer { align-items: flex-end; padding-top: 80px; } footer img { width: 100%; m
 @media (min-width: 721px) and (max-width: 1160px) { .bar:not(.solid) nav { gap: 14px; } .bar:not(.solid) nav a { font-size: 14px; } }
 @media (min-width: 721px) and (max-width: 1000px) { .bar:not(.solid) nav { visibility: hidden; } }
 
-/* The deck: on a desktop-sized window each section fills the screen, and scrolling moves one section at a time.
+/* The deck: on a desktop-sized window each section fills the screen, and scrolling settles on the nearest section you were heading for.
    site.js adds the class and sets --z, the scale at which each section's content fits. */
-html.deck { scroll-snap-type: y mandatory; scroll-padding-top: 0; scrollbar-width: none; }
+html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 .deck::-webkit-scrollbar { display: none; }
-.deck main > section { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+.deck main > section { height: 100svh; overflow: hidden; }
 .deck .fit { display: flex; flex-direction: column; padding-top: 80px; padding-bottom: 26px; }
 .deck .fit > .wide, .deck .judge.fit > * { flex: none; }
 .deck .fit > .wide { zoom: var(--z, 1); margin-top: auto; margin-bottom: auto; padding-left: calc(var(--gut) / var(--z, 1)); padding-right: calc(var(--gut) / var(--z, 1)); }
