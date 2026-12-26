@@ -239,6 +239,39 @@
     new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !frame) frame = requestAnimationFrame(tick); }).observe(cv);
   }
 
+  // ---- The Architect ---------------------------------------------------------------------------
+  {
+    const box = $('draft');
+    const P = (className, textContent) => el('p', { className, textContent });
+    const B = (textContent, className, go) => { const b = el('button', { type: 'button', textContent, className }); b.addEventListener('click', go); return b; };
+    const show = (...n) => box.replaceChildren(...n);
+    const settle = (row, text, again) => { row.replaceWith(P('done', text), el('div', { className: 'row' }, B('Start over', '', again))); };
+    const MODES = {
+      ask: () => show(
+        P('said', '“How do I stop two commanders from seeing each other’s orders?”'),
+        P('told', 'Set the Scheduling Strategy to Simultaneous. Everyone decides before anything is revealed, and it all lands at once.'),
+        P('told', 'Then give each side a private report, written on its own, so neither one learns more than it could have seen.'),
+        P('note', 'Ask only reads. It never changes your Scenario.')),
+      action: () => {
+        const row = el('div', { className: 'row' }, B('Accept', 'yes', () => settle(row, 'Accepted. Three changes, saved as one.', MODES.action)), B('Discard', '', () => settle(row, 'Discarded. Your Scenario is exactly as it was.', MODES.action)));
+        show(P('said', '“Add a night ferry between the harbor and the island. And make everyone act at once.”'), P('told', 'Here’s what I’d change:'),
+          el('ul', { className: 'diff' }, ...[['add', 'New place: Night ferry'], ['add', 'Links: Harbor to Night ferry to Island'], ['cut', 'Turn order: Standard sequential'], ['add', 'Turn order: Simultaneous']]
+            .map(([k, t]) => el('li', { className: k }, el('span', { textContent: k === 'add' ? '+' : '−' }), t))), row);
+      },
+      ingest: () => {
+        const facts = [['The mother’s house is a place, and three siblings are there', 'Three siblings meet at their mother’s house'], ['Nora wants the house', 'Nora wants to keep the house'], ['Ida has a secret: the letters', 'Ida found a box of letters and told nobody']];
+        let left = facts.length;
+        const make = B('Create Scenario', 'yes', () => settle(row, 'Created. Built only from facts you confirmed.', MODES.ingest)); make.disabled = true;
+        const row = el('div', { className: 'row' }, make);
+        show(P('said', '“Three siblings meet at their mother’s house. Nora wants to keep the house. Ida found a box of letters and told nobody.”'), P('told', 'Here’s what I read, with the line each fact came from. Confirm what’s right.'),
+          el('ul', { className: 'facts-list' }, ...facts.map(([t, q]) => el('li', {}, el('div', {}, el('strong', { textContent: t }), el('q', { textContent: q })),
+            B('Confirm', '', (e) => { const b = e.currentTarget; if (b.classList.contains('ok')) return; b.classList.add('ok'); b.textContent = 'Confirmed'; if (!--left) make.disabled = false; })))), row);
+      },
+    };
+    $('modes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; press($('modes'), b); MODES[b.dataset.mode](); });
+    MODES.action();
+  }
+
   // Screenshots: scroll, arrows and full size.
   const shots = $('shots');
   const move = (way) => shots.scrollBy({ left: way * shots.clientWidth * .8, behavior: still.matches ? 'auto' : 'smooth' });
