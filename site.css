@@ -28,7 +28,7 @@ h2 { font-size: clamp(27px, 3.3vw, 46px); line-height: 1.18; }
 :is(#architect, [href="#architect"]) { --g: #ffae1f; }
 :is(#decides, [href="#decides"]) { --g: #3ddc84; }
 :is(#crisis, [href="#crisis"]) { --g: #3f97ff; }
-:is(#workstation, [href="#workstation"]) { --g: #fff04a; }
+:is(#workstation, [href="#workstation"]) { --g: #c4d94e; }
 :is(#horizon, [href="#horizon"]) { --g: #a566ff; }
 :is(#build, [href="#build"]) { --g: #ffffff; }
 section h2 { color: color-mix(in srgb, var(--g) 13%, #fff); text-shadow: 0 0 9px color-mix(in srgb, var(--g) 62%, transparent), 0 0 26px color-mix(in srgb, var(--g) 62%, transparent), 0 0 70px color-mix(in srgb, var(--g) 52%, transparent); }
