@@ -26,17 +26,17 @@
     }
   };
   const here = () => Math.min(panels.length - 1, Math.round(scrollY / innerHeight));
-  let gliding = 0, goal = 0, from = 0, idle = 0, touching = false;
+  let landedAt = 0, gliding = 0, goal = 0, from = 0, idle = 0, touching = false;
   const halt = () => { cancelAnimationFrame(gliding); gliding = 0; };
   const go = (i) => {
     halt(); clearTimeout(idle);
     goal = clamp(i, 0, panels.length - 1);
-    const a = scrollY, d = goal * innerHeight - a, t0 = performance.now(), ms = clamp(380 + Math.abs(d) * .45, 420, 900);
-    if (still.matches || Math.abs(d) < 2) { scrollTo({ top: a + d, behavior: 'instant' }); from = goal; return; }
+    const a = scrollY, d = goal * innerHeight - a, t0 = performance.now(), ms = clamp(700 + Math.abs(d) * .55, 850, 1700);
+    if (still.matches || Math.abs(d) < 2) { scrollTo({ top: a + d, behavior: 'instant' }); from = goal; landedAt = performance.now(); return; }
     const step = (now) => {
-      const t = Math.min(1, Math.max(0, now - t0) / ms), s = 1 - (1 - t) ** 1.7, k = s * s * (3 - 2 * s);
+      const t = Math.min(1, Math.max(0, now - t0) / ms), k = t * t * t * (t * (t * 6 - 15) + 10); // starts and lands softly
       scrollTo({ top: a + d * k, behavior: 'instant' });
-      if (t < 1) gliding = requestAnimationFrame(step); else { gliding = 0; from = goal; }
+      if (t < 1) gliding = requestAnimationFrame(step); else { gliding = 0; from = goal; landedAt = performance.now(); }
     };
     gliding = requestAnimationFrame(step);
   };
@@ -54,17 +54,33 @@
     const near = () => { let n = 0; panels.forEach((p, i) => { if (p.getBoundingClientRect().top <= innerHeight * .4) n = i; }); const box = slides() ? stack : root; return (slides() ? stack.scrollTop : scrollY) + box.clientHeight > box.scrollHeight - 4 ? panels.length - 1 : n; };
     let shown = '';
     const mark = () => {
-      const at = here(), id = small() ? panels[near()].id : '';
+      const at = here(), id = small() ? panels[near()].id : deck() ? panels[at].id : '';
       [...$('dots').children].forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
       if (id === shown) return;
       shown = id;
-      for (const a of links) if (a.hash === '#' + id) { a.setAttribute('aria-current', 'true'); center(tabs, a); } else a.removeAttribute('aria-current');
-      if (id === 'hero') center(tabs, links[0]);
+      for (const a of links) if (a.hash === '#' + id) { a.setAttribute('aria-current', 'true'); if (small()) center(tabs, a); } else a.removeAttribute('aria-current');
+      if (id === 'hero' && small()) center(tabs, links[0]);
     };
     addEventListener('scroll', mark, { passive: true }); stack.addEventListener('scroll', mark, { passive: true }); mark();
     from = here();
     addEventListener('scroll', soon, { passive: true });
-    addEventListener('wheel', (e) => { if (deck() && !e.ctrlKey && e.deltaY && !e.target.closest('.menu')) { halt(); soon(); } }, { passive: true });
+    // One turn of the wheel, or one flick, is one section: a single glide with nothing jerking underneath it
+    let turned = 0, sum = 0, armed = true;
+    addEventListener('wheel', (e) => {
+      if (!deck() || e.ctrlKey || $('viewer').open || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY || e.target.closest('.menu')) return;
+      e.preventDefault();
+      const now = performance.now(), quiet = now - turned > 180; turned = now;
+      if (gliding) return;
+      if (quiet || now - landedAt > 320) { if (!armed || quiet) sum = 0; armed = true; }
+      if (!armed) return;
+      sum += e.deltaY * (e.deltaMode ? 30 : 1);
+      if (Math.abs(sum) >= 12) { const way = Math.sign(sum); sum = 0; armed = false; go(here() + way); }
+    }, { passive: false });
+    addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]'); if (!a || !deck() || e.defaultPrevented || a.classList.contains('skip')) return;
+      const i = a.hash === '#main' ? 0 : panels.findIndex((p) => '#' + p.id === a.hash); if (i < 0) return;
+      e.preventDefault(); history.replaceState(null, '', a.hash); go(i);
+    });
     addEventListener('touchstart', () => { touching = true; halt(); }, { passive: true });
     for (const x of ['touchend', 'touchcancel']) addEventListener(x, () => { touching = false; soon(); }, { passive: true });
     addEventListener('keydown', (e) => {
