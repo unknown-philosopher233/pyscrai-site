@@ -150,7 +150,7 @@
     'Industrial Operations': [[7, 7, 2, 4, 0, 1], [11, 8, 8, 1, 1, 0]],
     'Agentic Research': [[10, 12, 10, 1, 6, 2], [15, 5, 11, 0, 3, 3]],
   };
-  const box = $('saying'), line = $('sentence'), menu = $('menu'), threads = $('threads');
+  const box = $('saying'), line = $('sentence'), menu = $('menu'), threads = $('threads'), door = $('door');
   const said = STARTS['Disaster Response'][0].map((n, i) => ({ n, text: SAY[i][2][n][0], at: SAY[i][2][n][1] }));
   let open = -1;
   const slots = SAY.map(([label, colour], i) => {
@@ -182,25 +182,29 @@
     reading.textContent = `World ${count(n)}${yours ? ', one more, and it’s yours' : ' of ' + count(worlds)}`;
   };
 
-  // Eight threads, each from the phrase that sets a dimension down to that dimension
+  // Eight threads: each leaves the phrase that sets a dimension, goes in at the top of the prism and comes out at its base towards that dimension
   const NS = 'http://www.w3.org/2000/svg', owner = DIMS.map((_, d) => SAY.findIndex((s) => d in s[2][0][1]));
   const thread = DIMS.map(([, colour], d) => {
     const g = document.createElementNS(NS, 'linearGradient'), p = document.createElementNS(NS, 'path'), q = document.createElementNS(NS, 'path');
     g.id = 'th' + d; g.setAttribute('gradientUnits', 'userSpaceOnUse');
-    for (const [at, o] of [[0, .10], [.5, .3], [1, .95]]) { const s = document.createElementNS(NS, 'stop'); s.setAttribute('offset', at); s.setAttribute('stop-color', colour); s.setAttribute('stop-opacity', o); g.append(s); }
+    for (const o of [.12, .55, .95]) { const s = document.createElementNS(NS, 'stop'); s.setAttribute('stop-color', colour); s.setAttribute('stop-opacity', o); g.append(s); }
     p.setAttribute('stroke', `url(#th${d})`); q.setAttribute('stroke', colour); q.setAttribute('class', 'spark'); q.setAttribute('pathLength', '100');
     threads.append(g, p, q); return { g, p, q };
   });
   const weave = () => {
     const f = threads.getBoundingClientRect(); if (!f.width || !f.height) return;
     threads.setAttribute('viewBox', `0 0 ${f.width} ${f.height}`);
-    const share = {}; owner.forEach((o) => { share[o] = (share[o] || 0) + 1; }); const used = {};
+    const share = {}; owner.forEach((o) => { share[o] = (share[o] || 0) + 1; }); const used = {}, n1 = (v) => v.toFixed(1);
+    const zoom = f.width / box.offsetWidth || 1, Y = f.height, floor = line.getBoundingClientRect().bottom - f.top, room = Math.max(60, Y - floor), tall = clamp(room * .56, 56, 104 * zoom), mid = f.width / 2;
+    const top = floor + (room - tall) * .4, base = top + tall * .955, side = tall / 88 * 42;
+    door.style.top = top / zoom + 'px'; door.style.height = tall / zoom + 'px';
     thread.forEach(({ g, p, q }, d) => {
       const o = owner[d], parts = slots[o].getClientRects(), r = parts[parts.length - 1], c = columns[d].getBoundingClientRect(); if (!r) return;
-      const k = used[o] = (used[o] || 0) + 1, x = r.left - f.left + r.width * k / (share[o] + 1), y = r.bottom - f.top, X = c.left - f.left + c.width / 2, Y = f.height, m = Math.max(24, (Y - y) * .62);
-      const path = `M${x.toFixed(1)} ${y.toFixed(1)}C${x.toFixed(1)} ${(y + m).toFixed(1)} ${X.toFixed(1)} ${(Y - m).toFixed(1)} ${X.toFixed(1)} ${Y.toFixed(1)}`;
+      const k = used[o] = (used[o] || 0) + 1, x = r.left - f.left + r.width * k / (share[o] + 1), y = r.bottom - f.top, X = c.left - f.left + c.width / 2, tip = top + tall * .2, foot = mid + side * (d / 3.5 - 1) * .92;
+      const path = `M${n1(x)} ${n1(y)}C${n1(x)} ${n1(floor + (tip - floor) * .8)} ${n1(mid + (x - mid) * .3)} ${n1(tip - 6)} ${n1(mid + (d - 3.5) * .8)} ${n1(tip)}L${n1(foot)} ${n1(base)}C${n1(foot)} ${n1(base + (Y - base) * .95)} ${n1(X)} ${n1(base + (Y - base) * .1)} ${n1(X)} ${n1(Y)}`;
       p.setAttribute('d', path); q.setAttribute('d', path);
       for (const [a, v] of [['x1', 0], ['x2', 0], ['y1', y], ['y2', Y]]) g.setAttribute(a, v);
+      [0, (tip - y) / (Y - y), (base - y) / (Y - y)].forEach((v, i) => g.children[i].setAttribute('offset', n1(v * 100) + '%'));
     });
   };
   const glow = (i) => { thread.forEach(({ p }, d) => p.classList.toggle('lit', owner[d] === i)); columns.forEach((c, d) => c.classList.toggle('lit', owner[d] === i)); };
@@ -612,7 +616,7 @@
     const button = event.target.closest('button');
     if (button) show(button.dataset.full, button.querySelector('img').alt, button.closest('figure').querySelector('strong').textContent);
   });
-  $('full-prism').addEventListener('click', () => show('prism.svg', 'The full Scenario Prism diagram, with its eight dimensions, the runtime axes, Situations and Catalysts.', 'The full Scenario Prism'));
+  for (const b of document.querySelectorAll('.door')) b.addEventListener('click', () => show('prism.svg', 'The full Scenario Prism diagram, with its eight dimensions, the runtime axes, Situations and Catalysts.', 'The full Scenario Prism'));
   $('viewer-close').addEventListener('click', () => viewer.close());
 
   // ---- Ambient Dust Motion ---------------------------------------------------------------------

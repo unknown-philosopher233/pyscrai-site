@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Michroma&family=Oxanium:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=20261227r">
+  <link rel="stylesheet" href="site.css?v=20261227t">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -82,32 +82,42 @@
       </div>
       <div class="pitch">
         <span class="stage-note m-only">In development</span>
-        <img class="mark" src="logo.svg" width="962" height="182" alt="PyScrAi">
-        <h1><span>Author the world.</span> <span>Run the outcome.</span> <span>Live the experience.</span></h1>
+        <h1><img class="mark" src="logo.svg" width="962" height="182" alt="PyScrAi"></h1>
         <p>A domain-agnostic consequential simulation authoring and runtime platform. Build interactive worlds populated with complex, modular entity hierarchies and environments where human and AI participants operate side by side.</p>
-        <a class="go" href="#crisis">Take the watch</a>
       </div>
+      <a class="down" href="#prism" aria-label="Go down to the Prism"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M4 5l16 14L36 5"/></svg></a>
     </section>
 
     <section class="prism fit" id="prism">
       <div class="wide">
         <div class="prism-top">
           <div class="intro">
-            <h2>Any world you can put into words</h2>
+            <h2>Endless worlds from any words</h2>
             <p class="m-only short">Tap a glowing phrase to change it.</p>
             <p>Change any glowing phrase, or write your own. Each one moves the eight dimensions below.</p>
+            <button class="door m-only" type="button" aria-label="Open the full prism"><svg viewBox="-48 -52 118 88" aria-hidden="true"><use href="#glass"/></svg></button>
           </div>
           <div class="starts" id="starts" role="group" aria-label="Start from a kind of world"></div>
         </div>
         <div class="saying" id="saying">
           <svg class="threads" id="threads" aria-hidden="true"></svg>
           <p class="sentence" id="sentence"></p>
+          <button class="door" type="button" id="door"><svg viewBox="-48 -52 118 88" aria-hidden="true"><use href="#glass"/></svg><span>Open the full prism</span></button>
+          <svg class="glass" width="0" height="0" aria-hidden="true"><symbol id="glass" viewBox="-48 -52 118 88">
+              <linearGradient id="gl-spec" x1="0" x2="1" y1="0" y2="0"><stop offset="0.00" stop-color="#ff7a7f"/><stop offset="0.14" stop-color="#ffa663"/><stop offset="0.29" stop-color="#ffd36e"/><stop offset="0.43" stop-color="#63e6a1"/><stop offset="0.57" stop-color="#45e0d1"/><stop offset="0.71" stop-color="#62adff"/><stop offset="0.86" stop-color="#a18dff"/><stop offset="1.00" stop-color="#ff94c4"/></linearGradient>
+              <linearGradient id="gl-fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".55" stop-color="#9fb4ff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <path d="M19.3 -41.4L53.2 18.2L-14.5 18.2Z" fill="#0b1220" fill-opacity=".35" stroke="#8fb8ff" stroke-opacity=".55"/>
+              <path d="M0.0 -46.0L19.3 -41.4L53.2 18.2L42.3 28.5Z" fill="#8fb8ff" fill-opacity=".14"/>
+              <path d="M0.0 -46.0L19.3 -41.4M42.3 28.5L53.2 18.2M-42.3 28.5L-14.5 18.2" stroke="#bcd6ff" stroke-opacity=".75"/>
+              <path d="M0.0 -46.0L42.3 28.5L-42.3 28.5Z" fill="url(#gl-spec)" fill-opacity=".22"/><path d="M0.0 -46.0L42.3 28.5L-42.3 28.5Z" fill="url(#gl-fade)"/>
+              <path d="M0.0 -46.0L42.3 28.5L-42.3 28.5Z" fill="none" stroke="#f2f8ff" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M-42.3 28.5L42.3 28.5" stroke="url(#gl-spec)" stroke-width="2.6" stroke-linecap="round"/>
+            </symbol></svg>
           <div class="menu" id="menu" hidden></div>
         </div>
         <ol class="dims" id="dims" aria-label="Where this world sits on the eight dimensions"></ol>
         <div class="after">
           <p><button class="go" type="button" id="another">Another world</button> <span class="tally" id="tally"><span class="word" aria-hidden="true">World</span></span></p>
-          <p class="next"><button class="plain" type="button" id="full-prism">See the full prism</button></p>
         </div>
       </div>
     </section>
@@ -270,6 +280,6 @@
     <header><strong id="viewer-title"></strong><button type="button" id="viewer-close">Close</button></header>
     <div tabindex="0"><img id="viewer-img" alt=""></div>
   </dialog>
-  <script src="site.js?v=20261227r"></script>
+  <script src="site.js?v=20261227t"></script>
 </body>
 </html>
