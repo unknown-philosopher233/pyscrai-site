@@ -355,6 +355,7 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 .deck .prism-split { min-height: 0; }
 .deck .prism-rail { scrollbar-width: thin; scrollbar-color: #273845 transparent; }
 @media (max-height: 1000px) { .deck .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck .picker button { font-size: 14.5px; padding: 6px 9px; } .deck .prism-rail { padding-top: 18px; padding-bottom: 14px; gap: 11px; } }
+@media (max-height: 840px) { .deck .prism-rail .intro p { display: none; } }
 .deck .view { min-height: 0; height: 100%; }
 .deck .lights button { min-height: 52px; padding-top: 8px; font-size: 13.5px; }
 .deck .after { padding-top: 6px; padding-bottom: 12px; }

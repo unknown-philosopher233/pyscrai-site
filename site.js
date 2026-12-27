@@ -82,13 +82,13 @@
     ['Adjudicative Spectrum', '#ff94c4', 'Who decides what happens?', ['Authored', 'Assisted', 'Bounded generative', 'Open generative']],
   ];
   const AT = {
-    disaster: [[.54, .58], [.55, .42], [.54, .50], [.54, .42], [.52, .60], [.54, .39], [.62, .46], [.45, .42]],
-    strategic: [[.39, .57], [.30, .55], [.42, .52], [.54, .56], [.37, .44], [.40, .50], [.42, .40], [.39, .45]],
-    social: [[.65, .55], [.42, .56], [.46, .50], [.44, .60], [.55, .58], [.44, .60], [.80, .48], [.42, .46]],
-    narrative: [[.47, .55], [.53, .56], [.48, .50], [.59, .56], [.53, .62], [.48, .56], [.47, .44], [.52, .48]],
-    tactical: [[.48, .57], [.55, .50], [.49, .50], [.87, .55], [.38, .60], [.50, .54], [.24, .52], [.44, .49]],
-    industrial: [[.48, .36], [.60, .58], [.55, .51], [.62, .58], [.52, .62], [.54, .30], [.55, .24], [.56, .38]],
-    research: [[.52, .52], [.44, .40], [.52, .48], [.40, .54], [.46, .50], [.53, .34], [.44, .28], [.50, .30]],
+    disaster: [[.71, .42], [.53, .53], [.66, .44], [.74, .28], [.44, .29], [.58, .22], [.21, .72], [.33, .29]],
+    strategic: [[.63, .86], [.45, .44], [.58, .86], [.82, .58], [.31, .66], [.64, .62], [.47, .62], [.33, .71]],
+    social: [[.48, .82], [.53, .41], [.41, .85], [.34, .63], [.52, .7], [.49, .52], [.23, .36], [.23, .51]],
+    narrative: [[.58, .74], [.75, .31], [.44, .72], [.34, .62], [.45, .6], [.5, .4], [.58, .66], [.23, .41]],
+    tactical: [[.27, .74], [.53, .31], [.71, .73], [.29, .6], [.39, .65], [.64, .36], [.36, .51], [.47, .45]],
+    industrial: [[.47, .26], [.55, .23], [.61, .86], [.32, .2], [.41, .68], [.48, .15], [.65, .55], [.19, .19]],
+    research: [[.55, .44], [.53, .31], [.5, .44], [.38, .33], [.38, .44], [.86, .34], [.18, .62], [.27, .31]],
   };
   const WORLDS = {
     disaster: { name: 'Disaster Response', could: 'A flooded city, a wildfire, a grid gone dark. Too little of everything, and a clock that keeps running.', years: [1926, 1976, 2026, 2076, 2126], era: 2, at: AT.disaster, a: [
@@ -115,7 +115,7 @@
   };
   const view = $('view'), camera = $('camera'), base = $('base'), next = $('incoming'), lens = $('lens'), ring = $('ring'), beam = $('beam');
   let world = 'disaster', light = 0;
-  const art = (n) => { const w = WORLDS[world]; return `art/w/${world}${w.era === undefined ? '' : '-' + w.era}-${n}.webp${n === 1 || n === 3 ? '?v=2' : ''}`; };
+  const art = (n) => { const w = WORLDS[world]; return `art/w/${world}${w.era === undefined ? '' : '-' + w.era}-${n}.webp?v=5`; };
 
   Object.entries(WORLDS).forEach(([key, w]) => $('picker').append(el('button', { type: 'button', textContent: w.name, value: key })));
   DIMS.forEach(([name, colour], i) => { const b = el('button', { type: 'button', value: i }, el('i'), el('span', { textContent: name })); b.style.setProperty('--c', colour); $('lights').append(b); });
@@ -214,10 +214,10 @@
   // ---- #1: Hero Digital-Twin Lens (lazy-loaded after window load) ------------------------------
   const hero = $('hero'), stage = hero.querySelector('.stage');
   if (!matchMedia('(max-aspect-ratio: 3/5)').matches) {
-    addEventListener('load', () => load('art/city-lens.webp').then(() => {
-      $('hero-lens').style.backgroundImage = 'url(art/city-lens.webp)';
-      // Gentle resting orbit passes near the bridge and lower dock without giving everything away immediately
-      glass(hero, stage, $('hero-lens'), $('hero-ring'), () => clamp(innerWidth * .105, 95, 185), () => [stage.offsetWidth * (.5 + .32 * Math.sin(performance.now() / 5600)), stage.offsetHeight * .74]);
+    addEventListener('load', () => load('art/city-lens.webp?v=2').then(() => {
+      $('hero-lens').style.backgroundImage = 'url(art/city-lens.webp?v=2)';
+      // Gentle resting path: along the lower docks, up to the old hill on one side and the moons on the other
+      glass(hero, stage, $('hero-lens'), $('hero-ring'), () => clamp(innerWidth * .105, 95, 185), () => { const u = Math.sin(performance.now() / 5600); return [stage.offsetWidth * (.5 + .37 * u), stage.offsetHeight * (.74 - .42 * Math.abs(u) ** 2.5)]; });
     }));
   }
 
