@@ -34,20 +34,28 @@ section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 /* Header */
 .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 22px; height: 68px; padding: 0 var(--gut); transition: background-color .3s, border-color .3s; border-bottom: 1px solid transparent; }
 .bar.solid { background: rgba(7, 11, 16, .95); backdrop-filter: blur(10px); border-bottom-color: rgba(39, 56, 69, .55); }
-.bar img { width: 158px; transition: opacity .3s; }
+.bar img { width: 158px; }
+.bar > a { transition: opacity .3s, visibility .3s; }
 .bar:not(.solid) > a { visibility: hidden; opacity: 0; }
 .bar nav { display: flex; gap: 20px; margin-left: auto; }
 .bar nav a, .status { font-family: var(--show); font-weight: 500; font-size: 15px; white-space: nowrap; }
 .bar nav a { padding: 12px 0; text-decoration: none; color: #c6d3d9; }
 .bar nav a:hover { color: #fff; }
-.status { color: var(--amber); }
-@media (min-width: 721px) { .bar:not(.solid) > a { display: none; } .bar:not(.solid) .status { order: -1; } }
-@media (min-width: 721px) and (max-width: 1160px) { .bar:not(.solid) nav { gap: 14px; } .bar:not(.solid) nav a { font-size: 14px; } }
-@media (min-width: 721px) and (max-width: 1000px) { .bar:not(.solid) nav { visibility: hidden; } }
+/* first screen: the note. After that the small logo takes its place, and the menu never moves */
+.status { position: absolute; left: var(--gut); top: 50%; transform: translateY(-50%); color: var(--amber); transition: opacity .3s, visibility .3s; }
+.bar.solid .status { visibility: hidden; opacity: 0; }
 
 /* The lens: a second picture, cut to a circle that follows the pointer */
 .peek { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: 100% 100%; clip-path: circle(var(--r, 0px) at var(--x, 50%) var(--y, 50%)); will-change: clip-path; }
 .ring { position: absolute; left: 0; top: 0; width: calc(var(--r, 0px) * 2); height: calc(var(--r, 0px) * 2); border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--light, #7fd8ff) 78%, #fff); box-shadow: 0 0 22px color-mix(in srgb, var(--light, #7fd8ff) 65%, transparent), inset 0 0 26px color-mix(in srgb, var(--light, #7fd8ff) 32%, transparent); transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 50%)); pointer-events: none; will-change: transform; }
+#hero-ring { border-width: 2px; border-color: rgba(206, 246, 255, .9); box-shadow: 0 0 34px rgba(96, 214, 255, .6), 0 0 110px rgba(96, 214, 255, .22), inset 0 0 44px rgba(96, 214, 255, .3); }
+#hero-ring::before { content: none; }
+#hero-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; filter: drop-shadow(0 0 5px rgba(96, 214, 255, .8)); }
+#hero-ring text { font: 600 11px var(--mono); fill: #a9ecff; }
+#hero-ring .ticks { stroke: #a9ecff; stroke-width: 5; stroke-dasharray: 1 6.16; opacity: .75; }
+#hero-ring .arc { stroke: #a9ecff; stroke-width: 1.5; stroke-dasharray: 150 334 40 201.8; opacity: .8; }
+#hero-age { position: absolute; left: 50%; top: calc(100% + 34px); transform: translateX(-50%); padding: 3px 9px; white-space: nowrap; font: 500 12px/1.4 var(--mono); color: #dff8ff; background: rgba(3, 17, 27, .82); border: 1px solid rgba(127, 216, 255, .55); }
+#hero-lens::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9%; background: linear-gradient(180deg, transparent, rgba(150, 236, 255, .20) 88%, rgba(225, 250, 255, .75) 99%, transparent); }
 .ring::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--light, #7fd8ff) 50%, transparent); }
 
 /* Opening / Hero */
@@ -326,8 +334,11 @@ dialog img { width: 100%; min-width: 1100px; max-width: none; margin: 0 auto; }
   .camera { transition: transform .85s cubic-bezier(.3, .7, .2, 1); }
   #incoming { transition: opacity .5s; }
   .ring::before { animation: spin 26s linear infinite; }
+  #hero-ring svg { animation: spin 60s linear infinite; }
+  #hero-lens::after { animation: sweep 5.5s linear infinite; }
   .end h2 b.world-circuit { animation: circuitFlow 8s linear infinite; }
-  @keyframes spin { to { transform: rotate(1turn); } }
+  @keyframes sweep { from { transform: translateY(-100%); } to { transform: translateY(1100%); } }
+@keyframes spin { to { transform: rotate(1turn); } }
   @keyframes circuitFlow {
     0% { background-position: 0 0, 0 0, 0% 50%; }
     100% { background-position: 28px 14px, 0 28px, 260% 50%; }

@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Michroma&family=Oxanium:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=20261227c">
+  <link rel="stylesheet" href="site.css?v=20261227d">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -74,7 +74,10 @@
           <img src="art/city-wide.webp" width="1344" height="756" fetchpriority="high" decoding="async" alt="Three-era coastal harbor triptych at twilight: an ancient Greco-Roman port on the left, a modern metropolitan container port in the center, and an off-world futuristic coastal city beneath ringed moons on the right.">
         </picture>
         <div class="peek" id="hero-lens" aria-hidden="true"></div>
-        <span class="ring" id="hero-ring" aria-hidden="true"></span>
+        <span class="ring" id="hero-ring" aria-hidden="true">
+          <svg viewBox="-200 -200 400 400"><path id="rim" d="M0-212a212 212 0 1 1-.1 0"/><circle r="205" class="ticks"/><circle r="231" class="arc"/><text><textPath href="#rim" textLength="1310">3›|#C ‹‹0#F 1:EF47* 7=0[7 =*33[|4 }9]#E *:C7‹ 303{/3E=A }3A5*:3 1‹15[7E [C/9+]=‹A</textPath></text></svg>
+          <b id="hero-age"></b>
+        </span>
         <canvas data-motion="dust" aria-hidden="true"></canvas>
       </div>
       <div class="pitch">
@@ -281,6 +284,6 @@
     <header><strong id="viewer-title"></strong><button type="button" id="viewer-close">Close</button></header>
     <div tabindex="0"><img id="viewer-img" alt=""></div>
   </dialog>
-  <script src="site.js?v=20261227c"></script>
+  <script src="site.js?v=20261227d"></script>
 </body>
 </html>
