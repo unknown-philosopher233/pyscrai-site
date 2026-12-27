@@ -25,8 +25,8 @@ h2 { font-size: clamp(27px, 3.3vw, 46px); line-height: 1.18; }
 /* The spectrum down the page: each section has its own colour, and its heading, menu link and side dot all glow with it. The last one is white light again */
 :is(#hero, [href="#hero"]) { --g: #ff4d4d; }
 :is(#prism, [href="#prism"]) { --g: #ff4d4d; }
-:is(#architect, [href="#architect"]) { --g: #3ddc84; }
-:is(#decides, [href="#decides"]) { --g: #ffae1f; }
+:is(#architect, [href="#architect"]) { --g: #ffae1f; }
+:is(#decides, [href="#decides"]) { --g: #3ddc84; }
 :is(#crisis, [href="#crisis"]) { --g: #3f97ff; }
 :is(#workstation, [href="#workstation"]) { --g: #fff04a; }
 :is(#horizon, [href="#horizon"]) { --g: #a566ff; }
