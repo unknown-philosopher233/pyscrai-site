@@ -120,10 +120,10 @@
   ];
   // One sentence, six phrases. Each phrase carries where it puts the world: [text, { dimension: positions on it }]
   const SAY = [
-    ['Who you are', '#ffa663', [
-      ['a night nurse', { 1: [0] }], ['a harbor pilot', { 1: [0] }], ['a village priest', { 1: [0] }], ['a family of five', { 1: [1] }], ['a crew of thieves', { 1: [1] }], ['a platoon sergeant', { 1: [1] }],
-      ['a jury of strangers', { 1: [1] }], ['a plant manager', { 1: [2] }], ['a ship’s computer', { 1: [2] }], ['a union organizer', { 1: [3] }], ['a lab full of AI agents', { 1: [3] }], ['a rival trading house', { 1: [3] }],
-      ['a prime minister', { 1: [4] }], ['a city under siege', { 1: [4] }], ['a rising empire', { 1: [4, 5] }], ['a species nobody has met', { 1: [4, 5] }]]],
+    ['Who it is about', '#ffa663', [
+      ['A night nurse', { 1: [0] }], ['A harbor pilot', { 1: [0] }], ['A village priest', { 1: [0] }], ['A family of five', { 1: [1] }], ['A crew of thieves', { 1: [1] }], ['A platoon sergeant', { 1: [1] }],
+      ['A jury of strangers', { 1: [1] }], ['A plant manager', { 1: [2] }], ['A ship’s computer', { 1: [2] }], ['A union organizer', { 1: [3] }], ['A lab full of AI agents', { 1: [3] }], ['A rival trading house', { 1: [3] }],
+      ['A prime minister', { 1: [4] }], ['A city under siege', { 1: [4] }], ['A rising empire', { 1: [4, 5] }], ['A species nobody has met', { 1: [4, 5] }]]],
     ['Where and when', '#63e6a1', [
       ['in one apartment, tonight', { 3: [0, 2] }], ['in a flooded city', { 3: [1, 3] }], ['in Athens, 431 BC', { 3: [1, 2] }], ['in Halifax, 1917', { 3: [1] }], ['in Berlin, 1948', { 3: [1, 2] }], ['in orbit, 2190', { 3: [1, 3] }],
       ['in a mining town, this winter', { 3: [2, 3] }], ['at a power plant, night shift', { 3: [3] }], ['on a trading floor, Monday', { 3: [3] }], ['on a frozen border', { 3: [1] }], ['in a small-town courtroom', { 3: [0, 2] }],
@@ -133,7 +133,7 @@
       ['A body has turned up', { 0: [1], 5: [2] }], ['Everyone just got a vote', { 0: [0], 5: [3] }], ['The strike starts tomorrow', { 0: [0, 3], 5: [2] }], ['The market opens in an hour', { 0: [3], 5: [3] }], ['Two heirs claim one crown', { 0: [0, 5], 5: [2] }],
       ['The signal came from inside', { 0: [1, 5], 5: [1] }], ['The map is wrong', { 0: [1, 4], 5: [0] }], ['The ceasefire ends at noon', { 0: [4, 5], 5: [3] }], ['The fleet is already moving', { 0: [4, 5], 5: [1] }]]],
     ['Who knows what', '#a18dff', [
-      ['nobody else knows yet', { 6: [3] }], ['four people hold the answer', { 6: [3] }], ['no two witnesses agree', { 6: [2, 4] }], ['every report is two days old', { 6: [4] }], ['your best source is guessing', { 6: [2, 4] }],
+      ['nobody else knows yet', { 6: [3] }], ['four people hold the answer', { 6: [3] }], ['no two witnesses agree', { 6: [2, 4] }], ['every report is two days old', { 6: [4] }], ['the best source is guessing', { 6: [2, 4] }],
       ['the other side has its own plan', { 6: [2] }], ['the whole city is watching', { 6: [1] }], ['everybody can see everything', { 6: [0] }]]],
     ['How time moves', '#ffd36e', [
       ['minute by minute', { 2: [2], 4: [1] }], ['hour by hour', { 2: [2], 4: [1] }], ['day by day', { 2: [1], 4: [0, 1] }], ['season by season', { 2: [0], 4: [1] }], ['a year at a time', { 2: [0], 4: [1] }], ['scene by scene', { 2: [2], 4: [2] }],
@@ -160,7 +160,7 @@
     for (const [on, off] of [['pointerenter', 'pointerleave'], ['focus', 'blur']]) { b.addEventListener(on, () => glow(i)); b.addEventListener(off, () => glow(open)); }
     return b;
   });
-  line.append('You are ', slots[0], ' ', slots[1], '. ', slots[2], ', and ', slots[3], '. Time moves ', slots[4], ', and ', slots[5], ' decides what happens.');
+  line.append(slots[0], ' ', slots[1], '. ', slots[2], ', and ', slots[3], '. Time moves ', slots[4], ', and ', slots[5], ' decides what happens.');
   const kinds = Object.keys(STARTS).map((name) => { const b = el('button', { type: 'button', textContent: name }); b.addEventListener('click', () => { hush(); start(name); if (small()) center($('starts'), b); }); return b; });
   $('starts').append(...kinds);
   const columns = DIMS.map(([name, colour, question, range]) => {
@@ -240,7 +240,7 @@
     const form = el('form', {}, own, el('button', { type: 'submit', textContent: 'Use it' }));
     form.addEventListener('submit', (e) => {
       e.preventDefault(); let t = own.value.trim().replace(/[.,;]+$/, ''); if (!t) return own.focus();
-      if (i === 2) t = t[0].toUpperCase() + t.slice(1);
+      if (i === 0 || i === 2) t = t[0].toUpperCase() + t.slice(1);
       said[i] = { n: -1, text: t, at: said[i].at }; choose(i);
     });
     menu.style.setProperty('--c', SAY[i][1]);
