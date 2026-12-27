@@ -41,7 +41,7 @@
     gliding = requestAnimationFrame(step);
   };
   const settle = () => {
-    if (!deck() || gliding || touching || still.matches || $('viewer').open) return;
+    if (!deck() || gliding || touching || $('viewer').open) return;
     const at = scrollY / innerHeight, way = Math.sign(at - from), edge = way > 0 ? Math.floor(at + .002) : Math.ceil(at - .002);
     go(Math.abs(at - edge) * innerHeight > 60 ? edge + way : edge);
   };

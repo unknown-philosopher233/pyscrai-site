@@ -147,14 +147,15 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 .answers button:hover { border-color: #ff8a7e; background: #14202b; }
 .answers button[aria-pressed=true] { background: #ff6257; border-color: #ff6257; color: #190605; }
 .answers button[aria-pressed=true] b, .answers button[aria-pressed=true] span { color: #190605; }
-.answers .nla { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid rgba(110, 175, 255, .45); background: linear-gradient(95deg, rgba(35, 92, 118, .92), rgba(62, 74, 158, .92)); }
+/* The free-form order: an outline and a teal title mark it out; the full colour is only for when it is chosen */
+.answers .nla { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; border: 1px dashed rgba(69, 224, 209, .6); }
 .answers .nla b, .answers .nla span { display: block; }
-.answers .nla b { color: #fff; }
-.answers .nla span { color: #d9ecff; }
-.answers .nla .badge { flex: none; padding: 4px 9px; border-radius: 3px; background: rgba(7, 11, 16, .55); border: 1px solid rgba(170, 220, 255, .35); color: #9eeaff; font: 600 11px/1.1 var(--mono); font-style: normal; letter-spacing: .04em; text-transform: uppercase; }
-.answers .nla:hover, .answers .nla[aria-pressed=true] { background: linear-gradient(95deg, #40c4b5, #62adff 55%, #8f82ff); border-color: transparent; }
-.answers .nla:hover b, .answers .nla:hover span, .answers .nla[aria-pressed=true] b, .answers .nla[aria-pressed=true] span { color: #061016; }
-.answers .nla:hover .badge, .answers .nla[aria-pressed=true] .badge { background: rgba(6, 16, 22, .82); color: #c7f6ff; }
+.answers .nla b { color: #7ff0e4; }
+.answers .nla .badge { flex: none; padding: 4px 9px; border-radius: 3px; background: none; border: 1px solid rgba(69, 224, 209, .35); color: #8fdcd3; font: 600 11px/1.1 var(--mono); font-style: normal; letter-spacing: .04em; text-transform: uppercase; }
+.answers .nla:hover { border-color: #45e0d1; background: #14202b; }
+.answers .nla[aria-pressed=true] { border: 1px solid transparent; background: linear-gradient(95deg, #40c4b5, #62adff 55%, #8f82ff); }
+.answers .nla[aria-pressed=true] b, .answers .nla[aria-pressed=true] span { color: #061016; }
+.answers .nla[aria-pressed=true] .badge { border-color: transparent; background: rgba(6, 16, 22, .82); color: #c7f6ff; }
 
 .fate-shell { border-radius: 6px; border: 1px solid var(--line); background: rgba(14, 21, 29, .95); overflow: hidden; box-shadow: 0 0 70px rgba(255, 90, 76, .11); }
 .fate-tabs { display: flex; border-bottom: 1px solid var(--line); background: #0a1017; }
