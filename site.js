@@ -7,17 +7,22 @@
 
   // ---- The deck --------------------------------------------------------------------------------
   const root = document.documentElement, panels = [...document.querySelectorAll('main > section')];
-  const deck = () => root.classList.contains('deck');
+  const deck = () => root.classList.contains('deck'), slides = () => root.classList.contains('slides'), stack = $('main');
   const phone = matchMedia('(max-width: 1000px)'), small = () => phone.matches && !deck();
   const center = (strip, b) => strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: still.matches ? 'instant' : 'smooth' });
   const fit = () => {
-    root.classList.toggle('deck', innerWidth >= 1000 && innerHeight >= 600);
+    // Every section is one screen: the deck on a computer, slides on a phone. Only a very low window scrolls freely
+    const wide = innerWidth >= 1000;
+    root.classList.toggle('deck', wide && innerHeight >= 520); root.classList.toggle('slides', !wide && innerHeight >= 460);
     root.style.setProperty('--h', (innerHeight / 860).toFixed(3));
-    if (!deck()) return;
+    if (!deck() && !slides()) return;
     for (const p of panels) {
       if (!p.classList.contains('fit')) continue;
-      let z = Math.min(p.id === 'horizon' ? 1 : 1.28, innerWidth / 1220);
-      do { p.style.setProperty('--z', z.toFixed(2)); z -= .03; } while (z > .5 && p.scrollHeight > p.clientHeight + 1);
+      let z = slides() ? clamp(Math.min(innerWidth / 430, innerHeight / 780), 1, 1.4) : Math.min(p.id === 'horizon' ? 1 : 1.28, innerWidth / 1220);
+      const least = slides() ? .7 : .5, over = () => p.scrollHeight > p.clientHeight + 1;
+      p.classList.remove('over');
+      do { p.style.setProperty('--z', z.toFixed(2)); z -= .03; } while (z > least && over());
+      p.classList.toggle('over', slides() && over());
     }
   };
   const here = () => Math.min(panels.length - 1, Math.round(scrollY / innerHeight));
@@ -46,7 +51,7 @@
     $('dots').append(...panels.map((p, i) => { const a = document.createElement('a'); a.href = '#' + p.id; a.title = names[i]; a.setAttribute('aria-label', names[i]); return a; }));
     // On a phone the header is the way around: it marks the section on screen and keeps its name in view
     const tabs = document.querySelector('.bar nav'), links = [...tabs.children];
-    const near = () => { let n = 0; panels.forEach((p, i) => { if (p.getBoundingClientRect().top <= innerHeight * .4) n = i; }); return scrollY + innerHeight > root.scrollHeight - 4 ? panels.length - 1 : n; };
+    const near = () => { let n = 0; panels.forEach((p, i) => { if (p.getBoundingClientRect().top <= innerHeight * .4) n = i; }); const box = slides() ? stack : root; return (slides() ? stack.scrollTop : scrollY) + box.clientHeight > box.scrollHeight - 4 ? panels.length - 1 : n; };
     let shown = '';
     const mark = () => {
       const at = here(), id = small() ? panels[near()].id : '';
@@ -56,10 +61,10 @@
       for (const a of links) if (a.hash === '#' + id) { a.setAttribute('aria-current', 'true'); center(tabs, a); } else a.removeAttribute('aria-current');
       if (id === 'hero') center(tabs, links[0]);
     };
-    addEventListener('scroll', mark, { passive: true }); mark();
+    addEventListener('scroll', mark, { passive: true }); stack.addEventListener('scroll', mark, { passive: true }); mark();
     from = here();
     addEventListener('scroll', soon, { passive: true });
-    addEventListener('wheel', (e) => { if (deck() && !e.ctrlKey && e.deltaY && !e.target.closest('.prism-rail')) { halt(); soon(); } }, { passive: true });
+    addEventListener('wheel', (e) => { if (deck() && !e.ctrlKey && e.deltaY && !e.target.closest('.menu')) { halt(); soon(); } }, { passive: true });
     addEventListener('touchstart', () => { touching = true; halt(); }, { passive: true });
     for (const x of ['touchend', 'touchcancel']) addEventListener(x, () => { touching = false; soon(); }, { passive: true });
     addEventListener('keydown', (e) => {
@@ -74,6 +79,7 @@
   fit();
   const landed = () => {
     fit(); const i = panels.findIndex((p) => '#' + p.id === location.hash);
+    if (slides() && i > 0 && !moved) panels[i].scrollIntoView({ behavior: 'instant' });
     if (deck() && i > 0 && !moved) { halt(); from = i; scrollTo({ top: i * innerHeight, behavior: 'instant' }); }
   };
   let moved = false;
@@ -83,7 +89,7 @@
 
   new IntersectionObserver(([e]) => $('bar').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' }).observe(document.querySelector('.hero'));
 
-  // ---- #2: The Scenario Prism (Workstation Split + Tighter Loupe + Isolated Canvas) ------------
+  // ---- #2: The Scenario Prism: a world in a sentence -----------------------------------
   const DIMS = [
     ['Simulation Emphasis', '#ff7a7f', 'What makes it tense?', ['Social', 'Investigative', 'Systemic', 'Economic', 'Operational', 'Adversarial']],
     ['Operational Scale', '#ffa663', 'Who decides?', ['Individual', 'Group', 'Facility', 'Organizational', 'Societal', 'Multiscale']],
@@ -94,45 +100,144 @@
     ['Epistemic Access', '#a18dff', 'Who can know what?', ['Omniscient', 'Shared', 'Situated', 'Compartmentalized', 'Mediated']],
     ['Adjudicative Spectrum', '#ff94c4', 'Who decides what happens?', ['Authored', 'Assisted', 'Bounded generative', 'Open generative']],
   ];
-  const AT = {
-    disaster: [[.71, .42], [.53, .53], [.66, .44], [.74, .28], [.44, .29], [.58, .22], [.21, .72], [.33, .29]],
-    strategic: [[.63, .86], [.45, .44], [.58, .86], [.82, .58], [.31, .66], [.64, .62], [.47, .62], [.33, .71]],
-    social: [[.48, .82], [.53, .41], [.41, .85], [.34, .63], [.52, .7], [.49, .52], [.23, .36], [.23, .51]],
-    narrative: [[.58, .74], [.75, .31], [.44, .72], [.34, .62], [.45, .6], [.5, .4], [.58, .66], [.23, .41]],
-    tactical: [[.27, .74], [.53, .31], [.71, .73], [.29, .6], [.39, .65], [.64, .36], [.36, .51], [.47, .45]],
-    industrial: [[.47, .26], [.55, .23], [.61, .86], [.32, .2], [.41, .68], [.48, .15], [.65, .55], [.19, .19]],
-    research: [[.55, .44], [.53, .31], [.5, .44], [.38, .33], [.38, .44], [.86, .34], [.18, .62], [.27, .31]],
+  // One sentence, six phrases. Each phrase carries where it puts the world: [text, { dimension: positions on it }]
+  const SAY = [
+    ['Who you are', '#ffa663', [
+      ['a night nurse', { 1: [0] }], ['a harbor pilot', { 1: [0] }], ['a village priest', { 1: [0] }], ['a family of five', { 1: [1] }], ['a crew of thieves', { 1: [1] }], ['a platoon sergeant', { 1: [1] }],
+      ['a jury of strangers', { 1: [1] }], ['a plant manager', { 1: [2] }], ['a ship’s computer', { 1: [2] }], ['a union organizer', { 1: [3] }], ['a lab full of AI agents', { 1: [3] }], ['a rival trading house', { 1: [3] }],
+      ['a prime minister', { 1: [4] }], ['a city under siege', { 1: [4] }], ['a rising empire', { 1: [4, 5] }], ['a species nobody has met', { 1: [4, 5] }]]],
+    ['Where and when', '#63e6a1', [
+      ['in one apartment, tonight', { 3: [0, 2] }], ['in a flooded city', { 3: [1, 3] }], ['in Athens, 431 BC', { 3: [1, 2] }], ['in Halifax, 1917', { 3: [1] }], ['in Berlin, 1948', { 3: [1, 2] }], ['in orbit, 2190', { 3: [1, 3] }],
+      ['in a mining town, this winter', { 3: [2, 3] }], ['at a power plant, night shift', { 3: [3] }], ['on a trading floor, Monday', { 3: [3] }], ['on a frozen border', { 3: [1] }], ['in a small-town courtroom', { 3: [0, 2] }],
+      ['in a school, last week of term', { 3: [0, 2] }], ['on a generation ship', { 3: [0, 3] }], ['in a kingdom that never existed', { 3: [0, 1] }]]],
+    ['What is happening', '#ff7a7f', [
+      ['The only bridge is failing', { 0: [2, 4], 5: [1] }], ['The food runs out in nine days', { 0: [2, 3], 5: [1] }], ['The reactor will not cool', { 0: [2, 4], 5: [3] }], ['An old friend wants a favor', { 0: [0], 5: [2] }], ['Someone in the room is lying', { 0: [0, 1], 5: [2] }],
+      ['A body has turned up', { 0: [1], 5: [2] }], ['Everyone just got a vote', { 0: [0], 5: [3] }], ['The strike starts tomorrow', { 0: [0, 3], 5: [2] }], ['The market opens in an hour', { 0: [3], 5: [3] }], ['Two heirs claim one crown', { 0: [0, 5], 5: [2] }],
+      ['The signal came from inside', { 0: [1, 5], 5: [1] }], ['The map is wrong', { 0: [1, 4], 5: [0] }], ['The ceasefire ends at noon', { 0: [4, 5], 5: [3] }], ['The fleet is already moving', { 0: [4, 5], 5: [1] }]]],
+    ['Who knows what', '#a18dff', [
+      ['nobody else knows yet', { 6: [3] }], ['four people hold the answer', { 6: [3] }], ['no two witnesses agree', { 6: [2, 4] }], ['every report is two days old', { 6: [4] }], ['your best source is guessing', { 6: [2, 4] }],
+      ['the other side has its own plan', { 6: [2] }], ['the whole city is watching', { 6: [1] }], ['everybody can see everything', { 6: [0] }]]],
+    ['How time moves', '#ffd36e', [
+      ['minute by minute', { 2: [2], 4: [1] }], ['hour by hour', { 2: [2], 4: [1] }], ['day by day', { 2: [1], 4: [0, 1] }], ['season by season', { 2: [0], 4: [1] }], ['a year at a time', { 2: [0], 4: [1] }], ['scene by scene', { 2: [2], 4: [2] }],
+      ['only when someone acts', { 2: [2], 4: [0] }], ['with every phone call', { 2: [1], 4: [2] }]]],
+    ['Who settles it', '#ff94c4', [
+      ['your rulebook', { 7: [0] }], ['your rulebook with a model filling gaps', { 7: [1] }], ['a model inside your limits', { 7: [2] }], ['an open-ended model', { 7: [3] }]]],
+  ];
+  const STARTS = {
+    'Disaster Response': [[0, 1, 0, 3, 1, 1], [1, 3, 0, 0, 0, 2]],
+    'Strategic Command': [[12, 4, 12, 5, 2, 2], [14, 2, 13, 4, 3, 2]],
+    'Social Simulation': [[3, 0, 3, 0, 0, 2], [9, 6, 7, 6, 2, 2], [6, 11, 6, 7, 2, 1]],
+    'Interactive Narratives': [[4, 13, 9, 2, 5, 3], [2, 10, 5, 1, 6, 3]],
+    'Tactical Engagement': [[5, 9, 11, 5, 0, 0], [5, 9, 12, 3, 1, 1]],
+    'Industrial Operations': [[7, 7, 2, 4, 0, 1], [11, 8, 8, 1, 1, 0]],
+    'Agentic Research': [[10, 12, 10, 1, 6, 2], [15, 5, 11, 0, 3, 3]],
   };
-  const WORLDS = {
-    disaster: { name: 'Disaster Response', could: 'A flooded city, a wildfire, a grid gone dark. Too little of everything, and a clock that keeps running.', years: [1926, 1976, 2026, 2076, 2126], era: 2, at: AT.disaster, a: [
-      ['Not enough of anything, for anyone', [2, 3, 4]], ['One coordinator, a whole city', [0, 3, 5]], ['From one ward to the whole coast', [0, 1, 2]], ['Fuel, power, water and public trust', [1, 3]],
-      ['Batteries drain whether you act or not', [1, 2]], ['The phone rings. Silence is an answer.', [2, 3]], ['Nobody knows what broke until someone looks', [2, 4]], ['Fixed rules for the drill, a referee for the surprise', [0, 1, 2]]] },
-    strategic: { name: 'Strategic Command', could: 'Rival powers, a trade war, a standoff in orbit. One voice speaks for millions, and the other side never says what it wants.', at: AT.strategic, a: [
-      ['Pressure, one step short of war', [3, 5]], ['One voice for a whole nation', [0, 4, 5]], ['A planet, moved in days and weeks', [0, 1]], ['Alliances, territory and treasure', [1, 2, 3]],
-      ['Every power moves, every turn', [0, 2]], ['An ultimatum lands with a deadline', [1, 2, 3]], ['Their real aim stays hidden', [3, 4]], ['Your rules set the price. A referee judges the move.', [1, 2, 3]]] },
-    social: { name: 'Social Simulation', could: 'A family, a workplace, a town that talks. Nobody carries a weapon, and everyone can do damage.', at: AT.social, a: [
-      ['What people owe each other', [0, 3]], ['One person, or a whole town of them', [0, 1, 4]], ['A room, an evening, one conversation', [1, 2]], ['Trust, debts and grudges', [0, 2]],
-      ['People act, and word gets around', [0, 2]], ['You can wait. The rumor won’t.', [0, 1, 2]], ['Everyone is keeping something back', [2, 3, 4]], ['People speak freely. A model weighs what it changed.', [1, 2, 3]]] },
-    narrative: { name: 'Interactive Narratives', could: 'A mystery, a heist, a story with no script. Your words move the plot, and the cast remembers.', at: AT.narrative, a: [
-      ['A question somebody doesn’t want answered', [0, 1]], ['One lead, a full cast', [0, 1]], ['Scene by scene, minute by minute', [2]], ['Stories, clues and who trusts whom', [0, 2]],
-      ['Characters with plans of their own', [0, 2]], ['Someone knocks, and wants a reply', [0, 2, 3]], ['Every witness saw a different night', [2, 3, 4]], ['From a fixed ending to one nobody wrote', [0, 1, 2, 3]]] },
-    tactical: { name: 'Tactical Engagement', could: 'Shields, armor or autonomous swarms. Orders written in secret, landing at the same moment.', ages: ['Legion', 'Today', 'A century on'], era: 1, at: AT.tactical, a: [
-      ['Two sides, one piece of ground', [4, 5]], ['A squad, a company, a whole front', [1, 3, 5]], ['From grid squares to single vehicles', [1, 2]], ['Ground, strength and who holds what', [1, 3]],
-      ['Both sides’ orders, landing at once', [0, 1]], ['Contact. Your unit wants one word.', [1, 2, 3]], ['You see what your scouts see', [2, 3, 4]], ['A rulebook, a referee, or both', [0, 1, 2]]] },
-    industrial: { name: 'Industrial Operations', could: 'A plant, a mine, a supply chain at its limit. Small faults add up, and stopping the line costs money.', at: AT.industrial, a: [
-      ['Output against safety', [2, 3, 4]], ['One operator, one shift, one company', [0, 2, 3]], ['Valve by valve, or site by site', [1, 2]], ['Pressure, stock, flow and wear', [1, 3]],
-      ['Processes run until someone stops them', [1, 2]], ['An alarm holds the line until you answer', [1, 3]], ['The sensor says fine. The sensor is wrong.', [2, 4]], ['Physics by rule, judgment by model', [0, 1, 2]]] },
-    research: { name: 'Agentic Research', could: 'A room of AI agents working one question. Each holds different evidence, and they don’t have to agree.', at: AT.research, a: [
-      ['Finding out before the money runs out', [1, 3]], ['A bench of agents, or a whole field', [0, 1, 3]], ['One experiment at a time, or a decade', [0, 1, 2]], ['Claims, sources and how sure we are', [0, 2, 3]],
-      ['Agents read, test and argue', [0, 1]], ['A result comes in that breaks the plan', [0, 1, 2]], ['Each agent holds one piece of the truth', [2, 3]], ['Open ideas, checked against fixed limits', [1, 2, 3]]] },
+  const box = $('saying'), line = $('sentence'), menu = $('menu'), threads = $('threads');
+  const said = STARTS['Disaster Response'][0].map((n, i) => ({ n, text: SAY[i][2][n][0], at: SAY[i][2][n][1] }));
+  let open = -1;
+  const slots = SAY.map(([label, colour], i) => {
+    const b = el('button', { type: 'button', className: 'slot' });
+    b.style.setProperty('--c', colour); b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => { hush(); open === i ? shut() : unfold(i); });
+    for (const [on, off] of [['pointerenter', 'pointerleave'], ['focus', 'blur']]) { b.addEventListener(on, () => glow(i)); b.addEventListener(off, () => glow(open)); }
+    return b;
+  });
+  line.append('You are ', slots[0], ' ', slots[1], '. ', slots[2], ', and ', slots[3], '. Time moves ', slots[4], ', and ', slots[5], ' decides what happens.');
+  const kinds = Object.keys(STARTS).map((name) => { const b = el('button', { type: 'button', textContent: name }); b.addEventListener('click', () => { hush(); start(name); if (small()) center($('starts'), b); }); return b; });
+  $('starts').append(...kinds);
+  const columns = DIMS.map(([name, colour, question, range]) => {
+    const li = el('li', { title: `${question} ${range.join(' · ')}` }, el('i', {}, ...range.map(() => el('b'))), el('span', { textContent: name }), el('strong'));
+    li.style.setProperty('--c', colour); return li;
+  });
+  $('dims').append(...columns);
+  $('tally').innerHTML = `${SAY.reduce((n, s) => n * s[2].length, 1).toLocaleString('en-US')} worlds from ${SAY.reduce((n, s) => n + s[2].length, 0)} phrases<span class="d-only">, before you write one of your own</span>.`;
+
+  // Eight threads, each from the phrase that sets a dimension down to that dimension
+  const NS = 'http://www.w3.org/2000/svg', owner = DIMS.map((_, d) => SAY.findIndex((s) => d in s[2][0][1]));
+  const thread = DIMS.map(([, colour], d) => {
+    const g = document.createElementNS(NS, 'linearGradient'), p = document.createElementNS(NS, 'path'), q = document.createElementNS(NS, 'path');
+    g.id = 'th' + d; g.setAttribute('gradientUnits', 'userSpaceOnUse');
+    for (const [at, o] of [[0, .10], [.5, .3], [1, .95]]) { const s = document.createElementNS(NS, 'stop'); s.setAttribute('offset', at); s.setAttribute('stop-color', colour); s.setAttribute('stop-opacity', o); g.append(s); }
+    p.setAttribute('stroke', `url(#th${d})`); q.setAttribute('stroke', colour); q.setAttribute('class', 'spark'); q.setAttribute('pathLength', '100');
+    threads.append(g, p, q); return { g, p, q };
+  });
+  const weave = () => {
+    const f = threads.getBoundingClientRect(); if (!f.width || !f.height) return;
+    threads.setAttribute('viewBox', `0 0 ${f.width} ${f.height}`);
+    const share = {}; owner.forEach((o) => { share[o] = (share[o] || 0) + 1; }); const used = {};
+    thread.forEach(({ g, p, q }, d) => {
+      const o = owner[d], parts = slots[o].getClientRects(), r = parts[parts.length - 1], c = columns[d].getBoundingClientRect(); if (!r) return;
+      const k = used[o] = (used[o] || 0) + 1, x = r.left - f.left + r.width * k / (share[o] + 1), y = r.bottom - f.top, X = c.left - f.left + c.width / 2, Y = f.height, m = Math.max(24, (Y - y) * .62);
+      const path = `M${x.toFixed(1)} ${y.toFixed(1)}C${x.toFixed(1)} ${(y + m).toFixed(1)} ${X.toFixed(1)} ${(Y - m).toFixed(1)} ${X.toFixed(1)} ${Y.toFixed(1)}`;
+      p.setAttribute('d', path); q.setAttribute('d', path);
+      for (const [a, v] of [['x1', 0], ['x2', 0], ['y1', y], ['y2', Y]]) g.setAttribute(a, v);
+    });
   };
-  const view = $('view'), camera = $('camera'), base = $('base'), next = $('incoming'), lens = $('lens'), ring = $('ring'), beam = $('beam');
-  let world = 'disaster', light = 0;
-  const art = (n) => { const w = WORLDS[world]; return `art/w/${world}${w.era === undefined ? '' : '-' + w.era}-${n}.webp?v=5`; };
+  const glow = (i) => { thread.forEach(({ p }, d) => p.classList.toggle('lit', owner[d] === i)); columns.forEach((c, d) => c.classList.toggle('lit', owner[d] === i)); };
+  const again = (n, cls) => { n.classList.remove(cls); void n.getBoundingClientRect(); n.classList.add(cls); };
+  const tell = (changed) => {
+    for (const i of changed) { slots[i].textContent = said[i].text; slots[i].setAttribute('aria-label', `${said[i].text}. ${SAY[i][0]}, press to change`); again(slots[i], 'new'); }
+    DIMS.forEach(([, , , range], d) => {
+      const at = said[owner[d]].at[d], c = columns[d];
+      [...c.firstChild.children].forEach((b, n) => b.classList.toggle('on', at.includes(n)));
+      c.lastChild.textContent = at.map((n) => range[n].split(':')[0]).join(' + ');
+      if (changed.includes(owner[d])) { again(c, 'new'); again(thread[d].q, 'go-now'); }
+    });
+    const p = $('prism'); if ((deck() || slides()) && p.scrollHeight > p.clientHeight + 1) fit();
+    weave();
+  };
+  const put = (i, n) => { said[i] = { n, text: SAY[i][2][n][0], at: SAY[i][2][n][1] }; };
+  const take = (set) => { shut(); const changed = set.flatMap((n, i) => said[i].n === n ? [] : [i]); set.forEach((n, i) => put(i, n)); tell(changed); };
+  const turns = {};
+  const start = (name) => {
+    const all = STARTS[name]; take(all[(turns[name] = (turns[name] ?? -1) + 1) % all.length]);
+    kinds.forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === name)));
+  };
+  const other = () => { const names = Object.keys(STARTS), now = kinds.findIndex((b) => b.getAttribute('aria-pressed') === 'true'); start(names[(now + 1 + Math.floor(Math.random() * (names.length - 1))) % names.length]); };
+  $('another').addEventListener('click', () => { hush(); other(); });
 
-  Object.entries(WORLDS).forEach(([key, w]) => $('picker').append(el('button', { type: 'button', textContent: w.name, value: key })));
-  DIMS.forEach(([name, colour], i) => { const b = el('button', { type: 'button', value: i }, el('i'), el('span', { textContent: name })); b.style.setProperty('--c', colour); $('lights').append(b); });
+  // The choices for one phrase, with a line to write your own
+  const shut = (back) => { if (open < 0) return; const b = slots[open]; b.setAttribute('aria-expanded', 'false'); menu.hidden = true; open = -1; glow(-1); if (back) b.focus(); };
+  const choose = (i) => { kinds.forEach((b) => b.setAttribute('aria-pressed', 'false')); shut(true); tell([i]); };
+  const unfold = (i) => {
+    shut(); open = i; glow(i); slots[i].setAttribute('aria-expanded', 'true');
+    const own = el('input', { type: 'text', maxLength: 60, placeholder: 'Or write your own', autocomplete: 'off', value: said[i].n < 0 ? said[i].text : '' }); own.setAttribute('aria-label', SAY[i][0] + ', in your own words');
+    const form = el('form', {}, own, el('button', { type: 'submit', textContent: 'Use it' }));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); let t = own.value.trim().replace(/[.,;]+$/, ''); if (!t) return own.focus();
+      if (i === 2) t = t[0].toUpperCase() + t.slice(1);
+      said[i] = { n: -1, text: t, at: said[i].at }; choose(i);
+    });
+    menu.style.setProperty('--c', SAY[i][1]);
+    menu.replaceChildren(el('p', { textContent: SAY[i][0] }), el('div', {}, ...SAY[i][2].map(([t], n) => { const b = el('button', { type: 'button', textContent: t }); b.setAttribute('aria-pressed', String(said[i].n === n)); b.addEventListener('click', () => { put(i, n); choose(i); }); return b; })), form);
+    menu.hidden = false;
+    const f = box.getBoundingClientRect(), k = f.width / box.offsetWidth || 1, r = slots[i].getClientRects()[0] || f;
+    menu.style.left = clamp((r.left - f.left) / k, 0, Math.max(0, box.offsetWidth - menu.offsetWidth)) + 'px';
+    menu.style.top = (r.bottom - f.top) / k + 10 + 'px';
+    const spare = menu.getBoundingClientRect().bottom - $('prism').getBoundingClientRect().bottom + 10;
+    if (deck() && spare > 0) menu.style.top = parseFloat(menu.style.top) - spare / k + 'px';
+    menu.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
+  };
+  menu.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    if (e.key === 'Escape') return shut(true);
+    const way = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!way) return;
+    e.preventDefault(); const all = [...menu.querySelectorAll('div button, input')]; all[(all.indexOf(document.activeElement) + way + all.length) % all.length].focus();
+  });
+  addEventListener('pointerdown', (e) => { if (open >= 0 && !e.target.closest('#menu, .slot')) shut(); });
 
+  // Left alone, it says four more worlds and then stops. Any press stops it for good
+  let left = still.matches ? 0 : 4, timer = 0, near = false;
+  const hush = () => { left = 0; clearInterval(timer); };
+  timer = setInterval(() => { if (!near || document.hidden || box.matches(':hover, :focus-within')) return; if (!left--) return hush(); other(); }, 6500);
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) weave(); }, { threshold: .4 }).observe(box);
+  new ResizeObserver(weave).observe(box); document.fonts?.ready.then(weave);
+  kinds[0].setAttribute('aria-pressed', 'true'); turns['Disaster Response'] = 0;
+  tell([0, 1, 2, 3, 4, 5]);
+
+  // The lens in the opening: a second picture, cut to a circle that follows the pointer
+  const ready = new Map();
+  const load = (src) => { if (!ready.has(src)) { const i = new Image(); i.src = src; ready.set(src, i.decode().catch(() => ready.delete(src))); } return ready.get(src); };
   const glass = (area, stage, disc, rim, radius, rest, moved, own) => {
     let x = 0, y = 0, tx = 0, ty = 0, held = false, seen = false, frame = 0, init = false;
     const put = () => {
@@ -158,93 +263,6 @@
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !frame) frame = requestAnimationFrame(tick); }).observe(area);
     return { free: () => { held = false; }, put, to: (a, b) => { held = true; tx = a; ty = b; }, at: () => [x, y] };
   };
-
-  let camX = 0, camY = 0;
-  const spot = () => { const [x, y] = WORLDS[world].at[light]; return [x * camera.offsetWidth, y * camera.offsetHeight]; };
-  const frameUp = () => {
-    const [x, y] = spot();
-    camX = clamp(view.clientWidth / 2 - x, Math.min(0, view.clientWidth - camera.offsetWidth), 0);
-    camY = clamp(view.clientHeight / 2 - y, Math.min(0, view.clientHeight - camera.offsetHeight), 0);
-    camera.style.transform = `translate(${camX.toFixed(1)}px, ${camY.toFixed(1)}px)`;
-  };
-  const aim = (x, y) => {
-    const dx = x + camX - beam.parentElement.offsetLeft, dy = Math.max(40, y + camY - beam.parentElement.offsetTop - beam.offsetTop);
-    beam.style.transform = `rotate(${(-Math.atan2(dx, dy)).toFixed(3)}rad) scale(1.4, ${((Math.hypot(dx, dy) + 30) / 100).toFixed(2)})`;
-  };
-  // Tighter inspection loupe (~96-132px radius) isolated strictly inside #view
-  const ownTouch = (e) => small() && e.pointerType !== 'mouse';
-  const prismLens = glass(view, camera, lens, ring, () => small() ? clamp(view.clientWidth * .28, 104, 132) : clamp(Math.min(view.clientWidth * .12, view.clientHeight * .21), 96, 132), spot, aim, ownTouch);
-  // By touch: drag the picture sideways under the lens, or tap to send the lens somewhere. Up and down still scrolls the page
-  let grab = null;
-  view.addEventListener('pointerdown', (e) => { grab = ownTouch(e) && e.isPrimary ? { x: e.clientX, cam: camX, lens: prismLens.at(), pan: false } : null; });
-  view.addEventListener('pointermove', (e) => {
-    if (!grab || !e.isPrimary) return;
-    const dx = e.clientX - grab.x;
-    if (!grab.pan && Math.abs(dx) < 8) return;
-    if (!grab.pan) { grab.pan = true; camera.style.transition = 'none'; }
-    camX = clamp(grab.cam + dx, Math.min(0, view.clientWidth - camera.offsetWidth), 0);
-    camera.style.transform = `translate(${camX.toFixed(1)}px, ${camY.toFixed(1)}px)`;
-    // the lens stays put on screen; once the picture runs out, the rest of the drag moves the lens toward that edge
-    const spare = grab.cam + dx - camX, [lx, ly] = grab.lens;
-    prismLens.to(clamp(lx + grab.cam - spare, 40, view.clientWidth - 40) - camX, ly);
-  });
-  const drop = (e) => {
-    if (!grab) return;
-    const b = camera.getBoundingClientRect();
-    if (!grab.pan && e.type === 'pointerup') prismLens.to(e.clientX - b.left, e.clientY - b.top);
-    camera.style.transition = ''; grab = null;
-  };
-  for (const ev of ['pointerup', 'pointercancel']) view.addEventListener(ev, drop);
-  new ResizeObserver(frameUp).observe(view);
-
-  const ready = new Map();
-  const load = (src) => { if (!ready.has(src)) { const i = new Image(); i.src = src; ready.set(src, i.decode().catch(() => ready.delete(src))); } return ready.get(src); };
-  let turn = 0;
-  const showScene = async () => {
-    const src = art(0), mine = ++turn;
-    if (base.getAttribute('src') === src && next.style.opacity !== '1') return;
-    await load(src); if (mine !== turn) return;
-    next.src = src; await next.decode().catch(() => {}); if (mine !== turn) return;
-    next.style.opacity = 1;
-    setTimeout(async () => { if (mine !== turn) return; base.src = src; await base.decode().catch(() => {}); if (mine === turn) next.style.opacity = 0; }, still.matches ? 0 : 520);
-  };
-  const showLens = async () => { const src = art(light + 1); await load(src); if (src === art(light + 1)) lens.style.backgroundImage = `url(${src})`; };
-
-  const words = () => {
-    const w = WORLDS[world], [name, colour, question, range] = DIMS[light], [answer, on] = w.a[light];
-    $('prism').style.setProperty('--light', colour);
-    $('could').textContent = w.could;
-    $('question').textContent = `${name} — ${question}`;
-    $('answer').textContent = answer;
-    $('range').setAttribute('aria-label', name + ': where this kind of world could sit');
-    $('range').replaceChildren(...range.map((t, i) => el('li', { textContent: t, className: on.includes(i) ? 'on' : '' })));
-    base.alt = `${w.name} simulation viewport.`;
-    $('picker').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === world)));
-    $('lights').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.value === light)));
-  };
-  const clock = () => {
-    const w = WORLDS[world], box = $('time');
-    box.hidden = w.era === undefined;
-    if (w.years) {
-      const year = el('b', { textContent: w.years[w.era] });
-      const range = el('input', { type: 'range', id: 'year', min: 0, max: w.years.length - 1, step: 1, value: w.era });
-      range.setAttribute('aria-label', 'Year'); range.setAttribute('aria-valuetext', w.years[w.era]);
-      range.addEventListener('input', () => { w.era = +range.value; year.textContent = w.years[w.era]; range.setAttribute('aria-valuetext', w.years[w.era]); showScene(); showLens(); });
-      box.replaceChildren(el('p', {}, el('span', { textContent: 'Same harbor, any year' }), year), range);
-      if (seenPrism) w.years.forEach((_, i) => load(`art/w/${world}-${i}-0.webp`));
-    } else if (w.ages) {
-      const row = el('div', {}, ...w.ages.map((t, i) => { const b = el('button', { type: 'button', textContent: t }); b.setAttribute('aria-pressed', String(i === w.era)); b.addEventListener('click', () => { w.era = i; press(row, b); showScene(); showLens(); }); return b; }));
-      row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Age');
-      box.replaceChildren(el('p', { textContent: 'Same valley, any age' }), row);
-      if (seenPrism) w.ages.forEach((_, i) => load(`art/w/${world}-${i}-0.webp`));
-    }
-  };
-  let seenPrism = false;
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { seenPrism = true; o.disconnect(); showLens(); clock(); } }, { rootMargin: '400px' }).observe(view);
-  $('picker').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.value === world) return; world = b.value; if (small()) center($('picker'), b); prismLens.free(); lens.style.backgroundImage = 'none'; words(); clock(); showScene(); showLens(); frameUp(); });
-  $('lights').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; light = +b.value; if (small()) center($('lights'), b); prismLens.free(); words(); showLens(); frameUp(); });
-  $('lights').addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b) load(art(+b.value + 1)); });
-  words(); clock(); frameUp();
 
   // ---- #1: Hero Digital-Twin Lens (lazy-loaded after window load) ------------------------------
   const hero = $('hero'), stage = hero.querySelector('.stage');
@@ -372,7 +390,8 @@
     press($('answers'), b);
     activeFate = b.dataset.fate;
     renderFate();
-    if (small()) $('fate-tabs').parentElement.scrollIntoView({ block: 'start', behavior: still.matches ? 'instant' : 'smooth' });
+    $('answers').closest('.call').classList.add('chosen');
+    if (small() && !slides()) $('fate-tabs').parentElement.scrollIntoView({ block: 'start', behavior: still.matches ? 'instant' : 'smooth' });
   });
   $('fate-tabs').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;

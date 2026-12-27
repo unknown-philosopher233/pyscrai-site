@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Michroma&family=Oxanium:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=20261227d">
+  <link rel="stylesheet" href="site.css?v=20261227e">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -89,42 +89,25 @@
       </div>
     </section>
 
-    <section class="prism" id="prism">
-      <div class="prism-split">
-        <aside class="prism-rail" aria-label="Scenario controls">
+    <section class="prism fit" id="prism">
+      <div class="wide">
+        <div class="prism-top">
           <div class="intro">
-            <h2>Hold a world up to the light</h2>
-            <p>Every world answers the same eight questions, from fixed rules to open generation. Pick a domain, sweep the lens across the viewport, and inspect each dimension below.</p>
+            <h2>Any world you can put into words</h2>
+            <p class="m-only short">Tap a glowing phrase to change it.</p>
+            <p>Press a glowing phrase to change it, or write your own. Every answer shifts the eight dimensions your Scenario runs on.</p>
           </div>
-          <div class="picker" id="picker" role="group" aria-label="Choose a kind of world"></div>
-          <p class="could" id="could"></p>
-          <div class="time" id="time" hidden></div>
-        </aside>
-        <div class="view" id="view">
-          <div class="camera" id="camera">
-            <img id="base" src="art/w/disaster-2-0.webp" width="1920" height="960" alt="Disaster Response simulation viewport." loading="lazy" decoding="async">
-            <img id="incoming" width="1920" height="960" alt="" aria-hidden="true" decoding="async">
-            <div class="peek" id="lens" aria-hidden="true"></div>
-            <span class="ring" id="ring" aria-hidden="true"></span>
-          </div>
-          <span class="edges" aria-hidden="true"></span>
-          <div class="source" aria-hidden="true"><span id="beam"></span><img src="art/prism-light.webp" width="420" height="660" alt="" loading="lazy" decoding="async"></div>
-          <span class="lens-hint" aria-hidden="true"><span class="d-only">Move pointer over viewport to inspect</span><span class="m-only">Drag to look around, tap to move the lens</span></span>
+          <div class="starts" id="starts" role="group" aria-label="Start from a kind of world"></div>
         </div>
-      </div>
-
-      <div class="prism-dock">
-        <div class="reading wide" id="reading" aria-live="polite">
-          <div class="reading-copy">
-            <p id="question"></p>
-            <strong id="answer"></strong>
-          </div>
-          <ol id="range" aria-label="The range for this dimension"></ol>
+        <div class="saying" id="saying">
+          <svg class="threads" id="threads" aria-hidden="true"></svg>
+          <p class="sentence" id="sentence"></p>
+          <div class="menu" id="menu" hidden></div>
         </div>
-        <div class="lights" id="lights" role="group" aria-label="The eight dimensions of the Scenario Prism"></div>
-        <div class="after wide">
-          <p>A genre is just a familiar set of answers. Answer differently, and you’re somewhere new.</p>
-          <button class="quiet" type="button" id="full-prism">See the full prism</button>
+        <ol class="dims" id="dims" aria-label="Where this world sits on the eight dimensions"></ol>
+        <div class="after">
+          <p><button class="go" type="button" id="another">Another world</button> <span id="tally"></span></p>
+          <p class="next">Give the <a href="#architect">Architect</a> a few paragraphs like this and it drafts the Scenario. <button class="plain" type="button" id="full-prism">See the full prism</button></p>
         </div>
       </div>
     </section>
@@ -205,6 +188,7 @@
         <div class="intro">
           <h2>Meet the Architect</h2>
           <p>An AI co-author that knows PyScrAi’s ontology and your active Scenario. Query the guides, propose reviewed diffs in plain English, or ingest raw prose into a structured manifest. It proposes. You decide.</p>
+          <p class="m-only short">Your AI co-author. It proposes. You decide.</p>
         </div>
         <div class="desk">
           <div class="modes" id="modes" role="group" aria-label="What you can do with the Architect">
@@ -271,6 +255,7 @@
     <section class="end wide" id="build">
       <h2>What kind of <b class="world-circuit">World</b> would you build?</h2>
       <a class="go" href="mailto:tyler@pyscrai.dev">Write to tyler@pyscrai.dev</a>
+      <p class="note m-only">PyScrAi is in active development</p>
     </section>
   </main>
   <nav class="dots" id="dots" aria-label="Sections"></nav>
@@ -284,6 +269,6 @@
     <header><strong id="viewer-title"></strong><button type="button" id="viewer-close">Close</button></header>
     <div tabindex="0"><img id="viewer-img" alt=""></div>
   </dialog>
-  <script src="site.js?v=20261227d"></script>
+  <script src="site.js?v=20261227e"></script>
 </body>
 </html>
