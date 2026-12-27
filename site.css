@@ -293,7 +293,8 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 .vision { max-width: 980px; margin-top: 26px; font: 500 clamp(20px, 2vw, 27px)/1.58 var(--show); color: #e4edf4; text-shadow: 0 1px 14px #070b10; }
 
 .end { padding-top: 90px; padding-bottom: 90px; text-align: center; background: #070b10 url(art/build-wide.webp) center 54% / cover no-repeat; }
-.end h2 { max-width: 1160px; margin: 0 auto 38px; font-size: clamp(28px, 4.3vw, 62px); line-height: 1.25; }
+.end h2 { margin: 0 auto 38px; font-size: clamp(24px, 3.8vw, 62px); line-height: 1.25; }
+.end h2 span { white-space: nowrap; }
 .end .tell { margin-bottom: 14px; color: #c7d5dd; font: 500 19px/1.3 var(--show); }
 .end h2 b.world-circuit {
   display: inline-block;
@@ -372,7 +373,7 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 .deck .shots { flex: none; }
 .deck .shots figure { flex-basis: min(86vw, calc((100svh - 380px) * 1.7778)); }
 .deck .horizon { padding-top: 46svh; background-size: max(100vw, 240svh) auto; }
-.deck .end { height: calc(100svh - 72px); padding: 68px var(--gut) 0; display: grid; place-content: center; justify-items: center; }
+.deck .end { height: calc(100svh - 72px); padding: 68px 24px 0; display: grid; place-content: center; justify-items: center; }
 .deck footer { height: 72px; padding-top: 0; padding-bottom: 0; }
 
 /* Parts that only one size shows */
@@ -549,7 +550,7 @@ html.slides, .slides body { height: 100%; overflow: hidden; }
 .slides .vision { margin-top: 14px; font-size: 18px; line-height: 1.5; }
 @media (max-aspect-ratio: 4/5) { .end { background-image: url(art/build-tall.webp); background-position: center 46%; } }
 .slides .end { display: grid; place-content: center; justify-items: center; padding: 0 var(--gut); }
-.slides .end h2 { margin-bottom: 30px; font-size: clamp(28px, 8vw, 44px); }
+.slides .end h2 { margin-bottom: 30px; font-size: clamp(23px, 7vw, 44px); }
 .slides .end .note { display: block; margin-top: 26px; }
 
 /* A phone on its side */
