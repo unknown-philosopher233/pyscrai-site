@@ -113,6 +113,7 @@ section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 .door svg { display: block; width: 100%; height: 100%; margin-left: -40.7%; overflow: visible; filter: drop-shadow(0 0 5px rgba(214, 228, 255, .75)) drop-shadow(0 0 18px rgba(124, 107, 255, .75)); transform-origin: 40.7% 60%; transition: transform .35s, filter .35s; }
 .door::before { content: ""; position: absolute; inset: -55%; margin-left: -81.4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(124, 107, 255, .42), rgba(98, 173, 255, .12) 55%, transparent); pointer-events: none; }
 .door span { position: absolute; left: 76%; top: 50%; font: 600 16px/1.2 var(--show); white-space: nowrap; transform: translateY(-50%); transition: color .25s, text-shadow .25s; }
+.door:focus-visible { outline: none; } .door:focus-visible svg { outline: 2px solid var(--cyan); outline-offset: 6px; border-radius: 3px; }
 .door:hover svg, .door:focus-visible svg { transform: scale(1.09); filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 30px rgba(148, 130, 255, 1)); }
 .door:hover span, .door:focus-visible span { color: #fff; text-shadow: 0 0 16px rgba(160, 145, 255, .95); }
 .threads .spark { stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 7 200; stroke-dashoffset: 7; opacity: 0; }
@@ -155,7 +156,7 @@ section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 .crisis .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 11, 16, .88) 0%, rgba(7, 11, 16, .28) 18%, rgba(7, 11, 16, .76) 56%, #070b10 96%), linear-gradient(90deg, rgba(7, 11, 16, .82), rgba(7, 11, 16, .18) 65%); }
 .crisis > .wide { position: relative; margin-top: -180px; }
 .crisis .intro { margin-bottom: 26px; }
-.crisis .intro h2 { max-width: 19em; } .deck .crisis .intro h2 span { white-space: nowrap; }
+.crisis .intro h2 { max-width: 19em; } .crisis .intro h2 span { white-space: nowrap; }
 .call { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 .brief { display: grid; gap: 8px; padding: 14px 16px; border-radius: 6px; background: rgba(12, 19, 27, .92); border: 1px solid var(--line); }
 .brief li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; border-bottom: 1px solid rgba(39, 56, 69, .45); padding-bottom: 7px; }
@@ -381,7 +382,7 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 .deck .fit > .wide, .deck .judge.fit > * { flex: none; }
 /* Headings and the lines under them keep one size on every screen, however far its section is scaled to fit */
 .deck section .intro h2, .deck .horizon h2 { font-size: calc(clamp(26px, min(3vw, 5.6svh), 46px) / var(--z, 1)); line-height: 1.16; }
-.deck .intro p { margin-top: calc(12px / var(--z, 1)); font-size: calc(16.5px / var(--z, 1)); }
+.deck .intro p { max-width: none; margin-top: calc(12px / var(--z, 1)); font-size: calc(16.5px / var(--z, 1)); }
 .deck .fit .intro, .deck .work .intro { max-width: none; margin-bottom: calc(24px / var(--z, 1)); }
 .deck .last, .deck .pledge { font-size: calc(18px / var(--z, 1)); }
 .deck .fit .note { font-size: calc(13.5px / var(--z, 1)); }
