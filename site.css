@@ -102,7 +102,7 @@ section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 .starts button[aria-pressed=true] { border-color: #a9b4ff; background: rgba(90, 95, 240, .24); color: #fff; font-weight: 600; }
 .saying { position: relative; margin-top: 26px; min-height: calc(38px * 1.5 * 4 + 140px); }
 .sentence { position: relative; font: 500 38px/1.5 var(--show); letter-spacing: -.012em; color: #e8f0f4; text-wrap: pretty; }
-.slot { display: inline; padding: 0 2px; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; color: color-mix(in srgb, var(--c) 82%, #fff); text-shadow: 0 0 22px color-mix(in srgb, var(--c) 55%, transparent); text-decoration: underline 2px color-mix(in srgb, var(--c) 60%, transparent); text-underline-offset: .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.slot { display: inline-block; padding: 0 2px; cursor: pointer; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; color: color-mix(in srgb, var(--c) 82%, #fff); text-shadow: 0 0 22px color-mix(in srgb, var(--c) 55%, transparent); text-decoration: underline 2px color-mix(in srgb, var(--c) 60%, transparent); text-underline-offset: .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .slot:hover, .slot[aria-expanded=true] { color: #fff; text-decoration-color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); }
 .threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; overflow: visible; }
 .threads path { stroke-width: 1.4; opacity: .8; transition: stroke-width .2s, opacity .2s; }
@@ -445,6 +445,7 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 
 /* Phones and small tablets: every section one tap away, the sentence large, its choices in a sheet at the bottom */
 @media (max-width: 1000px) {
+  .slot { display: inline; }
   html { scroll-padding-top: 52px; }
   .hero { --top: 52px; }
   .d-only, .bar > .status, .bar > a:not(.home) { display: none; }
@@ -510,18 +511,25 @@ html.slides, .slides body { height: 100%; overflow: hidden; }
 .slides .starts { flex: none; margin: 0 calc(var(--gut) / var(--z, 1) * -1); padding: 0 calc(var(--gut) / var(--z, 1)); }
 .slides .starts button { min-height: 40px; }
 .slides .saying { display: grid; flex: 1 0 auto; align-content: center; margin: 12px 0 10px; }
-.slides .sentence { min-height: calc(1.42em * 7); font-size: 23px; line-height: 1.42; }
+.slides .sentence { min-height: calc(1.46em * 7); font-size: 24px; line-height: 1.46; text-wrap: pretty; }
 .slides .after p:first-child { display: flex; align-items: center; gap: 14px; flex: none; margin: 0 0 14px; font-size: 13.5px; line-height: 1.35; }
 .slides .after .go { flex: none; margin: 0; padding: 11px 22px; font-size: 16px; }
 .slides .tally .word { display: none; } .slides .reel { gap: 3px; font-size: 16px; line-height: 28px; } .slides .reel i { width: 23px; height: 28px; } .slides .reel b { transform: translateY(calc(var(--n, 0) * -28px)); }
-.slides .dims { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
-.slides .dims i { height: 4px; }
-.slides .dims li { min-height: 37px; }
-.slides .dims span { margin-top: 4px; font-size: 11.5px; line-height: 1.2; }
-.slides .dims strong { margin-top: 1px; font-size: 14.5px; line-height: 1.2; }
+/* On a phone the eight dimensions are one short line of colours, not a chart */
+.slides .dims { display: flex; flex: none; flex-wrap: wrap; gap: 5px 14px; }
+.slides .dims li { display: flex; flex: none; white-space: nowrap; align-items: center; gap: 6px; min-height: 0; }
+.slides .dims i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.slides .dims i b { display: none; }
+.slides .dims span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.slides .dims strong { margin: 0; font-size: 13.5px; line-height: 1.3; }
 
 .slides .call { display: flex; flex-direction: column; flex: 1 0 auto; gap: 10px; }
 .slides .call-left { flex: none; }
+/* Decide: first the reports and the choice, and the outcome only once an order is given */
+.slides .call:not(.chosen) .call-right { display: none; }
+.slides .call:not(.chosen) .answers button { min-height: 66px; }
+.slides .call:not(.chosen) .comms-card, .slides .call:not(.chosen) .answers { margin-top: 14px; }
+.slides .crisis .wide:not(:has(.chosen)) .intro p, .slides .judge .intro p { display: block; margin-top: 7px; font-size: 15px; line-height: 1.42; }
 .slides .brief { gap: 5px; padding: 9px 12px; }
 .slides .brief li { padding-bottom: 5px; }
 .slides .brief span { font-size: 11px; }
@@ -551,6 +559,8 @@ html.slides, .slides body { height: 100%; overflow: hidden; }
 .slides .profiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: none; gap: 7px; margin-bottom: 11px; }
 .slides .profiles button { min-height: 40px; padding: 6px 8px; font-size: 14px; }
 .slides .console { display: flex; flex-direction: column; flex: 1 0 auto; align-items: stretch; gap: 11px; }
+/* Authority: two levers are enough to see the contract change; the kinds of run set the rest */
+.slides .dial:nth-child(n + 3) { display: none; }
 .slides .dials { order: 1; flex: 1 0 auto; grid-auto-rows: 1fr; gap: 7px; }
 .slides .dial { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0; border: 0; background: none; }
 .slides .dial h3 { font-size: 13.5px; line-height: 1.2; color: var(--soft); }

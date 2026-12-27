@@ -20,7 +20,7 @@
     for (const p of panels) {
       if (!p.classList.contains('fit')) continue;
       let z = slides() ? clamp(Math.min(innerWidth / 430, innerHeight / 780), 1, 1.4) : Math.min(p.id === 'horizon' ? 1 : 1.28, innerWidth / 1220);
-      const least = slides() ? .7 : .5, over = () => p.scrollHeight > p.clientHeight + 1;
+      const least = slides() ? .82 : .5, over = () => p.scrollHeight > p.clientHeight + 1;
       p.classList.remove('over');
       do { p.style.setProperty('--z', z.toFixed(2)); z -= .03; } while (z > least && over());
       p.classList.toggle('over', slides() && over());
@@ -155,7 +155,9 @@
   const said = STARTS['Disaster Response'][0].map((n, i) => ({ n, text: SAY[i][2][n][0], at: SAY[i][2][n][1] }));
   let open = -1;
   const slots = SAY.map(([label, colour], i) => {
-    const b = el('button', { type: 'button', className: 'slot' });
+    // A span, not a button element: only then does a long phrase wrap inside the sentence like the words around it
+    const b = el('span', { className: 'slot', tabIndex: 0 }); b.setAttribute('role', 'button');
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); b.click(); } });
     b.style.setProperty('--c', colour); b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
     b.addEventListener('click', () => { hush(); open === i ? shut() : unfold(i); });
     for (const [on, off] of [['pointerenter', 'pointerleave'], ['focus', 'blur']]) { b.addEventListener(on, () => glow(i)); b.addEventListener(off, () => glow(open)); }
@@ -426,7 +428,7 @@
     press($('answers'), b);
     activeFate = b.dataset.fate;
     renderFate();
-    $('answers').closest('.call').classList.add('chosen');
+    $('answers').closest('.call').classList.add('chosen'); if (slides()) fit();
     if (small() && !slides()) $('fate-tabs').parentElement.scrollIntoView({ block: 'start', behavior: still.matches ? 'instant' : 'smooth' });
   });
   $('fate-tabs').addEventListener('click', (e) => {
