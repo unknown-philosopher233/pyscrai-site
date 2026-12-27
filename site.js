@@ -10,6 +10,7 @@
   const deck = () => root.classList.contains('deck'), slides = () => root.classList.contains('slides'), stack = $('main');
   const phone = matchMedia('(max-width: 1000px)'), small = () => phone.matches && !deck();
   const center = (strip, b) => strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: still.matches ? 'instant' : 'smooth' });
+  let mark = () => {};
   const fit = () => {
     // Every section is one screen: the deck on a computer, slides on a phone. Only a very low window scrolls freely
     const wide = innerWidth >= 1000;
@@ -53,7 +54,9 @@
     const tabs = document.querySelector('.bar nav'), links = [...tabs.children];
     const near = () => { let n = 0; panels.forEach((p, i) => { if (p.getBoundingClientRect().top <= innerHeight * .4) n = i; }); const box = slides() ? stack : root; return (slides() ? stack.scrollTop : scrollY) + box.clientHeight > box.scrollHeight - 4 ? panels.length - 1 : n; };
     let shown = '';
-    const mark = () => {
+    mark = () => {
+      // The first screen says "In development"; every other one shows the small logo
+      $('bar').classList.toggle('solid', deck() ? scrollY > innerHeight * .5 : panels[0].getBoundingClientRect().bottom < 120);
       const at = here(), id = small() ? panels[near()].id : deck() ? panels[at].id : '';
       [...$('dots').children].forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
       if (id === shown) return;
@@ -61,7 +64,7 @@
       for (const a of links) if (a.hash === '#' + id) { a.setAttribute('aria-current', 'true'); if (small()) center(tabs, a); } else a.removeAttribute('aria-current');
       if (id === 'hero' && small()) center(tabs, links[0]);
     };
-    addEventListener('scroll', mark, { passive: true }); stack.addEventListener('scroll', mark, { passive: true }); mark();
+    addEventListener('scroll', mark, { passive: true }); stack.addEventListener('scroll', mark, { passive: true });
     from = here();
     addEventListener('scroll', soon, { passive: true });
     // One turn of the wheel, or one flick, is one section: a single glide with nothing jerking underneath it
@@ -90,11 +93,11 @@
     });
     let at = 0;
     addEventListener('scroll', () => { clearTimeout(at); at = setTimeout(() => { root.dataset.at = here(); }, 120); }, { passive: true });
-    addEventListener('resize', () => { const i = +(root.dataset.at || 0), was = deck(); halt(); fit(); if (was && deck()) from = i, scrollTo({ top: i * innerHeight, behavior: 'instant' }); });
+    addEventListener('resize', () => { const i = +(root.dataset.at || 0), was = deck(); halt(); fit(); mark(); if (was && deck()) from = i, scrollTo({ top: i * innerHeight, behavior: 'instant' }); });
   }
   fit();
   const landed = () => {
-    fit(); const i = panels.findIndex((p) => '#' + p.id === location.hash);
+    fit(); mark(); const i = panels.findIndex((p) => '#' + p.id === location.hash);
     if (slides() && i > 0 && !moved) panels[i].scrollIntoView({ behavior: 'instant' });
     if (deck() && i > 0 && !moved) { halt(); from = i; scrollTo({ top: i * innerHeight, behavior: 'instant' }); }
   };
@@ -103,7 +106,6 @@
   landed(); addEventListener('load', landed); document.fonts?.ready.then(landed);
   for (const id of ['fate', 'draft']) { const n = $(id), p = n.closest('section'); new MutationObserver(() => { if (deck() && p.scrollHeight > p.clientHeight + 1) fit(); }).observe(n, { childList: true }); }
 
-  new IntersectionObserver(([e]) => $('bar').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' }).observe(document.querySelector('.hero'));
 
   // ---- #2: The Scenario Prism: a world in a sentence -----------------------------------
   const DIMS = [
