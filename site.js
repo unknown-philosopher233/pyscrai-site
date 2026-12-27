@@ -32,7 +32,7 @@
   const go = (i) => {
     halt(); clearTimeout(idle);
     goal = clamp(i, 0, panels.length - 1);
-    const a = scrollY, d = goal * innerHeight - a, t0 = performance.now(), ms = clamp(700 + Math.abs(d) * .55, 850, 1700);
+    const a = scrollY, d = goal * innerHeight - a, t0 = performance.now(), ms = clamp(800 + Math.abs(d) * .65, 1000, 1950);
     if (still.matches || Math.abs(d) < 2) { scrollTo({ top: a + d, behavior: 'instant' }); from = goal; landedAt = performance.now(); return; }
     const step = (now) => {
       const t = Math.min(1, Math.max(0, now - t0) / ms), k = t * t * t * (t * (t * 6 - 15) + 10); // starts and lands softly
