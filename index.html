@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Michroma&family=Oxanium:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=20261226">
+  <link rel="stylesheet" href="site.css?v=20261227">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -52,7 +52,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar" id="bar">
-    <a href="#main"><img src="logo.png" width="972" height="196" alt="PyScrAi"></a>
+    <a href="#main"><img src="logo.svg" width="962" height="182" alt="PyScrAi"></a>
     <nav aria-label="Main">
       <a href="#prism">Prism</a>
       <a href="#crisis">Watch</a>
@@ -76,7 +76,7 @@
         <canvas data-motion="dust" aria-hidden="true"></canvas>
       </div>
       <div class="pitch">
-        <img class="mark" src="logo.png" width="972" height="196" alt="PyScrAi">
+        <img class="mark" src="logo.svg" width="962" height="182" alt="PyScrAi">
         <h1><span>Author the world.</span> <span>Run the outcome.</span> <span>Live the experience.</span></h1>
         <p>A domain-agnostic consequential simulation authoring and runtime platform. Build interactive worlds populated with complex, modular entity hierarchies and environments where human and AI participants operate side by side.</p>
         <a class="go" href="#crisis">Take the watch</a>
@@ -96,13 +96,13 @@
         </aside>
         <div class="view" id="view">
           <div class="camera" id="camera">
-            <img id="base" src="art/city-wide.webp" width="1344" height="756" alt="Disaster Response simulation viewport." loading="lazy" decoding="async">
+            <img id="base" src="art/w/disaster-2-0.webp" width="1920" height="960" alt="Disaster Response simulation viewport." loading="lazy" decoding="async">
             <img id="incoming" width="1920" height="960" alt="" aria-hidden="true" decoding="async">
             <div class="peek" id="lens" aria-hidden="true"></div>
             <span class="ring" id="ring" aria-hidden="true"></span>
           </div>
           <span class="edges" aria-hidden="true"></span>
-          <div class="source" aria-hidden="true"><span id="beam"></span><img src="art/city-lens.webp" width="420" height="660" alt="" loading="lazy" decoding="async"></div>
+          <div class="source" aria-hidden="true"><span id="beam"></span><img src="art/prism-light.webp" width="420" height="660" alt="" loading="lazy" decoding="async"></div>
           <span class="lens-hint" aria-hidden="true">Move pointer over viewport to inspect</span>
         </div>
       </div>
@@ -124,7 +124,7 @@
     </section>
 
     <section class="crisis fit" id="crisis">
-      <div class="scene"><img src="art/city-wide.webp" width="1344" height="756" alt="" loading="lazy" decoding="async"></div>
+      <div class="scene"><img src="art/watch.webp" width="2200" height="1238" alt="" loading="lazy" decoding="async"></div>
       <div class="wide">
         <div class="intro">
           <h2>Conflicting sensors. Ninety seconds to decide.</h2>
@@ -194,7 +194,7 @@
     </section>
 
     <section class="architect fit" id="architect">
-      <div class="scene"><img src="art/city-wide.webp" width="1344" height="756" alt="" loading="lazy" decoding="async"></div>
+      <div class="scene"><img src="art/architect.webp" width="2400" height="1200" alt="" loading="lazy" decoding="async"></div>
       <div class="wide">
         <div class="intro">
           <h2>Meet the Architect</h2>
@@ -229,23 +229,27 @@
       </div>
       <div class="shots" id="shots" tabindex="0" role="region" aria-label="Screenshots of the PyScrAi workstation">
         <figure>
-          <button type="button" data-full="screenshots/runtime-situation.png"><img src="screenshots/runtime-situation-thumb.webp" srcset="screenshots/runtime-situation-thumb.webp 420w, screenshots/runtime-situation.png 1903w" sizes="(max-width: 720px) 92vw, 1090px" width="1903" height="990" loading="lazy" decoding="async" alt="Runtime Live situation view with seats and control, committed state, and turn controls."></button>
-          <figcaption><strong>Session control</strong>Monitor committed state, seat assignments, controller identity and pending decisions.</figcaption>
+          <button type="button" data-full="screenshots/seat.webp"><img src="screenshots/seat-small.webp" srcset="screenshots/seat-small.webp 1200w, screenshots/seat.webp 3200w" sizes="(max-width: 720px) 92vw, 1090px" width="3200" height="1800" loading="lazy" decoding="async" alt="A player’s seat in Port Meridian: the opening scene, the mayor’s request with two answers, and the operations the player can choose."></button>
+          <figcaption><strong>Take a seat</strong>Port Meridian, turn one. What you know, who’s in the room, and the mayor waiting for your answer.</figcaption>
         </figure>
         <figure>
           <button type="button" data-full="screenshots/architect.webp"><img src="screenshots/architect-small.webp" srcset="screenshots/architect-small.webp 1200w, screenshots/architect.webp 1917w" sizes="(max-width: 720px) 92vw, 1090px" width="1917" height="995" loading="lazy" decoding="async" alt="The PyScrAi Svelte 5 Architect workspace open on the US_1945 scenario with 74 locations, Ask/Action/Ingest mode tabs, manifest validation tools, and live session controls."></button>
           <figcaption><strong>Architect</strong>Query the authoring ontology, propose reviewed manifest diffs, or ingest raw prose into structured entities and locations.</figcaption>
         </figure>
         <figure>
-          <button type="button" data-full="screenshots/author-architect.png"><img src="screenshots/author-architect-thumb.webp" srcset="screenshots/author-architect-thumb.webp 420w, screenshots/author-architect.png 1913w" sizes="(max-width: 720px) 92vw, 1090px" width="1913" height="982" loading="lazy" decoding="async" alt="Actor Daniel’s entity form with the Architect Action panel open."></button>
-          <figcaption><strong>Author &amp; Architect</strong>Configure entities alongside the Architect’s reviewed authoring assistance.</figcaption>
+          <button type="button" data-full="screenshots/world-map.webp"><img src="screenshots/world-map-small.webp" srcset="screenshots/world-map-small.webp 1200w, screenshots/world-map.webp 3200w" sizes="(max-width: 720px) 92vw, 1090px" width="3200" height="1800" loading="lazy" decoding="async" alt="The Author workspace with the US 1945 world map: 74 locations coloured by alignment, from aligned west to contested."></button>
+          <figcaption><strong>Build a world</strong>US 1945 in the Author workspace. 74 places on one map, coloured by who they lean towards.</figcaption>
         </figure>
         <figure>
-          <button type="button" data-full="screenshots/author-scheduling.png"><img src="screenshots/author-scheduling-thumb.webp" srcset="screenshots/author-scheduling-thumb.webp 420w, screenshots/author-scheduling.png 1913w" sizes="(max-width: 720px) 92vw, 1090px" width="1913" height="993" loading="lazy" decoding="async" alt="Author Systems tab showing Standard Sequential, Reactive Sequential and Simultaneous scheduling."></button>
-          <figcaption><strong>Choose an execution strategy</strong>Set scheduling, resolution and role permissions for a scenario.</figcaption>
+          <button type="button" data-full="screenshots/grid-map.webp"><img src="screenshots/grid-map-small.webp" srcset="screenshots/grid-map-small.webp 1200w, screenshots/grid-map.webp 3200w" sizes="(max-width: 720px) 92vw, 1090px" width="3200" height="1800" loading="lazy" decoding="async" alt="The Author workspace with the Blue vs Red map: nine linked squares, blue units on the left, red units on the right, and the objective in the middle."></button>
+          <figcaption><strong>Set the board</strong>Blue vs Red. Nine linked squares, two command posts, and one objective in the middle.</figcaption>
         </figure>
         <figure>
-          <button type="button" data-full="screenshots/library-modules.png"><img src="screenshots/library-modules-thumb.webp" srcset="screenshots/library-modules-thumb.webp 420w, screenshots/library-modules.png 1917w" sizes="(max-width: 720px) 92vw, 1090px" width="1917" height="993" loading="lazy" decoding="async" alt="Library Modules tab listing module labels, categories, modes and descriptions."></button>
+          <button type="button" data-full="screenshots/ingest.webp"><img src="screenshots/ingest-small.webp" srcset="screenshots/ingest-small.webp 1200w, screenshots/ingest.webp 3200w" sizes="(max-width: 720px) 92vw, 1090px" width="3200" height="1800" loading="lazy" decoding="async" alt="The Ingest page with three short paragraphs about siblings settling an estate, and a choice of how to turn them into a scenario."></button>
+          <figcaption><strong>Start from a story</strong>Paste a few paragraphs and Ingest drafts a scenario from them. In the default mode, you confirm the facts before anything is created.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-full="screenshots/library.webp"><img src="screenshots/library-small.webp" srcset="screenshots/library-small.webp 1200w, screenshots/library.webp 1512w" sizes="(max-width: 720px) 92vw, 1090px" width="1512" height="686" loading="lazy" decoding="async" alt="Nine cards from the Library, including Rival Claimant, Tactical Commander and Night Crossing Investigation."></button>
           <figcaption><strong>Reuse what works</strong>Part of the Library: rules, prompts and shared text that one world proves and the next can borrow.</figcaption>
         </figure>
       </div>
@@ -274,6 +278,6 @@
     <header><strong id="viewer-title"></strong><button type="button" id="viewer-close">Close</button></header>
     <div tabindex="0"><img id="viewer-img" alt=""></div>
   </dialog>
-  <script src="site.js?v=20261226"></script>
+  <script src="site.js?v=20261227"></script>
 </body>
 </html>

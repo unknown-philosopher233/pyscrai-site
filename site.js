@@ -115,7 +115,7 @@
   };
   const view = $('view'), camera = $('camera'), base = $('base'), next = $('incoming'), lens = $('lens'), ring = $('ring'), beam = $('beam');
   let world = 'disaster', light = 0;
-  const art = (n) => n === 0 ? 'art/city-wide.webp' : 'art/city-lens.webp';
+  const art = (n) => { const w = WORLDS[world]; return `art/w/${world}${w.era === undefined ? '' : '-' + w.era}-${n}.webp${n === 1 || n === 3 ? '?v=2' : ''}`; };
 
   Object.entries(WORLDS).forEach(([key, w]) => $('picker').append(el('button', { type: 'button', textContent: w.name, value: key })));
   DIMS.forEach(([name, colour], i) => { const b = el('button', { type: 'button', value: i }, el('i'), el('span', { textContent: name })); b.style.setProperty('--c', colour); $('lights').append(b); });
@@ -196,13 +196,16 @@
       range.setAttribute('aria-label', 'Year'); range.setAttribute('aria-valuetext', w.years[w.era]);
       range.addEventListener('input', () => { w.era = +range.value; year.textContent = w.years[w.era]; range.setAttribute('aria-valuetext', w.years[w.era]); showScene(); showLens(); });
       box.replaceChildren(el('p', {}, el('span', { textContent: 'Same harbor, any year' }), year), range);
+      if (seenPrism) w.years.forEach((_, i) => load(`art/w/${world}-${i}-0.webp`));
     } else if (w.ages) {
       const row = el('div', {}, ...w.ages.map((t, i) => { const b = el('button', { type: 'button', textContent: t }); b.setAttribute('aria-pressed', String(i === w.era)); b.addEventListener('click', () => { w.era = i; press(row, b); showScene(); showLens(); }); return b; }));
       row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Age');
       box.replaceChildren(el('p', { textContent: 'Same valley, any age' }), row);
+      if (seenPrism) w.ages.forEach((_, i) => load(`art/w/${world}-${i}-0.webp`));
     }
   };
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); showLens(); clock(); } }, { rootMargin: '400px' }).observe(view);
+  let seenPrism = false;
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { seenPrism = true; o.disconnect(); showLens(); clock(); } }, { rootMargin: '400px' }).observe(view);
   $('picker').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.value === world) return; world = b.value; prismLens.free(); lens.style.backgroundImage = 'none'; words(); clock(); showScene(); showLens(); frameUp(); });
   $('lights').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; light = +b.value; prismLens.free(); words(); showLens(); frameUp(); });
   $('lights').addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b) load(art(+b.value + 1)); });

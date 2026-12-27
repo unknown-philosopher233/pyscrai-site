@@ -1,5 +1,4 @@
 /* Dark sea, eight lights. Interface colours follow the PyScrAi workstation's own tokens. */
-/* Dark sea, eight lights. Interface colours follow the PyScrAi workstation's own tokens. */
 :root {
   color-scheme: dark;
   --deep: #070b10; --panel: #0e151d; --raised: #16212c; --line: #273845;
@@ -148,6 +147,7 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 .answers button[aria-pressed=true] { background: #ff6257; border-color: #ff6257; color: #190605; }
 .answers button[aria-pressed=true] b, .answers button[aria-pressed=true] span { color: #190605; }
 .answers .nla { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid rgba(110, 175, 255, .45); background: linear-gradient(95deg, rgba(35, 92, 118, .92), rgba(62, 74, 158, .92)); }
+.answers .nla b, .answers .nla span { display: block; }
 .answers .nla b { color: #fff; }
 .answers .nla span { color: #d9ecff; }
 .answers .nla .badge { flex: none; padding: 4px 9px; border-radius: 3px; background: rgba(7, 11, 16, .55); border: 1px solid rgba(170, 220, 255, .35); color: #9eeaff; font: 600 11px/1.1 var(--mono); font-style: normal; letter-spacing: .04em; text-transform: uppercase; }
@@ -264,6 +264,7 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 .draft button.yes { background: var(--brand); border-color: transparent; }
 .draft button.yes:hover { background: #4a4fe0; }
 .draft button:disabled { background: #16202e; border-color: rgba(39, 56, 69, .5); color: #7a8da0; cursor: default; }
+.draft .facts-list button { flex: none; width: auto; white-space: nowrap; }
 .draft button.ok { background: #185143; border-color: #2f8b75; color: #c5ffeb; }
 .draft .done { font: 600 18px/1.35 var(--show); color: #9ff5dc; }
 .pledge { margin-top: 22px; font: 500 clamp(20px, 2.2vw, 28px)/1.3 var(--show); }
@@ -284,7 +285,7 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 .shots figcaption strong { display: block; margin-bottom: 4px; color: var(--ink); font: 600 24px/1.2 var(--show); }
 
 /* #7: Horizon & Closing CTA */
-.horizon { padding-top: 410px; background: url(art/city-wide.webp) center top / max(100%, 1500px) auto no-repeat; }
+.horizon { padding-top: 410px; background: url(art/horizon.webp) center top / max(100%, 1500px) auto no-repeat; }
 .vision { max-width: 980px; margin-top: 26px; font: 500 clamp(20px, 2vw, 27px)/1.58 var(--show); color: #e4edf4; text-shadow: 0 1px 14px #070b10; }
 
 .end { padding-top: 90px; padding-bottom: 90px; text-align: center; }
@@ -352,6 +353,8 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 
 .deck .prism { height: 100svh; padding-top: 68px; }
 .deck .prism-split { min-height: 0; }
+.deck .prism-rail { scrollbar-width: thin; scrollbar-color: #273845 transparent; }
+@media (max-height: 1000px) { .deck .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck .picker button { font-size: 14.5px; padding: 6px 9px; } .deck .prism-rail { padding-top: 18px; padding-bottom: 14px; gap: 11px; } }
 .deck .view { min-height: 0; height: 100%; }
 .deck .lights button { min-height: 52px; padding-top: 8px; font-size: 13.5px; }
 .deck .after { padding-top: 6px; padding-bottom: 12px; }
