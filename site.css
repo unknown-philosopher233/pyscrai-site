@@ -373,6 +373,9 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 .deck .end { height: calc(100svh - 72px); padding: 68px var(--gut) 0; display: grid; place-content: center; justify-items: center; }
 .deck footer { height: 72px; padding-top: 0; padding-bottom: 0; }
 
+/* Parts that only one size shows */
+.m-only { display: none; }
+
 /* Responsive breakpoints */
 @media (max-aspect-ratio: 3/5) {
   .hero { --hh: clamp(740px, 100svh, 1180px); }
@@ -382,12 +385,6 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 }
 @media (max-width: 1000px) {
   section { padding-top: 84px; padding-bottom: 84px; }
-  .bar nav { display: none; } .status { margin-left: auto; }
-  .prism-split { grid-template-columns: 1fr; }
-  .prism-rail { border-right: 0; border-bottom: 1px solid var(--line); padding: 22px var(--gut); }
-  .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .view { min-height: 400px; }
-  .lights { grid-template-columns: repeat(4, 1fr); }
   .call, .console, .desk { grid-template-columns: 1fr; gap: 28px; }
   .modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -395,21 +392,68 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
   :root { --gut: 20px; }
   body { font-size: 16px; }
   section { padding-top: 72px; padding-bottom: 72px; }
-  .bar { height: 60px; } .bar img { width: 134px; }
   .mark { width: 100%; }
   .pitch h1 { font-size: min(5vw, 22px); }
   .pitch p { font-size: 16px; margin: 14px auto 22px; }
-  .picker { grid-template-columns: 1fr; }
-  .lights { grid-template-columns: repeat(2, 1fr); gap: 0 12px; }
   .crisis .scene { height: 340px; } .crisis > .wide { margin-top: -100px; }
   .facts { grid-template-columns: 1fr; gap: 24px; }
   .dial { grid-template-columns: 1fr; gap: 8px; }
-  .dial .seg { grid-auto-flow: row; }
-  .dial button { text-align: left; padding-left: 14px; }
-  .dial button + button { box-shadow: 0 -1px 0 #090f15; }
   .modes button { padding: 12px; text-align: center; }
   .modes span { display: none; }
   .head { display: block; } .steps { display: none; }
-  .shots figure { flex-basis: 100%; }
+  .shots { gap: 14px; } .shots figure { flex-basis: 88%; }
   .horizon { padding-top: 210px; background-size: 900px auto; }
+}
+
+/* Phones and small tablets: every section one tap away, and the prism's controls beside its picture */
+@media (max-width: 1000px) {
+  html { scroll-padding-top: 52px; }
+  .d-only, .bar > .status, .bar > a:not(.home) { display: none; }
+  .bar, .bar.solid { height: 52px; padding: 0; gap: 0; background: rgba(7, 11, 16, .93); backdrop-filter: blur(10px); border-bottom-color: rgba(39, 56, 69, .7); }
+  .bar .home, .bar:not(.solid) .home { display: grid; place-items: center; flex: none; width: 52px; height: 52px; visibility: visible; opacity: 1; }
+  .bar .home img { width: 28px; height: 28px; }
+  .bar nav, .bar:not(.solid) nav { position: relative; visibility: visible; flex: 1; gap: 0; margin: 0; padding-right: 28px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
+  .bar nav::-webkit-scrollbar, .picker::-webkit-scrollbar, .lights::-webkit-scrollbar { display: none; }
+  .bar nav a, .bar:not(.solid) nav a { display: grid; align-items: center; flex: none; height: 52px; padding: 0 12px; border-bottom: 2px solid transparent; font-size: 15.5px; color: #b7c8d2; }
+  .bar nav a[aria-current] { color: #fff; font-weight: 600; border-bottom-color: #a9b4ff; }
+  .stage-note { display: block; margin-bottom: 16px; font: 500 14.5px/1.2 var(--show); color: var(--amber); }
+
+  .prism { padding-top: 32px; }
+  .prism-split, .prism-rail, .prism-dock { display: contents; }
+  .prism-rail .intro { padding: 0 var(--gut); }
+  .prism-rail .intro h2 { font-size: clamp(24px, 6.4vw, 32px); }
+  .prism-rail .intro p { font-size: 15.5px; }
+  .picker, .lights { position: relative; display: flex; gap: 8px; padding: 0 var(--gut); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .picker { order: 1; flex: none; margin: 18px 0 12px; }
+  .picker button { flex: none; width: auto; min-height: 44px; padding: 8px 15px; border: 1px solid var(--line); white-space: nowrap; }
+  .picker button[aria-pressed=true] { border-color: var(--light); background: color-mix(in srgb, var(--light) 20%, #0e151d); }
+  .view { order: 2; flex: none; min-height: 0; height: clamp(250px, 42svh, 400px); }
+  .camera { width: max(100%, 1040px); min-width: 0; height: auto; }
+  .lens-hint { left: 50%; right: auto; bottom: 8px; transform: translateX(-50%); white-space: nowrap; }
+  .lens-hint .m-only { display: inline; }
+  .time { order: 3; margin: 10px var(--gut) 0; padding: 8px 14px; }
+  .time:has(input) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+  .time:has(input) p span { display: none; }
+  .time input { height: 40px; margin: 0; }
+  .time button { min-height: 42px; }
+  .lights { order: 4; margin-top: 12px; }
+  .lights button { flex: none; min-width: 104px; min-height: 52px; padding: 8px 4px 6px 0; font-size: 15px; white-space: nowrap; }
+  .reading { order: 5; border-bottom: 0; padding-top: 10px; }
+  .reading strong { font-size: 23px; }
+  .could { order: 6; margin: 4px var(--gut) 0; }
+  .after { order: 7; padding-top: 18px; padding-bottom: 40px; }
+
+  .fate-shell { scroll-margin-top: 14px; }
+  .contract-detail { display: none; }
+  .dial { grid-template-columns: 1fr; gap: 9px; padding: 13px 14px; }
+  .dial .seg { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #26343f; }
+  .dial .seg:has(button:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dial button { min-height: 48px; background: #131e29; }
+  .dial button + button { box-shadow: none; }
+  .dial-note { display: block; color: var(--soft); font-size: 14.5px; line-height: 1.45; }
+}
+/* A phone on its side */
+@media (max-width: 1000px) and (max-height: 500px) {
+  .view { height: clamp(210px, 66svh, 320px); }
+  .hero { --hh: 560px; }
 }

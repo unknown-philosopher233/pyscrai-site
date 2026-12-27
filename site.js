@@ -8,6 +8,8 @@
   // ---- The deck --------------------------------------------------------------------------------
   const root = document.documentElement, panels = [...document.querySelectorAll('main > section')];
   const deck = () => root.classList.contains('deck');
+  const phone = matchMedia('(max-width: 1000px)'), small = () => phone.matches && !deck();
+  const center = (strip, b) => strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: still.matches ? 'instant' : 'smooth' });
   const fit = () => {
     root.classList.toggle('deck', innerWidth >= 1000 && innerHeight >= 600);
     root.style.setProperty('--h', (innerHeight / 860).toFixed(3));
@@ -42,7 +44,18 @@
   {
     const names = ['Opening', 'Prism', 'Watch', 'Authority', 'Architect', 'Workstation', 'Horizon', 'Build'];
     $('dots').append(...panels.map((p, i) => { const a = document.createElement('a'); a.href = '#' + p.id; a.title = names[i]; a.setAttribute('aria-label', names[i]); return a; }));
-    const mark = () => [...$('dots').children].forEach((a, i) => i === here() ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    // On a phone the header is the way around: it marks the section on screen and keeps its name in view
+    const tabs = document.querySelector('.bar nav'), links = [...tabs.children];
+    const near = () => { let n = 0; panels.forEach((p, i) => { if (p.getBoundingClientRect().top <= innerHeight * .4) n = i; }); return scrollY + innerHeight > root.scrollHeight - 4 ? panels.length - 1 : n; };
+    let shown = '';
+    const mark = () => {
+      const at = here(), id = small() ? panels[near()].id : '';
+      [...$('dots').children].forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      if (id === shown) return;
+      shown = id;
+      for (const a of links) if (a.hash === '#' + id) { a.setAttribute('aria-current', 'true'); center(tabs, a); } else a.removeAttribute('aria-current');
+      if (id === 'hero') center(tabs, links[0]);
+    };
     addEventListener('scroll', mark, { passive: true }); mark();
     from = here();
     addEventListener('scroll', soon, { passive: true });
@@ -120,7 +133,7 @@
   Object.entries(WORLDS).forEach(([key, w]) => $('picker').append(el('button', { type: 'button', textContent: w.name, value: key })));
   DIMS.forEach(([name, colour], i) => { const b = el('button', { type: 'button', value: i }, el('i'), el('span', { textContent: name })); b.style.setProperty('--c', colour); $('lights').append(b); });
 
-  const glass = (area, stage, disc, rim, radius, rest, moved) => {
+  const glass = (area, stage, disc, rim, radius, rest, moved, own) => {
     let x = 0, y = 0, tx = 0, ty = 0, held = false, seen = false, frame = 0, init = false;
     const put = () => {
       const r = radius();
@@ -139,11 +152,11 @@
       x += (tx - x) * k; y += (ty - y) * k; put();
     };
     const hold = (e) => { const b = stage.getBoundingClientRect(); held = true; tx = e.clientX - b.left; ty = e.clientY - b.top; };
-    area.addEventListener('pointermove', hold);
-    area.addEventListener('pointerdown', (e) => { if (!e.target.closest('button, input, a')) hold(e); });
+    area.addEventListener('pointermove', (e) => { if (!own?.(e)) hold(e); });
+    area.addEventListener('pointerdown', (e) => { if (!own?.(e) && !e.target.closest('button, input, a')) hold(e); });
     for (const ev of ['pointerleave', 'pointercancel']) area.addEventListener(ev, (e) => { if (e.pointerType === 'mouse') held = false; });
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !frame) frame = requestAnimationFrame(tick); }).observe(area);
-    return { free: () => { held = false; }, put };
+    return { free: () => { held = false; }, put, to: (a, b) => { held = true; tx = a; ty = b; }, at: () => [x, y] };
   };
 
   let camX = 0, camY = 0;
@@ -159,7 +172,29 @@
     beam.style.transform = `rotate(${(-Math.atan2(dx, dy)).toFixed(3)}rad) scale(1.4, ${((Math.hypot(dx, dy) + 30) / 100).toFixed(2)})`;
   };
   // Tighter inspection loupe (~96-132px radius) isolated strictly inside #view
-  const prismLens = glass(view, camera, lens, ring, () => clamp(Math.min(view.clientWidth * .12, view.clientHeight * .21), 96, 132), spot, aim);
+  const ownTouch = (e) => small() && e.pointerType !== 'mouse';
+  const prismLens = glass(view, camera, lens, ring, () => small() ? clamp(view.clientWidth * .28, 104, 132) : clamp(Math.min(view.clientWidth * .12, view.clientHeight * .21), 96, 132), spot, aim, ownTouch);
+  // By touch: drag the picture sideways under the lens, or tap to send the lens somewhere. Up and down still scrolls the page
+  let grab = null;
+  view.addEventListener('pointerdown', (e) => { grab = ownTouch(e) && e.isPrimary ? { x: e.clientX, cam: camX, lens: prismLens.at(), pan: false } : null; });
+  view.addEventListener('pointermove', (e) => {
+    if (!grab || !e.isPrimary) return;
+    const dx = e.clientX - grab.x;
+    if (!grab.pan && Math.abs(dx) < 8) return;
+    if (!grab.pan) { grab.pan = true; camera.style.transition = 'none'; }
+    camX = clamp(grab.cam + dx, Math.min(0, view.clientWidth - camera.offsetWidth), 0);
+    camera.style.transform = `translate(${camX.toFixed(1)}px, ${camY.toFixed(1)}px)`;
+    // the lens stays put on screen; once the picture runs out, the rest of the drag moves the lens toward that edge
+    const spare = grab.cam + dx - camX, [lx, ly] = grab.lens;
+    prismLens.to(clamp(lx + grab.cam - spare, 40, view.clientWidth - 40) - camX, ly);
+  });
+  const drop = (e) => {
+    if (!grab) return;
+    const b = camera.getBoundingClientRect();
+    if (!grab.pan && e.type === 'pointerup') prismLens.to(e.clientX - b.left, e.clientY - b.top);
+    camera.style.transition = ''; grab = null;
+  };
+  for (const ev of ['pointerup', 'pointercancel']) view.addEventListener(ev, drop);
   new ResizeObserver(frameUp).observe(view);
 
   const ready = new Map();
@@ -206,8 +241,8 @@
   };
   let seenPrism = false;
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { seenPrism = true; o.disconnect(); showLens(); clock(); } }, { rootMargin: '400px' }).observe(view);
-  $('picker').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.value === world) return; world = b.value; prismLens.free(); lens.style.backgroundImage = 'none'; words(); clock(); showScene(); showLens(); frameUp(); });
-  $('lights').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; light = +b.value; prismLens.free(); words(); showLens(); frameUp(); });
+  $('picker').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.value === world) return; world = b.value; if (small()) center($('picker'), b); prismLens.free(); lens.style.backgroundImage = 'none'; words(); clock(); showScene(); showLens(); frameUp(); });
+  $('lights').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; light = +b.value; if (small()) center($('lights'), b); prismLens.free(); words(); showLens(); frameUp(); });
   $('lights').addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b) load(art(+b.value + 1)); });
   words(); clock(); frameUp();
 
@@ -334,6 +369,7 @@
     press($('answers'), b);
     activeFate = b.dataset.fate;
     renderFate();
+    if (small()) $('fate-tabs').parentElement.scrollIntoView({ block: 'start', behavior: still.matches ? 'instant' : 'smooth' });
   });
   $('fate-tabs').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
@@ -379,7 +415,7 @@
   ];
 
   const state = [...PROFILES[1].values];
-  const dialRows = [];
+  const dialRows = [], dialNotes = [];
 
   const renderContract = (hintText) => {
     const match = PROFILES.find((p) => p.values.every((v, idx) => v === state[idx]));
@@ -397,6 +433,7 @@
     $('pipeline').replaceChildren(...steps.map(([k, v]) => el('li', {}, el('span', { className: 'step-label', textContent: k }), el('span', { className: 'step-val', textContent: v }))));
     $('verdict').textContent = DIALS.map((d, i) => i === 1 && state[0] === 0 ? 'Nothing is generated, so nothing waits for review.' : d[2][state[i]][2]).join(' ');
     if (hintText) $('dial-detail').textContent = hintText;
+    dialNotes.forEach((n, i) => { n.textContent = DIALS[i][2][state[i]][1]; });
   };
 
   PROFILES.forEach((p) => {
@@ -427,7 +464,8 @@
       renderContract(`${name}: ${options[state[i]][1]}`);
     });
     dialRows.push(seg);
-    $('dials').append(el('div', { className: 'dial' }, el('h3', { textContent: name }), seg));
+    dialNotes.push(el('p', { className: 'dial-note m-only' }));
+    $('dials').append(el('div', { className: 'dial' }, el('h3', { textContent: name }), seg, dialNotes[i]));
   });
   renderContract('Hover or toggle any lever to inspect what it enforces on the runtime.');
 

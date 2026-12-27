@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Michroma&family=Oxanium:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=20261227b">
+  <link rel="stylesheet" href="site.css?v=20261227c">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -53,6 +53,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar" id="bar">
     <a href="#main"><img src="logo.svg" width="962" height="182" alt="PyScrAi"></a>
+    <a class="home m-only" href="#main" aria-label="PyScrAi, back to the top"><img src="favicon.png" width="28" height="28" alt=""></a>
     <nav aria-label="Main">
       <a href="#prism">Prism</a>
       <a href="#crisis">Watch</a>
@@ -60,6 +61,7 @@
       <a href="#architect">Architect</a>
       <a href="#workstation">Workstation</a>
       <a href="#horizon">Horizon</a>
+      <a class="m-only" href="#build">Contact</a>
     </nav>
     <span class="status">In development</span>
   </header>
@@ -76,6 +78,7 @@
         <canvas data-motion="dust" aria-hidden="true"></canvas>
       </div>
       <div class="pitch">
+        <span class="stage-note m-only">In development</span>
         <img class="mark" src="logo.svg" width="962" height="182" alt="PyScrAi">
         <h1><span>Author the world.</span> <span>Run the outcome.</span> <span>Live the experience.</span></h1>
         <p>A domain-agnostic consequential simulation authoring and runtime platform. Build interactive worlds populated with complex, modular entity hierarchies and environments where human and AI participants operate side by side.</p>
@@ -103,7 +106,7 @@
           </div>
           <span class="edges" aria-hidden="true"></span>
           <div class="source" aria-hidden="true"><span id="beam"></span><img src="art/prism-light.webp" width="420" height="660" alt="" loading="lazy" decoding="async"></div>
-          <span class="lens-hint" aria-hidden="true">Move pointer over viewport to inspect</span>
+          <span class="lens-hint" aria-hidden="true"><span class="d-only">Move pointer over viewport to inspect</span><span class="m-only">Drag to look around, tap to move the lens</span></span>
         </div>
       </div>
 
@@ -278,6 +281,6 @@
     <header><strong id="viewer-title"></strong><button type="button" id="viewer-close">Close</button></header>
     <div tabindex="0"><img id="viewer-img" alt=""></div>
   </dialog>
-  <script src="site.js?v=20261227b"></script>
+  <script src="site.js?v=20261227c"></script>
 </body>
 </html>
