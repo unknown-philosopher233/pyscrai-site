@@ -21,6 +21,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 h1, h2 { font-family: var(--wide); font-weight: 400; letter-spacing: -.035em; text-wrap: balance; }
 h2 { font-size: clamp(27px, 3.3vw, 46px); line-height: 1.18; }
+
+/* The spectrum down the page: each section takes one of the eight dimension colours, in order, and its heading, menu link and side dot all glow with it */
+:is(#hero, [href="#hero"]) { --g: #ff7a7f; }
+:is(#prism, [href="#prism"]) { --g: #ffa663; }
+:is(#architect, [href="#architect"]) { --g: #ffd36e; }
+:is(#decides, [href="#decides"]) { --g: #63e6a1; }
+:is(#crisis, [href="#crisis"]) { --g: #45e0d1; }
+:is(#workstation, [href="#workstation"]) { --g: #62adff; }
+:is(#horizon, [href="#horizon"]) { --g: #a18dff; }
+:is(#build, [href="#build"]) { --g: #ff94c4; }
+section h2 { color: color-mix(in srgb, var(--g) 9%, #fff); text-shadow: 0 0 18px color-mix(in srgb, var(--g) 50%, transparent), 0 0 56px color-mix(in srgb, var(--g) 38%, transparent); }
 h3 { font-family: var(--show); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -.005em; }
 section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 .wide { padding-left: var(--gut); padding-right: var(--gut); }
@@ -42,7 +53,7 @@ section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 .bar nav a { padding: 12px 0; text-decoration: none; color: #c6d3d9; }
 .bar nav a { transition: color .35s, text-shadow .35s; }
 .bar nav a:hover { color: #fff; }
-.bar nav a[aria-current] { color: #ff6b60; text-shadow: 0 0 9px rgba(255, 74, 62, .95), 0 0 24px rgba(255, 74, 62, .65); }
+.bar nav a[aria-current] { color: color-mix(in srgb, var(--g) 88%, #fff); text-shadow: 0 0 9px color-mix(in srgb, var(--g) 85%, transparent), 0 0 24px color-mix(in srgb, var(--g) 60%, transparent); }
 /* first screen: the note. After that the small logo takes its place, and the menu never moves */
 .status { position: absolute; left: var(--gut); top: 50%; transform: translateY(-50%); color: var(--amber); transition: opacity .3s, visibility .3s; }
 .bar.solid .status { visibility: hidden; opacity: 0; }
@@ -301,7 +312,9 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 
 /* #7: Horizon & Closing CTA */
 .horizon { padding-top: 410px; background: url(art/horizon.webp) center top / max(100%, 1500px) auto no-repeat; }
-.vision { max-width: 860px; margin-top: 18px; font: 400 clamp(17px, 1.4vw, 20px)/1.6 var(--sans); color: #e4edf4; text-shadow: 0 1px 14px #070b10; }
+.vision { text-wrap: pretty; max-width: 860px; margin-top: 18px; font: 400 clamp(17px, 1.4vw, 20px)/1.6 var(--sans); color: #e4edf4; text-shadow: 0 1px 14px #070b10; }
+.vision b { font-weight: 600; color: color-mix(in srgb, var(--c) 86%, #fff); text-shadow: 0 1px 14px #070b10, 0 0 20px color-mix(in srgb, var(--c) 40%, transparent); }
+.vision + .vision { margin-top: 14px; font-size: clamp(18px, 1.55vw, 22px); font-weight: 500; color: #fff; }
 
 .end { padding-top: 90px; padding-bottom: 90px; text-align: center; background: #070b10 url(art/build-wide.webp) center 54% / cover no-repeat; }
 .end h2 { margin: 0 auto 38px; font-size: clamp(24px, 3.8vw, 62px); line-height: 1.25; }
@@ -309,6 +322,7 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 .end .tell { margin-bottom: 14px; color: #c7d5dd; font: 500 19px/1.3 var(--show); }
 .end h2 b.world-circuit {
   display: inline-block;
+  text-shadow: none;
   padding: 0 .06em;
   font: 400 1.32em/1.15 var(--wide);
   letter-spacing: -.02em;
@@ -380,7 +394,7 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 .dots a { display: grid; place-items: center; width: 24px; height: 26px; }
 .dots a::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #dfe8ff; opacity: .4; transition: opacity .35s, transform .35s, background-color .35s, box-shadow .35s; }
 .dots a:hover::before { opacity: .9; }
-.dots a[aria-current]::before { opacity: 1; background: #ff4a3e; transform: scale(1.6); box-shadow: 0 0 8px 1px #ff4a3e, 0 0 20px 3px rgba(255, 74, 62, .6); }
+.dots a[aria-current]::before { opacity: 1; background: var(--g); transform: scale(1.6); box-shadow: 0 0 8px 1px var(--g), 0 0 20px 3px color-mix(in srgb, var(--g) 60%, transparent); }
 
 .deck .crisis .scene { position: absolute; inset: 0; height: 100%; }
 .deck .crisis > .wide { margin-top: auto; }
@@ -431,7 +445,7 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
   .bar nav, .bar:not(.solid) nav { position: relative; visibility: visible; flex: 1; gap: 0; margin: 0; padding-right: 28px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
   .bar nav::-webkit-scrollbar, .starts::-webkit-scrollbar { display: none; }
   .bar nav a, .bar:not(.solid) nav a { display: grid; align-items: center; flex: none; height: 52px; padding: 0 12px; border-bottom: 2px solid transparent; font-size: 15.5px; color: #b7c8d2; }
-  .bar nav a[aria-current] { color: #ff6b60; font-weight: 600; border-bottom-color: #ff4a3e; }
+  .bar nav a[aria-current] { color: color-mix(in srgb, var(--g) 88%, #fff); font-weight: 600; border-bottom-color: var(--g); }
   .stage-note { display: block; margin-bottom: 16px; font: 500 14.5px/1.2 var(--show); color: var(--amber); }
 
   .prism { padding-top: 32px; padding-bottom: 56px; }
