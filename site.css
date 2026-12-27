@@ -292,7 +292,7 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 .horizon { padding-top: 410px; background: url(art/horizon.webp) center top / max(100%, 1500px) auto no-repeat; }
 .vision { max-width: 980px; margin-top: 26px; font: 500 clamp(20px, 2vw, 27px)/1.58 var(--show); color: #e4edf4; text-shadow: 0 1px 14px #070b10; }
 
-.end { padding-top: 90px; padding-bottom: 90px; text-align: center; }
+.end { padding-top: 90px; padding-bottom: 90px; text-align: center; background: #070b10 url(art/build-wide.webp) center 54% / cover no-repeat; }
 .end h2 { max-width: 1160px; margin: 0 auto 38px; font-size: clamp(28px, 4.3vw, 62px); line-height: 1.25; }
 .end .tell { margin-bottom: 14px; color: #c7d5dd; font: 500 19px/1.3 var(--show); }
 .end h2 b.world-circuit {
@@ -547,6 +547,7 @@ html.slides, .slides body { height: 100%; overflow: hidden; }
 .slides .horizon { background-size: auto 62%; }
 .slides .horizon > .wide { justify-content: flex-end; padding-bottom: 26px; }
 .slides .vision { margin-top: 14px; font-size: 18px; line-height: 1.5; }
+@media (max-aspect-ratio: 4/5) { .end { background-image: url(art/build-tall.webp); background-position: center 46%; } }
 .slides .end { display: grid; place-content: center; justify-items: center; padding: 0 var(--gut); }
 .slides .end h2 { margin-bottom: 30px; font-size: clamp(28px, 8vw, 44px); }
 .slides .end .note { display: block; margin-top: 26px; }
