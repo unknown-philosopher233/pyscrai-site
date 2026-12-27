@@ -116,6 +116,14 @@ section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 .after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; margin-top: 22px; }
 .after p { font: 500 15px/1.45 var(--show); color: #b9c9d3; }
 .after .go { margin-right: 14px; padding: 12px 28px; border: 0; font: 700 17px/1.2 var(--show); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tally { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 13px; vertical-align: middle; }
+.tally .word { font: 600 13px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+.reel { display: inline-flex; align-items: flex-end; gap: 4px; font: 400 22px/38px var(--wide); color: #c9f4f1; }
+.reel i { display: block; width: 32px; height: 38px; overflow: hidden; border: 1px solid #2b3d4b; border-radius: 4px; background: linear-gradient(#18242f, #0a1016 49%, #131e28 50%, #0d151c); text-align: center; font-style: normal; box-shadow: 0 0 14px rgba(69, 224, 209, .10); }
+.reel b { display: block; font-weight: 400; white-space: pre-line; transform: translateY(calc(var(--n, 0) * -38px)); transition: transform .9s cubic-bezier(.2, .75, .2, 1); }
+.reel i:nth-of-type(2) b { transition-delay: .05s; } .reel i:nth-of-type(3) b { transition-delay: .1s; } .reel i:nth-of-type(4) b { transition-delay: .15s; } .reel i:nth-of-type(5) b { transition-delay: .2s; } .reel i:nth-of-type(6) b { transition-delay: .25s; }
+.tally.yours .reel i { border-color: #7d63f0; box-shadow: 0 0 18px rgba(125, 99, 240, .5); } .tally.yours .of { color: #fff; }
 .after .next { max-width: 470px; }
 .after a, .plain { color: #b9c4ff; text-decoration: underline; text-underline-offset: .2em; }
 .plain { padding: 0; border: 0; background: none; font: inherit; }
@@ -129,6 +137,7 @@ section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 .crisis .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 11, 16, .88) 0%, rgba(7, 11, 16, .28) 18%, rgba(7, 11, 16, .76) 56%, #070b10 96%), linear-gradient(90deg, rgba(7, 11, 16, .82), rgba(7, 11, 16, .18) 65%); }
 .crisis > .wide { position: relative; margin-top: -180px; }
 .crisis .intro { margin-bottom: 26px; }
+.crisis .intro h2 { max-width: 19em; } .deck .crisis .intro h2 span { white-space: nowrap; }
 .call { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 .brief { display: grid; gap: 8px; padding: 14px 16px; border-radius: 6px; background: rgba(12, 19, 27, .92); border: 1px solid var(--line); }
 .brief li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; border-bottom: 1px solid rgba(39, 56, 69, .45); padding-bottom: 7px; }
@@ -339,7 +348,7 @@ dialog img { width: 100%; min-width: 1100px; max-width: none; margin: 0 auto; }
     100% { background-position: 28px 14px, 0 28px, 260% 50%; }
   }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reel b { transition: none; } }
 
 /* Desktop Deck Mode */
 html.deck { scroll-padding-top: 0; scrollbar-width: none; }
@@ -470,6 +479,7 @@ html.slides, .slides body { height: 100%; overflow: hidden; }
 .slides .sentence { min-height: calc(1.42em * 7); font-size: 23px; line-height: 1.42; }
 .slides .after p:first-child { display: flex; align-items: center; gap: 14px; flex: none; margin: 0 0 14px; font-size: 13.5px; line-height: 1.35; }
 .slides .after .go { flex: none; margin: 0; padding: 11px 22px; font-size: 16px; }
+.slides .tally .word { display: none; } .slides .reel { gap: 3px; font-size: 16px; line-height: 28px; } .slides .reel i { width: 23px; height: 28px; } .slides .reel b { transform: translateY(calc(var(--n, 0) * -28px)); }
 .slides .after .next { display: none; }
 .slides .dims { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
 .slides .dims i { height: 4px; }

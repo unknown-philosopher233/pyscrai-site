@@ -168,7 +168,19 @@
     li.style.setProperty('--c', colour); return li;
   });
   $('dims').append(...columns);
-  $('tally').innerHTML = `${SAY.reduce((n, s) => n * s[2].length, 1).toLocaleString('en-US')} worlds from ${SAY.reduce((n, s) => n + s[2].length, 0)} phrases<span class="d-only">, before you write one of your own</span>.`;
+// Every sentence has a number of its own, counted through the phrases in order; one written by the visitor is the next in line
+  const worlds = SAY.reduce((n, s) => n * s[2].length, 1), count = (n) => n.toLocaleString('en-US');
+  const reels = Array.from({ length: 6 }, () => el('i', {}, el('b', { textContent: '0\n1\n2\n3\n4\n5\n6\n7\n8\n9' })));
+  const reading = el('span', { className: 'sr' }), odds = el('span', { className: 'of' }), reel = el('span', { className: 'reel' }, ...reels.slice(0, 3), ',', ...reels.slice(3));
+  reel.setAttribute('aria-hidden', 'true'); odds.setAttribute('aria-hidden', 'true');
+  $('tally').append(reading, reel, odds);
+  const number = () => {
+    const yours = said.some((s) => s.n < 0), n = yours ? worlds + 1 : said.reduce((t, s, i) => t * SAY[i][2].length + s.n, 0) + 1;
+    [...String(n).padStart(6, '0')].forEach((c, i) => reels[i].firstChild.style.setProperty('--n', c));
+    $('tally').classList.toggle('yours', yours);
+    odds.textContent = yours ? 'one more, and it’s yours' : 'of ' + count(worlds);
+    reading.textContent = `World ${count(n)}${yours ? ', one more, and it’s yours' : ' of ' + count(worlds)}`;
+  };
 
   // Eight threads, each from the phrase that sets a dimension down to that dimension
   const NS = 'http://www.w3.org/2000/svg', owner = DIMS.map((_, d) => SAY.findIndex((s) => d in s[2][0][1]));
@@ -201,6 +213,7 @@
       c.lastChild.textContent = at.map((n) => range[n].split(':')[0]).join(' + ');
       if (changed.includes(owner[d])) { again(c, 'new'); again(thread[d].q, 'go-now'); }
     });
+    number();
     const p = $('prism'); if ((deck() || slides()) && p.scrollHeight > p.clientHeight + 1) fit();
     weave();
   };

@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Michroma&family=Oxanium:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=20261227p">
+  <link rel="stylesheet" href="site.css?v=20261227r">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -106,7 +106,7 @@
         </div>
         <ol class="dims" id="dims" aria-label="Where this world sits on the eight dimensions"></ol>
         <div class="after">
-          <p><button class="go" type="button" id="another">Another world</button> <span id="tally"></span></p>
+          <p><button class="go" type="button" id="another">Another world</button> <span class="tally" id="tally"><span class="word" aria-hidden="true">World</span></span></p>
           <p class="next"><button class="plain" type="button" id="full-prism">See the full prism</button></p>
         </div>
       </div>
@@ -116,7 +116,7 @@
       <div class="scene"><img src="art/watch.webp" width="2200" height="1238" alt="" loading="lazy" decoding="async"></div>
       <div class="wide">
         <div class="intro">
-          <h2>Conflicting sensors. Ninety seconds to decide.</h2>
+          <h2>Conflicting Reports - <span>Ninety seconds to decide.</span></h2>
           <p>Every seat holds partial truth, and the clock keeps running. Give an order and see how it resolves.</p>
         </div>
         <div class="call">
@@ -128,7 +128,7 @@
             </ul>
             <div class="comms-card">
               <p class="who">Col. Reyes // Red Line</p>
-              <blockquote>“Five tracks inbound. Command wants one word. What do I tell them?”</blockquote>
+              <blockquote>“Five warheads inbound. Command wants one word. What do I tell them?”</blockquote>
             </div>
             <div class="answers" id="answers" role="group" aria-label="Your order">
               <button type="button" data-fate="launch" aria-pressed="false"><b>Authorize Launch</b><span>“We can’t wait for confirmation.”</span></button>
@@ -270,6 +270,6 @@
     <header><strong id="viewer-title"></strong><button type="button" id="viewer-close">Close</button></header>
     <div tabindex="0"><img id="viewer-img" alt=""></div>
   </dialog>
-  <script src="site.js?v=20261227p"></script>
+  <script src="site.js?v=20261227r"></script>
 </body>
 </html>
