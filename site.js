@@ -305,7 +305,7 @@
     addEventListener('load', () => load('art/city-lens.webp?v=3').then(() => {
       $('hero-lens').style.backgroundImage = 'url(art/city-lens.webp?v=3)';
       // Gentle resting path: along the lower docks, up to the old hill on one side and the moons on the other
-      glass(hero, stage, $('hero-lens'), $('hero-ring'), () => clamp(innerWidth * .105, 95, 185), () => { const u = Math.sin(performance.now() / 5600); return [stage.offsetWidth * (.5 + .37 * u), stage.offsetHeight * (.74 - .42 * Math.abs(u) ** 2.5)]; }, (x) => {
+      glass(hero, stage, $('hero-lens'), $('hero-ring'), () => clamp(innerWidth * .105, 95, 185), () => { const u = Math.sin(performance.now() / 5600); const low = hero.offsetHeight - (hero.offsetHeight - 68 - stage.offsetHeight) * .2 - 68 - clamp(innerWidth * .105, 95, 185) - 62; return [stage.offsetWidth * (.5 + .37 * u), Math.min(deck() ? low : 1e4, stage.offsetHeight * .74) - stage.offsetHeight * .42 * Math.abs(u) ** 2.5]; }, (x) => {
         const at = x / stage.offsetWidth, age = at < .25 ? 'THE OLD HARBOR' : at < .75 ? 'THE HARBOR NOW' : 'THE HARBOR ONE DAY';
         if ($('hero-age').textContent !== age) $('hero-age').textContent = age;
       });
