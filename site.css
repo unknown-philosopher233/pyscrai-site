@@ -22,16 +22,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2 { font-family: var(--wide); font-weight: 400; letter-spacing: -.035em; text-wrap: balance; }
 h2 { font-size: clamp(27px, 3.3vw, 46px); line-height: 1.18; }
 
-/* The spectrum down the page: each section takes one of the eight dimension colours, in order, and its heading, menu link and side dot all glow with it */
-:is(#hero, [href="#hero"]) { --g: #ff7a7f; }
-:is(#prism, [href="#prism"]) { --g: #ffa663; }
-:is(#architect, [href="#architect"]) { --g: #ffd36e; }
-:is(#decides, [href="#decides"]) { --g: #63e6a1; }
-:is(#crisis, [href="#crisis"]) { --g: #45e0d1; }
-:is(#workstation, [href="#workstation"]) { --g: #62adff; }
-:is(#horizon, [href="#horizon"]) { --g: #a18dff; }
-:is(#build, [href="#build"]) { --g: #ff94c4; }
-section h2 { color: color-mix(in srgb, var(--g) 9%, #fff); text-shadow: 0 0 18px color-mix(in srgb, var(--g) 50%, transparent), 0 0 56px color-mix(in srgb, var(--g) 38%, transparent); }
+/* The spectrum down the page: each section has its own colour, and its heading, menu link and side dot all glow with it. The last one is white light again */
+:is(#hero, [href="#hero"]) { --g: #ff4d4d; }
+:is(#prism, [href="#prism"]) { --g: #ff4d4d; }
+:is(#architect, [href="#architect"]) { --g: #3ddc84; }
+:is(#decides, [href="#decides"]) { --g: #ffae1f; }
+:is(#crisis, [href="#crisis"]) { --g: #3f97ff; }
+:is(#workstation, [href="#workstation"]) { --g: #fff04a; }
+:is(#horizon, [href="#horizon"]) { --g: #a566ff; }
+:is(#build, [href="#build"]) { --g: #ffffff; }
+section h2 { color: color-mix(in srgb, var(--g) 13%, #fff); text-shadow: 0 0 9px color-mix(in srgb, var(--g) 62%, transparent), 0 0 26px color-mix(in srgb, var(--g) 62%, transparent), 0 0 70px color-mix(in srgb, var(--g) 52%, transparent); }
 h3 { font-family: var(--show); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -.005em; }
 section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 .wide { padding-left: var(--gut); padding-right: var(--gut); }
@@ -316,7 +316,7 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 /* #7: Horizon & Closing CTA */
 .horizon { padding-top: 410px; background: url(art/horizon.webp) center top / max(100%, 1500px) auto no-repeat; }
 .vision { text-wrap: pretty; max-width: 860px; margin-top: 18px; font: 400 clamp(17px, 1.4vw, 20px)/1.6 var(--sans); color: #e4edf4; text-shadow: 0 1px 14px #070b10; }
-.vision b { font-weight: 600; color: color-mix(in srgb, var(--c) 86%, #fff); text-shadow: 0 1px 14px #070b10, 0 0 20px color-mix(in srgb, var(--c) 40%, transparent); }
+.vision b { font: 600 1.07em/1 var(--show); letter-spacing: .015em; color: color-mix(in srgb, var(--c) 88%, #fff); text-shadow: 0 1px 14px #070b10, 0 0 20px color-mix(in srgb, var(--c) 40%, transparent); }
 .vision + .vision { margin-top: 14px; font-size: clamp(18px, 1.55vw, 22px); font-weight: 500; color: #fff; }
 
 .end { padding-top: 90px; padding-bottom: 90px; text-align: center; background: #070b10 url(art/build-wide.webp) center 54% / cover no-repeat; }
@@ -392,10 +392,16 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 .deck .pitch { zoom: min(1, var(--h, 1)); padding-top: calc(max(14svh, 92px) / min(1, var(--h, 1))); }
 .dots { display: none; }
 .deck .dots { position: fixed; z-index: 6; right: 6px; top: 50%; transform: translateY(-50%); display: grid; }
-.dots a { display: grid; place-items: center; width: 24px; height: 26px; }
+.dots a { position: relative; display: grid; place-items: center; width: 24px; height: 26px; }
 .dots a::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #dfe8ff; opacity: .4; transition: opacity .35s, transform .35s, background-color .35s, box-shadow .35s; }
 .dots a:hover::before { opacity: .9; }
 .dots a[aria-current]::before { opacity: 1; background: var(--g); transform: scale(1.6); box-shadow: 0 0 8px 1px var(--g), 0 0 20px 3px color-mix(in srgb, var(--g) 60%, transparent); }
+/* The last dot is a white starburst */
+.dots a[href="#build"][aria-current]::after { content: ""; position: absolute; width: 38px; height: 38px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-19 -19 38 38'%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23cfe0ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Ccircle r='13' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M0-19L1.5-3.6 7.8-7.8 3.6-1.5 19 0 3.6 1.5 7.8 7.8 1.5 3.6 0 19-1.5 3.6-7.8 7.8-3.6 1.5-19 0-3.6-1.5-7.8-7.8-1.5-3.6z'/%3E%3C/svg%3E"); pointer-events: none; }
+.dots a[href="#build"][aria-current]::before { transform: scale(.8); box-shadow: 0 0 10px 2px #fff, 0 0 26px 6px rgba(207, 224, 255, .5); }
+/* No dots over the opening picture */
+.dots { transition: opacity .35s, visibility .35s; }
+.bar:not(.solid) ~ .dots { opacity: 0; visibility: hidden; }
 
 .deck .crisis .scene { position: absolute; inset: 0; height: 100%; }
 .deck .crisis > .wide { margin-top: auto; }
