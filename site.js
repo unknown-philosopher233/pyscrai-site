@@ -49,7 +49,8 @@
   const soon = () => { clearTimeout(idle); if (!gliding) idle = setTimeout(settle, 110); };
   {
     const names = ['Opening', 'Prism', 'Architect', 'Authority', 'Decide', 'Interface', 'Horizon', 'Build'];
-    $('dots').append(...panels.map((p, i) => { const a = document.createElement('a'); a.href = '#' + p.id; a.title = names[i]; a.setAttribute('aria-label', names[i]); return a; }));
+    // The dots start at the Prism; the logo is the way back to the opening
+    $('dots').append(...panels.map((p, i) => { const a = document.createElement('a'); a.href = '#' + p.id; a.title = names[i]; a.setAttribute('aria-label', names[i]); return a; }).slice(1));
     // On a phone the header is the way around: it marks the section on screen and keeps its name in view
     const tabs = document.querySelector('.bar nav'), links = [...tabs.children];
     const near = () => { let n = 0; panels.forEach((p, i) => { if (p.getBoundingClientRect().top <= innerHeight * .4) n = i; }); const box = slides() ? stack : root; return (slides() ? stack.scrollTop : scrollY) + box.clientHeight > box.scrollHeight - 4 ? panels.length - 1 : n; };
@@ -58,7 +59,7 @@
       // The first screen says "In development"; every other one shows the small logo
       $('bar').classList.toggle('solid', deck() ? scrollY > innerHeight * .5 : panels[0].getBoundingClientRect().bottom < 120);
       const at = here(), id = small() ? panels[near()].id : deck() ? panels[at].id : '';
-      [...$('dots').children].forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      [...$('dots').children].forEach((a, i) => i + 1 === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
       if (id === shown) return;
       shown = id;
       for (const a of links) if (a.hash === '#' + id) { a.setAttribute('aria-current', 'true'); if (small()) center(tabs, a); } else a.removeAttribute('aria-current');
