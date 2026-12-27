@@ -28,12 +28,20 @@
   };
   const here = () => Math.min(panels.length - 1, Math.round(scrollY / innerHeight));
   let landedAt = 0, gliding = 0, goal = 0, from = 0, idle = 0, touching = false;
-  const halt = () => { cancelAnimationFrame(gliding); gliding = 0; };
+  let leaving = null;
+  const halt = () => { cancelAnimationFrame(gliding); gliding = 0; leaving?.cancel(); leaving = null; };
   const go = (i) => {
     halt(); clearTimeout(idle);
     goal = clamp(i, 0, panels.length - 1);
     const a = scrollY, d = goal * innerHeight - a, t0 = performance.now(), ms = clamp(800 + Math.abs(d) * .65, 1000, 1950);
-    if (still.matches || Math.abs(d) < 2) { scrollTo({ top: a + d, behavior: 'instant' }); from = goal; landedAt = performance.now(); return; }
+    const land = () => { scrollTo({ top: a + d, behavior: 'instant' }); from = goal; landedAt = performance.now() + (still.matches ? 900 : 0); }; // a fade is short: the rest of the same flick must not count as another
+    if (Math.abs(d) < 2 || (still.matches && !stack.animate)) return land();
+    // A visitor whose system asks for less motion gets a soft fade from one section to the next instead of the glide
+    if (still.matches) {
+      gliding = 1; leaving = stack.animate({ opacity: [1, 0] }, { duration: 170, easing: 'ease-in', fill: 'forwards' });
+      leaving.onfinish = () => { land(); halt(); stack.animate({ opacity: [0, 1] }, { duration: 340, easing: 'ease-out' }); };
+      return;
+    }
     const step = (now) => {
       const t = Math.min(1, Math.max(0, now - t0) / ms), k = t * t * t * (t * (t * 6 - 15) + 10); // starts and lands softly
       scrollTo({ top: a + d * k, behavior: 'instant' });
