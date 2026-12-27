@@ -314,10 +314,6 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
   filter: drop-shadow(0 0 22px rgba(72, 198, 255, .36));
 }
 
-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 24px var(--gut); border-top: 1px solid rgba(39, 56, 69, .55); color: var(--soft); font-size: 14px; }
-footer .foot-brand { font: 400 16px/1 var(--wide); letter-spacing: .04em; color: #d5e2ea; }
-footer a { text-decoration: none; color: #b7c8ff; }
-footer a:hover { color: #fff; text-decoration: underline; }
 
 dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: var(--deep); color: var(--ink); }
 dialog::backdrop { background: var(--deep); }
@@ -373,8 +369,7 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 .deck .shots { flex: none; }
 .deck .shots figure { flex-basis: min(86vw, calc((100svh - 380px) * 1.7778)); }
 .deck .horizon { padding-top: 46svh; background-size: max(100vw, 240svh) auto; }
-.deck .end { height: calc(100svh - 72px); padding: 68px 24px 0; display: grid; place-content: center; justify-items: center; }
-.deck footer { height: 72px; padding-top: 0; padding-bottom: 0; }
+.deck .end { height: 100svh; padding: 68px 24px 0; display: grid; place-content: center; justify-items: center; }
 
 /* Parts that only one size shows */
 .m-only { display: none; }
@@ -451,7 +446,6 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 @media (max-width: 720px) { .dims { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Phones: every section is one screen, and a swipe moves to the next */
 html.slides, .slides body { height: 100%; overflow: hidden; }
-.slides footer { display: none; }
 .slides main { position: fixed; inset: 52px 0 0; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; overscroll-behavior: contain; scrollbar-width: none; }
 .slides main::-webkit-scrollbar { display: none; }
 .slides main > section { display: flex; flex-direction: column; height: 100%; padding: 16px 0 14px; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
