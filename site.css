@@ -48,6 +48,8 @@ section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 .bar img { width: 158px; }
 .bar > a { transition: opacity .3s, visibility .3s; }
 .bar:not(.solid) > a { visibility: hidden; opacity: 0; }
+.bar { transition: border-color .3s; }
+.bar:not(.solid) { border-bottom-color: transparent; }
 .bar nav { display: flex; gap: 20px; margin-left: auto; }
 .bar nav a, .status { font-family: var(--show); font-weight: 500; font-size: 15px; white-space: nowrap; }
 .bar nav a { padding: 12px 0; text-decoration: none; color: #c6d3d9; }
@@ -68,13 +70,14 @@ section { position: relative; padding-top: 112px; padding-bottom: 112px; }
 #hero-ring .ticks { stroke: #a9ecff; stroke-width: 5; stroke-dasharray: 1 6.16; opacity: .75; }
 #hero-ring .arc { stroke: #a9ecff; stroke-width: 1.5; stroke-dasharray: 150 334 40 201.8; opacity: .8; }
 #hero-age { position: absolute; left: 50%; top: calc(100% + 34px); transform: translateX(-50%); padding: 3px 9px; white-space: nowrap; font: 500 12px/1.4 var(--mono); color: #dff8ff; background: rgba(3, 17, 27, .82); border: 1px solid rgba(127, 216, 255, .55); }
-#hero-lens::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9%; background: linear-gradient(180deg, transparent, rgba(150, 236, 255, .20) 88%, rgba(225, 250, 255, .75) 99%, transparent); }
 .ring::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--light, #7fd8ff) 50%, transparent); }
 
 /* Opening / Hero */
-.hero { --hh: clamp(660px, 100svh, 1040px); height: var(--hh); padding: 0; overflow: hidden; }
+.hero { --top: 68px; --hh: clamp(660px, 100svh, 1040px); height: var(--hh); padding: 0; overflow: hidden; }
 .stage { position: absolute; left: 50%; top: 58%; width: max(100vw, calc(var(--hh) * 1.7778)); aspect-ratio: 16 / 9; transform: translate(-50%, -58%); }
 .stage img, .stage canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+/* The picture and the lens rise out of the black bar, with no edge between them */
+.hero::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: calc(var(--top) + 72px); background: linear-gradient(180deg, #070b10 var(--top), rgba(7, 11, 16, .62) calc(var(--top) + 22px), rgba(7, 11, 16, .2) calc(var(--top) + 50px), rgba(7, 11, 16, 0)); pointer-events: none; }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: linear-gradient(180deg, rgba(7, 11, 16, 0), #070b10); pointer-events: none; }
 .pitch { position: relative; z-index: 1; width: min(1080px, 100%); margin: 0 auto; padding: calc(var(--hh) * .145) 24px 0; text-align: center; pointer-events: none; }
 .pitch::before { content: ""; position: absolute; z-index: -1; left: -10%; right: -10%; top: 10%; bottom: -5%; background: radial-gradient(closest-side, rgba(4, 7, 11, .84), rgba(4, 7, 11, .62) 58%, rgba(4, 7, 11, 0)); }
@@ -361,9 +364,7 @@ dialog img { width: 100%; min-width: 1100px; max-width: none; margin: 0 auto; }
   @keyframes spark { 0% { stroke-dashoffset: 7; opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
   .ring::before { animation: spin 26s linear infinite; }
   #hero-ring svg { animation: spin 60s linear infinite; }
-  #hero-lens::after { animation: sweep 5.5s linear infinite; }
   .end h2 b.world-circuit { animation: circuitFlow 8s linear infinite; }
-  @keyframes sweep { from { transform: translateY(-100%); } to { transform: translateY(1100%); } }
 @keyframes spin { to { transform: rotate(1turn); } }
   @keyframes circuitFlow {
     0% { background-position: 0 0, 0 0, 0% 50%; }
@@ -438,6 +439,7 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 /* Phones and small tablets: every section one tap away, the sentence large, its choices in a sheet at the bottom */
 @media (max-width: 1000px) {
   html { scroll-padding-top: 52px; }
+  .hero { --top: 52px; }
   .d-only, .bar > .status, .bar > a:not(.home) { display: none; }
   .bar { height: 52px; padding: 0; gap: 0; border-bottom-color: rgba(39, 56, 69, .7); }
   .bar .home, .bar:not(.solid) .home { display: grid; place-items: center; flex: none; width: 52px; height: 52px; visibility: visible; opacity: 1; }
@@ -494,7 +496,7 @@ html.slides, .slides body { height: 100%; overflow: hidden; }
 .slides .intro .short { display: block; margin-top: 5px; font-size: 15px; line-height: 1.4; }
 .slides .scene { position: absolute; inset: 0; height: 100% !important; opacity: .55; }
 
-.slides .hero { --hh: calc(100svh - 52px); display: block; height: 100%; padding: 0; }
+.slides .hero { --top: 0px; --hh: calc(100svh - 52px); display: block; height: 100%; padding: 0; }
 .slides .pitch { padding-top: calc(var(--hh) * .13); }
 @media (max-height: 600px) { .slides .pitch { padding-top: 34px; } .slides .pitch p { font-size: 15px; line-height: 1.45; } }
 
