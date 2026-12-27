@@ -48,7 +48,7 @@
   };
   const soon = () => { clearTimeout(idle); if (!gliding) idle = setTimeout(settle, 110); };
   {
-    const names = ['Opening', 'Prism', 'Watch', 'Authority', 'Architect', 'Interface', 'Horizon', 'Build'];
+    const names = ['Opening', 'Prism', 'Architect', 'Authority', 'Decide', 'Interface', 'Horizon', 'Build'];
     $('dots').append(...panels.map((p, i) => { const a = document.createElement('a'); a.href = '#' + p.id; a.title = names[i]; a.setAttribute('aria-label', names[i]); return a; }));
     // On a phone the header is the way around: it marks the section on screen and keeps its name in view
     const tabs = document.querySelector('.bar nav'), links = [...tabs.children];

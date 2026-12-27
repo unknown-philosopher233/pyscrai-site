@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Michroma&family=Oxanium:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=20261227u">
+  <link rel="stylesheet" href="site.css?v=20261227v">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -56,9 +56,9 @@
     <a class="home m-only" href="#main" aria-label="PyScrAi, back to the top"><img src="favicon.png" width="28" height="28" alt=""></a>
     <nav aria-label="Main">
       <a href="#prism">Prism</a>
-      <a href="#crisis">Watch</a>
-      <a href="#decides">Authority</a>
       <a href="#architect">Architect</a>
+      <a href="#decides">Authority</a>
+      <a href="#crisis">Decide</a>
       <a href="#workstation">Interface</a>
       <a href="#horizon">Horizon</a>
       <a class="m-only" href="#build">Contact</a>
@@ -122,6 +122,56 @@
       </div>
     </section>
 
+    <section class="architect fit" id="architect">
+      <div class="scene"><img src="art/architect.webp" width="2400" height="1200" alt="" loading="lazy" decoding="async"></div>
+      <div class="wide">
+        <div class="intro">
+          <h2>Meet the Architect</h2>
+          <p>An AI co-author that knows your Scenario. Ask it anything, have it propose edits, or hand it a story.</p>
+          <p class="m-only short">Your AI co-author. It proposes. You decide.</p>
+        </div>
+        <div class="desk">
+          <div class="modes" id="modes" role="group" aria-label="What you can do with the Architect">
+            <button type="button" data-mode="ask" aria-pressed="true"><b>Ask</b><span>Ontology guidance &amp; guide retrieval</span></button>
+            <button type="button" data-mode="action" aria-pressed="false"><b>Action</b><span>Reviewed diffs &amp; confirmation cards</span></button>
+            <button type="button" data-mode="ingest" aria-pressed="false"><b>Ingest</b><span>Extract manifests from prose with HIL</span></button>
+          </div>
+          <div class="console-card">
+            <div class="console-bar">
+              <span class="mono-kicker">ARCHITECT // UNIFIED AUTHORING SURFACE</span>
+              <span class="mode-badge" id="mode-badge">READ-ONLY · NO CHANGES MADE</span>
+            </div>
+            <div class="draft" id="draft" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="pledge">Your Scenario doesn’t change until you say so.</p>
+        <p class="note">Interactive preview mirroring the live Architect surface. Try switching modes.</p>
+      </div>
+    </section>
+
+    <section class="judge fit" id="decides">
+      <div class="wide">
+        <div class="intro">
+          <h2>Govern the Runtime.</h2>
+          <p>Choose where fixed rules end and generative agency begins. Every setup runs on the same engine.</p>
+        </div>
+        <div class="profiles" id="profiles" role="group" aria-label="Runtime profiles"></div>
+        <div class="console">
+          <div class="contract" id="contract" aria-live="polite">
+            <div class="contract-head">
+              <span class="mono-kicker">RUNTIME CONTRACT</span>
+              <span class="profile-pill" id="profile-pill">Bounded Hybrid</span>
+            </div>
+            <ol class="pipeline" id="pipeline"></ol>
+            <p class="contract-verdict" id="verdict"></p>
+            <p class="contract-detail" id="dial-detail"></p>
+          </div>
+          <div class="dials" id="dials"></div>
+        </div>
+        <p class="last">Rules first, models for the rest. Whatever a model proposes is checked against your limits before it counts.</p>
+      </div>
+    </section>
+
     <section class="crisis fit" id="crisis">
       <div class="scene"><img src="art/watch.webp" width="2200" height="1238" alt="" loading="lazy" decoding="async"></div>
       <div class="wide">
@@ -166,56 +216,6 @@
           <div><h3>Nobody shows their hand</h3><p>Secret aims can be drawn fresh for every Session, so the same opening never has to end the same way.</p></div>
           <div><h3>Nothing is forgotten</h3><p>Every decision and every state change commits in order. Ask why it fell apart, and the causal trail is there.</p></div>
         </div>
-      </div>
-    </section>
-
-    <section class="judge fit" id="decides">
-      <div class="wide">
-        <div class="intro">
-          <h2>Govern the Runtime.</h2>
-          <p>Choose where fixed rules end and generative agency begins. Every setup runs on the same engine.</p>
-        </div>
-        <div class="profiles" id="profiles" role="group" aria-label="Runtime profiles"></div>
-        <div class="console">
-          <div class="contract" id="contract" aria-live="polite">
-            <div class="contract-head">
-              <span class="mono-kicker">RUNTIME CONTRACT</span>
-              <span class="profile-pill" id="profile-pill">Bounded Hybrid</span>
-            </div>
-            <ol class="pipeline" id="pipeline"></ol>
-            <p class="contract-verdict" id="verdict"></p>
-            <p class="contract-detail" id="dial-detail"></p>
-          </div>
-          <div class="dials" id="dials"></div>
-        </div>
-        <p class="last">Rules first, models for the rest. Whatever a model proposes is checked against your limits before it counts.</p>
-      </div>
-    </section>
-
-    <section class="architect fit" id="architect">
-      <div class="scene"><img src="art/architect.webp" width="2400" height="1200" alt="" loading="lazy" decoding="async"></div>
-      <div class="wide">
-        <div class="intro">
-          <h2>Meet the Architect</h2>
-          <p>An AI co-author that knows your Scenario. Ask it anything, have it propose edits, or hand it a story.</p>
-          <p class="m-only short">Your AI co-author. It proposes. You decide.</p>
-        </div>
-        <div class="desk">
-          <div class="modes" id="modes" role="group" aria-label="What you can do with the Architect">
-            <button type="button" data-mode="ask" aria-pressed="true"><b>Ask</b><span>Ontology guidance &amp; guide retrieval</span></button>
-            <button type="button" data-mode="action" aria-pressed="false"><b>Action</b><span>Reviewed diffs &amp; confirmation cards</span></button>
-            <button type="button" data-mode="ingest" aria-pressed="false"><b>Ingest</b><span>Extract manifests from prose with HIL</span></button>
-          </div>
-          <div class="console-card">
-            <div class="console-bar">
-              <span class="mono-kicker">ARCHITECT // UNIFIED AUTHORING SURFACE</span>
-              <span class="mode-badge" id="mode-badge">READ-ONLY · NO CHANGES MADE</span>
-            </div>
-            <div class="draft" id="draft" aria-live="polite"></div>
-          </div>
-        </div>
-        <p class="pledge">Your Scenario doesn’t change until you say so.</p>
-        <p class="note">Interactive preview mirroring the live Architect surface. Try switching modes.</p>
       </div>
     </section>
 
@@ -280,6 +280,6 @@
     <header><strong id="viewer-title"></strong><button type="button" id="viewer-close">Close</button></header>
     <div tabindex="0"><img id="viewer-img" alt=""></div>
   </dialog>
-  <script src="site.js?v=20261227u"></script>
+  <script src="site.js?v=20261227v"></script>
 </body>
 </html>
