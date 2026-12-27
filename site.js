@@ -196,7 +196,7 @@
     threads.setAttribute('viewBox', `0 0 ${f.width} ${f.height}`);
     const share = {}; owner.forEach((o) => { share[o] = (share[o] || 0) + 1; }); const used = {}, n1 = (v) => v.toFixed(1);
     const zoom = f.width / box.offsetWidth || 1, Y = f.height, floor = line.getBoundingClientRect().bottom - f.top, room = Math.max(60, Y - floor), tall = clamp(room * .56, 56, 104 * zoom), mid = f.width / 2;
-    const top = floor + (room - tall) * .4, base = top + tall * .955, side = tall / 88 * 42;
+    const top = floor + (room - tall) * .4, base = top + tall * .92, side = tall / 88 * 42;
     door.style.top = top / zoom + 'px'; door.style.height = tall / zoom + 'px';
     thread.forEach(({ g, p, q }, d) => {
       const o = owner[d], parts = slots[o].getClientRects(), r = parts[parts.length - 1], c = columns[d].getBoundingClientRect(); if (!r) return;
