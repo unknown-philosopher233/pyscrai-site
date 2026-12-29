@@ -323,7 +323,7 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 .arc { display: grid; gap: 12px; margin-top: 28px; }
 .arc article { padding: 16px 16px 18px; border: 1px solid color-mix(in srgb, var(--c) 26%, transparent); border-top: 2px solid var(--c); border-radius: 3px 3px 8px 8px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 13%, rgba(8, 13, 20, .86)), rgba(8, 13, 20, .86) 96px); box-shadow: 0 -10px 34px -16px var(--c); }
 .arc h3 { margin-bottom: 9px; font-size: 20px; color: color-mix(in srgb, var(--c) 82%, #fff); text-shadow: 0 0 18px color-mix(in srgb, var(--c) 50%, transparent); }
-.arc p { color: #d6e1e9; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.arc p { color: #d6e1e9; font: italic 400 15.5px/1.5 "Exo 2", var(--sans); text-wrap: pretty; }
 .arc b { font: 600 1.05em/1 var(--show); letter-spacing: .01em; color: color-mix(in srgb, var(--c) 82%, #fff); }
 .vision.earned { margin-top: 20px; max-width: none; font-size: clamp(18px, 1.55vw, 22px); font-weight: 500; color: #fff; }
 
