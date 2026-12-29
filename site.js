@@ -562,15 +562,17 @@
     const MODES = {
       ask: () => {
         setBadge('READ-ONLY · NO CHANGES MADE');
-        const step = (html) => { const li = el('li'); li.innerHTML = html; return li; };
+        const kind = (hue, name, what, such) => { const li = el('li', {}, el('b', { textContent: name }), el('p', { textContent: what }), el('span', { textContent: such })); li.style.setProperty('--c', hue); return li; };
         show(
-          you('Three siblings are dividing an inheritance. How do I make sure only Nora knows the will was changed?'),
+          you('When should something be an actor, and when is it just part of the world?'),
           architect(
-            P('lead', 'Give the secret to Nora, and hide it from everyone else.'),
-            el('ol', { className: 'how-to' },
-              step('<b>Hide the fact.</b> Add <code>hidden_amendment</code> to the will. The referee and your rules can use it, but no seat ever sees it.'),
-              step('<b>Tell Nora.</b> Put it in Nora’s private opening, so one sibling starts out knowing and two don’t.')),
-            P('told', 'After that, it’s Nora’s secret to keep or to share.')
+            P('lead', 'Ask whether it decides anything.'),
+            el('ul', { className: 'kinds' },
+              kind('#ff7a7f', 'Actor', 'Decides and speaks for itself.', 'A commander, a ship’s AI, one voice inside a mind'),
+              kind('#ffc46b', 'Object', 'Is moved, used or damaged, and decides nothing.', 'A pump, a letter, a convoy'),
+              kind('#63e6a1', 'Location', 'Holds everything else.', 'A kitchen, a hillside, a factory floor'),
+              kind('#62adff', 'Polity', 'A whole with facts of its own that others speak for.', 'A nation, a union, a family firm')),
+            P('told', 'The subject doesn’t settle it; what play needs does. One assembly line can be an object a manager repairs, an actor guarding its own output, or a polity whose machines are the actors.')
           ),
           P('note', 'Answered from the authoring guide. Asking never changes your Scenario.')
         );
