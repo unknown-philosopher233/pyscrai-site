@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,400..500&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Michroma&family=Oxanium:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=20261229b">
+  <link rel="stylesheet" href="site.css?v=20261229d">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -94,7 +94,7 @@
           <div class="intro">
             <h2>Endless worlds from any words</h2>
             <p class="m-only short">Tap a glowing phrase to change it.</p>
-            <p>Change any glowing phrase, or write your own. Each one moves the eight dimensions below.</p>
+            <p>Alter any glowing phrase or compose your own, and the eight dimensions below realign.</p>
             <button class="door m-only" type="button" aria-label="Open the full prism"><svg viewBox="0 0 118 88" aria-hidden="true"><use href="#glass"/></svg></button>
           </div>
           <div class="starts" id="starts" role="group" aria-label="Start from a kind of world"></div>
@@ -127,7 +127,7 @@
       <div class="wide">
         <div class="intro">
           <h2>Meet the Architect</h2>
-          <p>An AI co-author that knows your Scenario. Ask it anything, have it propose edits, or hand it a story.</p>
+          <p>An AI co-author fluent in your Scenario. Question it, have it propose edits, or hand it raw prose to structure.</p>
           <p class="m-only short">Your AI co-author. It proposes. You decide.</p>
         </div>
         <div class="desk">
@@ -144,7 +144,7 @@
             <div class="draft" id="draft" aria-live="polite"></div>
           </div>
         </div>
-        <p class="pledge">Your Scenario doesn’t change until you say so.</p>
+        <p class="pledge">Nothing in your Scenario changes without your approval.</p>
         <p class="note">Interactive preview mirroring the live Architect surface. Try switching modes.</p>
       </div>
     </section>
@@ -168,7 +168,7 @@
           </div>
           <div class="dials" id="dials"></div>
         </div>
-        <p class="last">Rules first, models for the rest. Whatever a model proposes is checked against your limits before it counts.</p>
+        <p class="last">Rules first, models for what rules can’t foresee. Every proposal is validated against your limits before it commits.</p>
       </div>
     </section>
 
@@ -212,9 +212,9 @@
           </div>
         </div>
         <div class="facts">
-          <div><h3>Many seats, many truths</h3><p>Each seat, human or AI, works from what it would really know. Every side can receive its own private report of the turn.</p></div>
-          <div><h3>Anyone can be deceived</h3><p>Motives and identities can stay hidden. A seat may know a face but not a name, and what it's told may be a lie.</p></div>
-          <div><h3>Nothing is forgotten</h3><p>Every decision and every state change commits in order. Ask why it fell apart, and the causal trail is there.</p></div>
+          <div><h3>Many seats, many truths</h3><p>Each seat, human or AI, acts only on what it could plausibly know. Every side can receive its own private account of the turn.</p></div>
+          <div><h3>Anyone can be deceived</h3><p>Motives and identities can stay concealed. A seat may recognize a face without a name, and any testimony may be false.</p></div>
+          <div><h3>Nothing is forgotten</h3><p>Every decision and state change commits in sequence. Ask why events unraveled, and the causal trail is intact.</p></div>
         </div>
       </div>
     </section>
@@ -230,7 +230,7 @@
       <div class="shots" id="shots" tabindex="0" role="region" aria-label="Screenshots of the PyScrAi workstation">
         <figure>
           <button type="button" data-full="screenshots/entity.webp"><img src="screenshots/entity-small.webp" srcset="screenshots/entity-small.webp 1200w, screenshots/entity-wide.webp 1472w" sizes="(max-width: 720px) 92vw, 1090px" width="1472" height="828" loading="lazy" decoding="async" alt="The Author workspace open on one character, a company commander: name, type, location, description, a private opening experience, map marker, groups, and switches for acting on its own."></button>
-          <figcaption><strong>Author an entity</strong>Every person, group and thing in a world has its own page: who it is, where it stands, what it privately knows, and whether it acts on its own.</figcaption>
+          <figcaption><strong>Author an entity</strong>Every actor, group and object in a world has its own record: identity, position, private knowledge, and whether it acts autonomously.</figcaption>
         </figure>
         <figure>
           <button type="button" data-full="screenshots/architect.webp"><img src="screenshots/architect-small.webp" srcset="screenshots/architect-small.webp 1200w, screenshots/architect.webp 1917w" sizes="(max-width: 720px) 92vw, 1090px" width="1917" height="995" loading="lazy" decoding="async" alt="The PyScrAi Svelte 5 Architect workspace open on the US_1945 scenario with 74 locations, Ask/Action/Ingest mode tabs, manifest validation tools, and live session controls."></button>
@@ -238,23 +238,23 @@
         </figure>
         <figure>
           <button type="button" data-full="screenshots/world-map.webp"><img src="screenshots/world-map-small.webp" srcset="screenshots/world-map-small.webp 1200w, screenshots/world-map.webp 3200w" sizes="(max-width: 720px) 92vw, 1090px" width="3200" height="1800" loading="lazy" decoding="async" alt="The Author workspace showing a world map with dozens of locations, coloured by which side they lean towards."></button>
-          <figcaption><strong>Picture a whole planet</strong>One way to show a world: a world map, with every place coloured by where it leans. Generate the locations or design each one yourself.</figcaption>
+          <figcaption><strong>Picture a whole planet</strong>One rendering of a world: a global map, each location colored by allegiance. Generate the locations or design each one by hand.</figcaption>
         </figure>
         <figure>
           <button type="button" data-full="screenshots/grid-map.webp"><img src="screenshots/grid-map-small.webp" srcset="screenshots/grid-map-small.webp 1200w, screenshots/grid-map.webp 3200w" sizes="(max-width: 720px) 92vw, 1090px" width="3200" height="1800" loading="lazy" decoding="async" alt="The Author workspace showing a small map of nine linked squares, with units on both sides and an objective in the middle."></button>
-          <figcaption><strong>Or a single field</strong>Another way to show a world: a small grid of linked spaces, each drawn for what happens there. Same workspace, entirely different scale.</figcaption>
+          <figcaption><strong>Or a single field</strong>Another rendering: a compact grid of linked spaces, each drawn for its role. The same workspace at an entirely different scale.</figcaption>
         </figure>
         <figure>
           <button type="button" data-full="screenshots/ingest.webp"><img src="screenshots/ingest-small.webp" srcset="screenshots/ingest-small.webp 1200w, screenshots/ingest.webp 3200w" sizes="(max-width: 720px) 92vw, 1090px" width="3200" height="1800" loading="lazy" decoding="async" alt="The Ingest page with three short paragraphs about siblings settling an estate, and a choice of how to turn them into a scenario."></button>
-          <figcaption><strong>Start from a story</strong>Paste a few paragraphs and Ingest drafts a scenario from them. In the default mode, you confirm the facts before anything is created.</figcaption>
+          <figcaption><strong>Start from a story</strong>Supply a few paragraphs and Ingest drafts a Scenario from them. By default, you confirm the facts before anything is created.</figcaption>
         </figure>
         <figure>
           <button type="button" data-full="screenshots/library.webp"><img src="screenshots/library-small.webp" srcset="screenshots/library-small.webp 1200w, screenshots/library.webp 1512w" sizes="(max-width: 720px) 92vw, 1090px" width="1512" height="686" loading="lazy" decoding="async" alt="Nine cards from the Library, including Rival Claimant, Tactical Commander and Night Crossing Investigation."></button>
-          <figcaption><strong>Reuse what works</strong>Part of the Library: rules, prompts and shared text that one world proves and the next can borrow.</figcaption>
+          <figcaption><strong>Reuse what works</strong>Part of the Library: rules, prompts and shared text, proven in one world and ready for the next.</figcaption>
         </figure>
         <figure>
           <button type="button" data-full="screenshots/seat.webp"><img src="screenshots/seat-small.webp" srcset="screenshots/seat-small.webp 1200w, screenshots/seat.webp 3200w" sizes="(max-width: 720px) 92vw, 1090px" width="3200" height="1800" loading="lazy" decoding="async" alt="A player’s seat in Port Meridian: the opening scene, the mayor’s request with two answers, and the operations the player can choose."></button>
-          <figcaption><strong>Take a seat</strong>Port Meridian, turn one. What you know, who’s in the room, and the mayor waiting for your answer.</figcaption>
+          <figcaption><strong>Take a seat</strong>Port Meridian, turn one. Your private knowledge, the others present, and a mayor awaiting your answer.</figcaption>
         </figure>
       </div>
     </section>
@@ -266,21 +266,21 @@
             <h2>Future Horizon</h2>
             <p class="motto">One engine. Any world.</p>
           </div>
-          <p class="vision">Three siblings dividing a house. A hospital with one bed left. A wolf pack losing its valley. Two superpowers, one ultimatum. Underneath, they're the same: actors, human or not, who want things, can't know everything, and have to live with what they do.</p>
+          <p class="vision">Three siblings dividing an inheritance. A hospital in crisis, one bed left. Two superpowers, one ultimatum. A factory of pure machinery and process. A single human mind, modeled as a society of actors. Underneath, they're the same: actors with drives of their own, limited in knowledge and perception, who feel the consequences of their actions.</p>
         </div>
         <div class="arc">
-          <article style="--c:#ffbe55"><h3>Build it</h3><p>Describe a world and the <b>Architect</b> drafts it with you: the places, the people, what they owe each other and what they're <b>hiding</b>. Cut it as fine as <b>rooms</b> and <b>minutes</b>, or as wide as <b>continents</b> and <b>years</b>. Then draw the line that matters most: what <b>rules</b> decide, what's left to <b>chance</b>, and what an <b>AI referee</b> may judge.</p></article>
-          <article style="--c:#5fe3a4"><h3>Enter it</h3><p><b>Human</b> and <b>AI minds</b> take their seats, each with only a <b>slice</b> of the <b>truth</b>. Give orders in your <b>own words</b>. Crews set out, <b>supplies</b> run down, and rivals act on what they <b>believe</b>, even when they're wrong. Your advisor may <b>disagree</b> with you. Your allies may <b>refuse</b> you.</p></article>
-          <article style="--c:#6fe6ec"><h3>Feel it move</h3><p><b>Quiet months</b> pass in a moment. Then an <b>alarm</b> sounds, a <b>deadline</b> closes in, and the world wants an answer. Pause for a <b>private word</b>, or bring the <b>whole table</b> together and settle it face to face. Or let the world run in <b>real time</b>, and watch a <b>society</b> of AI agents plan, bargain and <b>collide</b> on its own.</p></article>
-          <article style="--c:#77aaff"><h3>Watch it change</h3><p>Call someone <b>nobody wrote</b>, and they pick up, with a <b>life</b> of their <b>own</b>. Rivals close ranks. <b>Promises</b> are kept, or remembered as <b>broken</b>. <b>Alliances</b> redraw the map, and a <b>revolution</b> founds a <b>nation</b> that wasn't there this morning.</p></article>
-          <article style="--c:#b58aff"><h3>Then ask why</h3><p>Follow any <b>moment</b> back to the <b>choice</b> that <b>caused</b> it. <b>Replay</b> it. Return to the <b>turning point</b> and take the <b>other road</b>.</p></article>
+          <article style="--c:#ffbe55"><h3>Build it</h3><p>Describe a world and the <b>Architect</b> drafts it with you: the places, the <b>actors</b>, the <b>obligations</b> between them and the <b>secrets</b> they keep. Resolve it as finely as <b>rooms</b> and <b>minutes</b>, or as broadly as <b>continents</b> and <b>years</b>. Then draw the line that matters most: what the <b>rules</b> determine, what is left to <b>chance</b>, and what an <b>AI referee</b> may adjudicate.</p></article>
+          <article style="--c:#5fe3a4"><h3>Enter it</h3><p><b>Human</b> and <b>AI minds</b> take their seats, each with only a <b>slice</b> of the <b>truth</b>. Command in your <b>own words</b>. Convoys depart, <b>reserves</b> dwindle, machinery wears, and rivals act on their <b>beliefs</b>, even the mistaken ones. Your advisor may <b>dissent</b>. Your allies may <b>refuse</b>.</p></article>
+          <article style="--c:#6fe6ec"><h3>Feel it move</h3><p><b>Quiet months</b> pass in a moment. Then an <b>alarm</b> sounds, a <b>deadline</b> closes in, and the world demands an answer. Pause for a <b>private exchange</b>, or convene the <b>whole table</b> and settle it face to face. Or let the world run in <b>real time</b>, and watch a <b>society</b> of AI agents plan, negotiate and <b>collide</b> on its own.</p></article>
+          <article style="--c:#77aaff"><h3>Watch it change</h3><p>Call someone <b>nobody scripted</b>, and they answer, with a <b>life</b> of their <b>own</b>. One worn <b>bearing</b> halts an entire line. <b>Promises</b> are honored, or remembered as <b>broken</b>. <b>Alliances</b> redraw the map, and a <b>revolution</b> founds a <b>nation</b> that didn't exist this morning.</p></article>
+          <article style="--c:#b58aff"><h3>Then ask why</h3><p>Trace any <b>moment</b> back to the <b>choice</b> that <b>caused</b> it. <b>Replay</b> it. Return to the <b>turning point</b> and take the <b>other path</b>.</p></article>
         </div>
         <p class="vision earned">Every outcome is earned, and <b style="--c:#c4d94e">traceable</b> to a <b style="--c:#c4d94e">choice</b>.</p>
       </div>
     </section>
 
     <section class="end wide" id="build">
-      <h2>What <b class="world-circuit">WORLD</b> <span>will YOU create?</span></h2>
+      <h2>What <b class="world-circuit">WORLD</b> <span>will YOU build?</span></h2>
       <p class="tell">Let us know</p>
       <a class="go" href="mailto:tyler@pyscrai.dev">tyler@pyscrai.dev</a>
       <p class="note m-only">PyScrAi is in active development</p>
@@ -293,6 +293,6 @@
     <header><strong id="viewer-title"></strong><button type="button" id="viewer-close">Close</button></header>
     <div tabindex="0"><img id="viewer-img" alt=""></div>
   </dialog>
-  <script src="site.js?v=20261229b"></script>
+  <script src="site.js?v=20261229d"></script>
 </body>
 </html>

@@ -422,7 +422,7 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 /* The sun comes up between the heading and the opening lines; the arc runs along the top of the five parts */
 .deck .horizon { --sun: max(150vw, 272svh); background-size: var(--sun) auto; background-position: center calc(var(--arc, 226px) - var(--sun) * .183); }
 .deck .dawn { display: flex; gap: 210px; align-items: flex-end; }
-.deck .dawn > * { flex: 1 1 0; }
+.deck .dawn > * { flex: 1 1 0; } .deck .dawn > .vision { flex-grow: 1.14; }
 .deck .dawn .vision { margin-top: 0; text-shadow: 0 0 5px rgba(7, 11, 16, .75), 0 1px 16px #070b10, 0 0 30px #070b10; font-size: 16.5px; line-height: 1.55; }
 .deck .motto { font-size: calc(21px / var(--z, 1)); }
 .deck .arc { grid-template-columns: 1.12fr 1fr 1.1fr .98fr .84fr; margin-top: 64px; }

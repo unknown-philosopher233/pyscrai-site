@@ -132,20 +132,20 @@
   ];
   // One sentence, six phrases. Each phrase carries where it puts the world: [text, { dimension: positions on it }]
   const SAY = [
-    ['Who it is about', '#ffa663', [
+    ['Who or what it is about', '#ffa663', [
       ['A night nurse', { 1: [0] }], ['A harbor pilot', { 1: [0] }], ['A village priest', { 1: [0] }], ['A family of five', { 1: [1] }], ['A crew of thieves', { 1: [1] }], ['A platoon sergeant', { 1: [1] }],
       ['A jury of strangers', { 1: [1] }], ['A plant manager', { 1: [2] }], ['A ship’s computer', { 1: [2] }], ['A union organizer', { 1: [3] }], ['A lab full of AI agents', { 1: [3] }], ['A rival trading house', { 1: [3] }],
-      ['A prime minister', { 1: [4] }], ['A city under siege', { 1: [4] }], ['A rising empire', { 1: [4, 5] }], ['A species nobody has met', { 1: [4, 5] }]]],
+      ['A prime minister', { 1: [4] }], ['An unmanned assembly line', { 1: [2] }], ['A rising empire', { 1: [4, 5] }], ['A species nobody has met', { 1: [4, 5] }], ['The voices of one mind', { 1: [0] }]]],
     ['Where and when', '#63e6a1', [
       ['in one apartment, tonight', { 3: [0, 2] }], ['in a flooded city', { 3: [1, 3] }], ['in Athens, 431 BC', { 3: [1, 2] }], ['in Halifax, 1917', { 3: [1] }], ['in Berlin, 1948', { 3: [1, 2] }], ['in orbit, 2190', { 3: [1, 3] }],
       ['in a mining town, this winter', { 3: [2, 3] }], ['at a power plant, night shift', { 3: [3] }], ['on a trading floor, Monday', { 3: [3] }], ['on a frozen border', { 3: [1] }], ['in a small-town courtroom', { 3: [0, 2] }],
-      ['in a school, last week of term', { 3: [0, 2] }], ['on a generation ship', { 3: [0, 3] }], ['in a kingdom that never existed', { 3: [0, 1] }]]],
+      ['in a school, last week of term', { 3: [0, 2] }], ['on a generation ship', { 3: [0, 3] }], ['in a kingdom that never existed', { 3: [0, 1] }], ['on a factory floor, third shift', { 3: [1, 3] }]]],
     ['What is happening', '#ff7a7f', [
       ['The only bridge is failing', { 0: [2, 4], 5: [1] }], ['The food runs out in nine days', { 0: [2, 3], 5: [1] }], ['The reactor will not cool', { 0: [2, 4], 5: [3] }], ['An old friend wants a favor', { 0: [0], 5: [2] }], ['Someone in the room is lying', { 0: [0, 1], 5: [2] }],
       ['A body has turned up', { 0: [1], 5: [2] }], ['Everyone just got a vote', { 0: [0], 5: [3] }], ['The strike starts tomorrow', { 0: [0, 3], 5: [2] }], ['The market opens in an hour', { 0: [3], 5: [3] }], ['Two heirs claim one crown', { 0: [0, 5], 5: [2] }],
-      ['The signal came from inside', { 0: [1, 5], 5: [1] }], ['The map is wrong', { 0: [1, 4], 5: [0] }], ['The ceasefire ends at noon', { 0: [4, 5], 5: [3] }], ['The fleet is already moving', { 0: [4, 5], 5: [1] }]]],
+      ['The signal came from inside', { 0: [1, 5], 5: [1] }], ['The map is wrong', { 0: [1, 4], 5: [0] }], ['The ceasefire ends at noon', { 0: [4, 5], 5: [3] }], ['The fleet is already moving', { 0: [4, 5], 5: [1] }], ['One bearing is running hot', { 0: [2, 4], 5: [1] }]]],
     ['Who knows what', '#a18dff', [
-      ['nobody else knows yet', { 6: [3] }], ['four people hold the answer', { 6: [3] }], ['no two witnesses agree', { 6: [2, 4] }], ['every report is two days old', { 6: [4] }], ['the best source is guessing', { 6: [2, 4] }],
+      ['nobody else knows yet', { 6: [3] }], ['four people hold the answer', { 6: [3] }], ['no two witnesses agree', { 6: [2, 4] }], ['every report is two days old', { 6: [4] }], ['the sensors disagree', { 6: [2, 4] }],
       ['the other side has its own plan', { 6: [2] }], ['the whole city is watching', { 6: [1] }], ['everybody can see everything', { 6: [0] }]]],
     ['How time moves', '#ffd36e', [
       ['minute by minute', { 2: [2], 4: [1] }], ['hour by hour', { 2: [2], 4: [1] }], ['day by day', { 2: [1], 4: [0, 1] }], ['season by season', { 2: [0], 4: [1] }], ['a year at a time', { 2: [0], 4: [1] }], ['scene by scene', { 2: [2], 4: [2] }],
@@ -155,12 +155,12 @@
   ];
   const STARTS = {
     'Disaster Response': [[0, 1, 0, 3, 1, 1], [1, 3, 0, 0, 0, 2]],
-    'Strategic Command': [[12, 4, 12, 5, 2, 2], [14, 2, 13, 4, 3, 2]],
+    'Strategic Command': [[12, 4, 12, 5, 2, 2], [14, 2, 13, 2, 3, 2]],
     'Social Simulation': [[3, 0, 3, 0, 0, 2], [9, 6, 7, 6, 2, 2], [6, 11, 6, 7, 2, 1]],
     'Interactive Narratives': [[4, 13, 9, 2, 5, 3], [2, 10, 5, 1, 6, 3]],
     'Tactical Engagement': [[5, 9, 11, 5, 0, 0], [5, 9, 12, 3, 1, 1]],
-    'Industrial Operations': [[7, 7, 2, 4, 0, 1], [11, 8, 8, 1, 1, 0]],
-    'Agentic Research': [[10, 12, 10, 1, 6, 2], [15, 5, 11, 0, 3, 3]],
+    'Industrial Operations': [[13, 14, 14, 4, 0, 0], [7, 7, 2, 4, 0, 1], [11, 8, 8, 1, 1, 0]],
+    'Agentic Research': [[16, 0, 4, 5, 6, 2], [10, 12, 10, 1, 6, 2], [15, 5, 11, 0, 3, 3]],
   };
   const box = $('saying'), line = $('sentence'), menu = $('menu'), threads = $('threads'), door = $('door');
   const said = STARTS['Disaster Response'][0].map((n, i) => ({ n, text: SAY[i][2][n][0], at: SAY[i][2][n][1] }));
@@ -459,29 +459,29 @@
   ];
   const DIALS = [
     ['Adjudicative Spectrum', 2, [
-      ['Authored', 'You write every outcome. Identical choices yield identical results.', 'Your rulebook decides.'],
-      ['Assisted', 'Rules stand; a model fills only the gaps you explicitly declare.', 'Your rulebook decides, with a model filling declared gaps.'],
-      ['Bounded generative', 'A referee model proposes outcomes inside explicit limits and budgets.', 'A referee model decides inside your limits.'],
-      ['Open generative', 'A model may introduce novel facts while permissions and protected keys still hold.', 'A model can invent beyond listed facts, inside your permissions.'],
+      ['Authored', 'You write every outcome. Identical choices yield identical results.', 'Your rulebook adjudicates.'],
+      ['Assisted', 'Rules stand; a model fills only the gaps you explicitly declare.', 'Your rulebook adjudicates, with a model filling declared gaps.'],
+      ['Bounded generative', 'A referee model proposes outcomes inside explicit limits and budgets.', 'A referee model adjudicates within your limits.'],
+      ['Open generative', 'A model may introduce novel facts while permissions and protected keys still hold.', 'A model may introduce novel facts within your permissions.'],
     ]],
     ['Commitment Authority', 1, [
       ['Automatic', 'Validated proposals commit immediately without human sign-off.', 'Valid results commit immediately.'],
       ['Policy-gated', 'Proposals commit automatically only inside granted limits and budgets.', 'Auto-commits only within your granted policy envelope.'],
-      ['Human-reviewed', 'Every generated proposal pauses at a Director review card before commit.', 'Nothing generated counts until a person approves it.'],
+      ['Human-reviewed', 'Every generated proposal pauses at a Director review card before commit.', 'Nothing generated takes effect without human approval.'],
     ]],
     ['Continuity', 0, [
-      ['Rules & schedule', 'Clocks, triggers, and deterministic rules advance the world offstage.', 'Offstage, clocks and rules keep the world moving.'],
+      ['Rules & schedule', 'Clocks, triggers, and deterministic rules advance the world offstage.', 'Offstage, clocks and rules advance the world.'],
       ['Model-advanced', 'At turn boundaries, a continuity model advances offstage threads within bounds.', 'Offstage, a bounded model advances the world between turns.'],
     ]],
     ['Scheduling Strategy', 2, [
       ['Standard sequential', 'Seats act in a fixed round-robin order.', 'Seats take turns in fixed order.'],
-      ['Reactive sequential', 'Events and floor queues decide who acts next.', 'Whoever has reason to act takes the floor next.'],
-      ['Simultaneous', 'Every side submits orders in secret; everything resolves together.', 'Everyone decides in secret and moves land at once.'],
+      ['Reactive sequential', 'Events and floor queues decide who acts next.', 'Events determine who acts next.'],
+      ['Simultaneous', 'Every side submits orders in secret; everything resolves together.', 'Orders are submitted in secret and resolve together.'],
     ]],
     ['Seats', 2, [
-      ['People', 'Human participants hold every Actor, Director, and Observer seat.', 'People hold every seat.'],
+      ['People', 'Human participants hold every Actor, Director, and Observer seat.', 'Humans hold every seat.'],
       ['AI models', 'Autonomous models fill the seats while you observe and inspect.', 'AI models hold every seat.'],
-      ['Both', 'Human and AI participants share the same table under identical rules.', 'People and AI models share the table under the same rules.'],
+      ['Both', 'Human and AI participants share the same table under identical rules.', 'Humans and AI act under identical rules.'],
     ]],
   ];
 
