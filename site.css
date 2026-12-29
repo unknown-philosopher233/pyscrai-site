@@ -318,7 +318,14 @@ blockquote { font: 500 20px/1.36 var(--show); color: #f2f7fa; }
 .horizon { padding-top: 410px; background: url(art/horizon.webp) center top / max(100%, 1500px) auto no-repeat; }
 .vision { text-wrap: pretty; max-width: 860px; margin-top: 18px; font: 400 clamp(17px, 1.4vw, 20px)/1.6 var(--sans); color: #e4edf4; text-shadow: 0 1px 14px #070b10; }
 .vision b { font: 600 1.07em/1 var(--show); letter-spacing: .015em; color: color-mix(in srgb, var(--c) 88%, #fff); text-shadow: 0 1px 14px #070b10, 0 0 20px color-mix(in srgb, var(--c) 40%, transparent); }
-.vision + .vision { margin-top: 14px; font-size: clamp(18px, 1.55vw, 22px); font-weight: 500; color: #fff; }
+.motto { margin-top: 10px; font: 500 21px/1.3 var(--show); color: #fff; }
+/* Five parts under the horizon line, each lit in the colour the arc has above it */
+.arc { display: grid; gap: 12px; margin-top: 28px; }
+.arc article { padding: 16px 16px 18px; border: 1px solid color-mix(in srgb, var(--c) 26%, transparent); border-top: 2px solid var(--c); border-radius: 3px 3px 8px 8px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 13%, rgba(8, 13, 20, .86)), rgba(8, 13, 20, .86) 96px); box-shadow: 0 -10px 34px -16px var(--c); }
+.arc h3 { margin-bottom: 9px; font-size: 20px; color: color-mix(in srgb, var(--c) 82%, #fff); text-shadow: 0 0 18px color-mix(in srgb, var(--c) 50%, transparent); }
+.arc p { color: #d6e1e9; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.arc b { font: 600 1.05em/1 var(--show); letter-spacing: .01em; color: color-mix(in srgb, var(--c) 82%, #fff); }
+.vision.earned { margin-top: 20px; max-width: none; font-size: clamp(18px, 1.55vw, 22px); font-weight: 500; color: #fff; }
 
 .end { padding-top: 90px; padding-bottom: 90px; text-align: center; background: #070b10 url(art/build-wide.webp) center 54% / cover no-repeat; }
 .end h2 { margin: 0 auto 38px; font-size: clamp(24px, 3.8vw, 62px); line-height: 1.25; }
@@ -412,7 +419,14 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 .deck .work .steps { margin-bottom: 20px; }
 .deck .shots { flex: none; }
 .deck .shots figure { flex-basis: min(86vw, calc((100svh - 340px) * 1.7778)); }
-.deck .horizon { padding-top: 46svh; background-size: max(100vw, 240svh) auto; }
+/* The sun comes up between the heading and the opening lines; the arc runs along the top of the five parts */
+.deck .horizon { --sun: max(150vw, 272svh); background-size: var(--sun) auto; background-position: center calc(var(--arc, 226px) - var(--sun) * .183); }
+.deck .dawn { display: flex; gap: 210px; align-items: flex-end; }
+.deck .dawn > * { flex: 1 1 0; }
+.deck .dawn .vision { margin-top: 0; text-shadow: 0 0 5px rgba(7, 11, 16, .75), 0 1px 16px #070b10, 0 0 30px #070b10; font-size: 16.5px; line-height: 1.55; }
+.deck .motto { font-size: calc(21px / var(--z, 1)); }
+.deck .arc { grid-template-columns: 1.12fr 1fr 1.1fr .98fr .84fr; margin-top: 64px; }
+.deck .earned { text-align: center; }
 .deck .end { height: 100svh; padding: 68px 24px 0; display: grid; place-content: center; justify-items: center; }
 
 /* Parts that only one size shows */
@@ -440,7 +454,7 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
   .dial { grid-template-columns: 1fr; gap: 8px; }
   .head { display: block; } .steps { display: none; }
   .shots { gap: 14px; } .shots figure { flex-basis: 88%; }
-  .horizon { padding-top: 210px; background-size: 900px auto; }
+  .horizon { padding-top: 190px; background-size: 850px auto; }
 }
 
 /* Phones and small tablets: every section one tap away, the sentence large, its choices in a sheet at the bottom */
@@ -561,6 +575,7 @@ html.slides, .slides body { height: 100%; overflow: hidden; }
 .slides .console { display: flex; flex-direction: column; flex: 1 0 auto; align-items: stretch; gap: 11px; }
 /* Authority: two levers are enough to see the contract change; the kinds of run set the rest */
 .slides .dial:nth-child(n + 3) { display: none; }
+@media (min-height: 760px), (min-width: 480px) and (min-height: 700px) { .slides .dial:nth-child(3) { display: flex; } }
 .slides .dials { order: 1; flex: 1 0 auto; grid-auto-rows: 1fr; gap: 7px; }
 .slides .dial { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0; border: 0; background: none; }
 .slides .dial h3 { font-size: 13.5px; line-height: 1.2; color: var(--soft); }
@@ -595,9 +610,12 @@ html.slides, .slides body { height: 100%; overflow: hidden; }
 .slides .work .intro p:not(.short) { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; }
 .slides .work .intro { margin-bottom: 20px; }
 .slides .shots { flex: none; padding-bottom: 8px; }
-.slides .horizon { background-size: auto 62%; }
-.slides .horizon > .wide { justify-content: flex-end; padding-bottom: 26px; }
+/* The one section that is taller than the screen: it scrolls freely until its end, then the next one snaps in */
+.slides main > .horizon { height: auto; min-height: 100%; padding-top: 190px; background-size: max(100%, 850px) auto; }
+.slides .motto { margin-top: 5px; font-size: 18px; }
 .slides .vision { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+.slides .arc { margin-top: 22px; }
+.slides .earned { margin: 22px 0 14px; font-size: 18px; }
 @media (max-aspect-ratio: 4/5) { .end { background-image: url(art/build-tall.webp); background-position: center 46%; } }
 .slides .end { display: grid; place-content: center; justify-items: center; padding: 0 var(--gut); }
 .slides .end h2 { margin-bottom: 30px; font-size: clamp(23px, 7vw, 44px); }

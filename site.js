@@ -19,11 +19,14 @@
     if (!deck() && !slides()) return;
     for (const p of panels) {
       if (!p.classList.contains('fit')) continue;
-      let z = slides() ? clamp(Math.min(innerWidth / 430, innerHeight / 780), 1, 1.4) : Math.min(p.id === 'horizon' ? 1 : 1.28, innerWidth / 1220);
+      let z = slides() ? clamp(Math.min(innerWidth / 430, innerHeight / 780), 1, 1.4) : Math.min(1.28, innerWidth / 1220);
       const least = slides() ? .82 : .5, over = () => p.scrollHeight > p.clientHeight + 1;
       p.classList.remove('over');
       do { p.style.setProperty('--z', z.toFixed(2)); z -= .03; } while (z > least && over());
       p.classList.toggle('over', slides() && over());
+      // The Horizon's arc runs just under its opening lines, wherever they end on this screen
+      const dawn = deck() && p.querySelector('.dawn');
+      if (dawn) p.style.setProperty('--arc', Math.round(dawn.getBoundingClientRect().bottom - p.getBoundingClientRect().top + 14) + 'px');
     }
   };
   const here = () => Math.min(panels.length - 1, Math.round(scrollY / innerHeight));
