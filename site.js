@@ -116,7 +116,7 @@
   let moved = false;
   for (const x of ['wheel', 'keydown', 'pointerdown', 'touchstart']) addEventListener(x, () => { moved = true; }, { passive: true, once: true });
   landed(); addEventListener('load', landed); document.fonts?.ready.then(landed);
-  for (const id of ['fate', 'draft']) { const n = $(id), p = n.closest('section'); new MutationObserver(() => { if (deck() && p.scrollHeight > p.clientHeight + 1) fit(); }).observe(n, { childList: true }); }
+  for (const id of ['fate', 'draft']) { const n = $(id), p = n.closest('section'); new MutationObserver(() => { if ((deck() || slides()) && p.scrollHeight > p.clientHeight + 1) fit(); }).observe(n, { childList: true }); }
 
 
   // ---- #2: The Scenario Prism: a world in a sentence -----------------------------------
@@ -366,7 +366,7 @@
     hold: {
       order: [
         ['cost', 'Seventy seconds of silence. Then the tracks vanish.'],
-        ['who', 'Colonel Reyes // Red Line'],
+        ['who', 'Colonel Reyes'],
         ['q', '“Sunlight on high cloud. You were right, and you had no proof to back it. Command wants you in front of a board by morning.”'],
         ['turn', 'Because hidden conditions can be drawn fresh per Session, holding fire on the next run could cost you a city.'],
       ],
@@ -404,10 +404,10 @@
         ['cost', 'Say it in plain English. The runtime handles the rest.'],
         ['turn', 'Example order: “Stall Command for thirty seconds and patch in the northern over-the-horizon radar directly.”'],
         ['ol', [
-          ['Parsed.', 'The runtime maps your intent against authored Operations and preconditions.'],
-          ['Adjudicated.', 'If no preset matches, the referee rules on it as a novel attempt, asks for clarification, or denies it—per your policy.'],
-          ['Bounded.', 'Every proposed state write is validated against protected keys and budgets before commit.'],
-          ['Recorded.', 'Approved deltas commit to the world log and trigger private reactions across seats.'],
+          ['Parsed.', 'Your intent is mapped to the Operations the author allows.'],
+          ['Adjudicated.', 'With no match, the referee rules on it, asks for clarity, or denies it.'],
+          ['Bounded.', 'Every change is validated against protected keys and budgets.'],
+          ['Recorded.', 'Approved changes commit, and other seats react in private.'],
         ]],
       ],
       state: [
@@ -457,36 +457,38 @@
     { name: 'Human-in-the-Loop', values: [2, 2, 1, 1, 2] },
     { name: 'Open Sandbox', values: [3, 0, 1, 1, 1] },
   ];
+  const HUES = ['#ff7a7f', '#ffc46b', '#63e6a1', '#62adff', '#b08dff'];
+  // In each statement, the words in brackets are the ones that change with the lever
   const DIALS = [
     ['Adjudicative Spectrum', 2, [
-      ['Authored', 'You write every outcome. Identical choices yield identical results.', 'Your rulebook adjudicates.'],
-      ['Assisted', 'Rules stand; a model fills only the gaps you explicitly declare.', 'Your rulebook adjudicates, with a model filling declared gaps.'],
-      ['Bounded generative', 'A referee model proposes outcomes inside explicit limits and budgets.', 'A referee model adjudicates within your limits.'],
-      ['Open generative', 'A model may introduce novel facts while permissions and protected keys still hold.', 'A model may introduce novel facts within your permissions.'],
+      ['Authored', 'You write every outcome. Identical choices yield identical results.', 'Your [rulebook] adjudicates.'],
+      ['Assisted', 'Rules stand; a model fills only the gaps you explicitly declare.', 'Your [rulebook] adjudicates, with a [model] filling [declared gaps].'],
+      ['Bounded generative', 'A referee model proposes outcomes inside explicit limits and budgets.', 'A [referee model] adjudicates [within your limits].'],
+      ['Open generative', 'A model may introduce novel facts while permissions and protected keys still hold.', 'A [model] may introduce [novel facts] within your permissions.'],
     ]],
     ['Commitment Authority', 1, [
-      ['Automatic', 'Validated proposals commit immediately without human sign-off.', 'Valid results commit immediately.'],
-      ['Policy-gated', 'Proposals commit automatically only inside granted limits and budgets.', 'Auto-commits only within your granted policy envelope.'],
-      ['Human-reviewed', 'Every generated proposal pauses at a Director review card before commit.', 'Nothing generated takes effect without human approval.'],
+      ['Automatic', 'Validated proposals commit immediately without human sign-off.', 'Valid results commit [immediately].'],
+      ['Policy-gated', 'Proposals commit automatically only inside granted limits and budgets.', '[Auto-commits] only within your granted [policy envelope].'],
+      ['Human-reviewed', 'Every generated proposal pauses at a Director review card before commit.', 'Nothing generated takes effect without [human approval].'],
     ]],
     ['Continuity', 0, [
-      ['Rules & schedule', 'Clocks, triggers, and deterministic rules advance the world offstage.', 'Offstage, clocks and rules advance the world.'],
-      ['Model-advanced', 'At turn boundaries, a continuity model advances offstage threads within bounds.', 'Offstage, a bounded model advances the world between turns.'],
+      ['Rules & schedule', 'Clocks, triggers, and deterministic rules advance the world offstage.', 'Offstage, [clocks] and [rules] advance the world.'],
+      ['Model-advanced', 'At turn boundaries, a continuity model advances offstage threads within bounds.', 'Offstage, a [bounded model] advances the world between turns.'],
     ]],
     ['Scheduling Strategy', 2, [
-      ['Standard sequential', 'Seats act in a fixed round-robin order.', 'Seats take turns in fixed order.'],
-      ['Reactive sequential', 'Events and floor queues decide who acts next.', 'Events determine who acts next.'],
-      ['Simultaneous', 'Every side submits orders in secret; everything resolves together.', 'Orders are submitted in secret and resolve together.'],
+      ['Standard sequential', 'Seats act in a fixed round-robin order.', 'Seats take turns in [fixed order].'],
+      ['Reactive sequential', 'Events and floor queues decide who acts next.', '[Events] determine who acts next.'],
+      ['Simultaneous', 'Every side submits orders in secret; everything resolves together.', 'Orders are submitted [in secret] and resolve [together].'],
     ]],
     ['Seats', 2, [
-      ['People', 'Human participants hold every Actor, Director, and Observer seat.', 'Humans hold every seat.'],
-      ['AI models', 'Autonomous models fill the seats while you observe and inspect.', 'AI models hold every seat.'],
-      ['Both', 'Human and AI participants share the same table under identical rules.', 'Humans and AI act under identical rules.'],
+      ['People', 'Human participants hold every Actor, Director, and Observer seat.', '[Humans] hold every seat.'],
+      ['AI models', 'Autonomous models fill the seats while you observe and inspect.', '[AI models] hold every seat.'],
+      ['Both', 'Human and AI participants share the same table under identical rules.', '[Humans] and [AI] act under identical rules.'],
     ]],
   ];
 
   const state = [...PROFILES[1].values];
-  const dialRows = [], dialNotes = [];
+  const dialRows = [], dialNotes = []; let stated = [];
 
   const renderContract = (hintText) => {
     const match = PROFILES.find((p) => p.values.every((v, idx) => v === state[idx]));
@@ -495,14 +497,17 @@
 
     const adjLabel = DIALS[0][2][state[0]][0];
     const gateLabel = state[0] === 0 ? 'Deterministic (no gate)' : DIALS[1][2][state[1]][0];
+    const hue = (i, textContent, className = '') => { const b = el('b', { textContent, className }); b.style.setProperty('--c', HUES[i]); return b; };
     const steps = [
-      ['01 · Seats', DIALS[4][2][state[4]][0]],
-      ['02 · Scheduling', DIALS[3][2][state[3]][0]],
-      ['03 · Adjudication & Gate', `${adjLabel} → ${gateLabel}`],
-      ['04 · Continuity', DIALS[2][2][state[2]][0]],
+      ['01 · Seats', hue(4, DIALS[4][2][state[4]][0])],
+      ['02 · Scheduling', hue(3, DIALS[3][2][state[3]][0])],
+      ['03 · Adjudication & Gate', hue(0, adjLabel), ' → ', hue(1, gateLabel)],
+      ['04 · Continuity', hue(2, DIALS[2][2][state[2]][0])],
     ];
-    $('pipeline').replaceChildren(...steps.map(([k, v]) => el('li', {}, el('span', { className: 'step-label', textContent: k }), el('span', { className: 'step-val', textContent: v }))));
-    $('verdict').textContent = DIALS.map((d, i) => i === 1 && state[0] === 0 ? 'Nothing is generated, so nothing waits for review.' : d[2][state[i]][2]).join(' ');
+    $('pipeline').replaceChildren(...steps.map(([k, ...v]) => el('li', {}, el('span', { className: 'step-label', textContent: k }), el('span', { className: 'step-val' }, ...v))));
+    const lines = DIALS.map((d, i) => i === 1 && state[0] === 0 ? 'Nothing is generated, so [nothing waits] for review.' : d[2][state[i]][2]);
+    $('verdict').replaceChildren(...lines.flatMap((line, i) => [...line.split(/[[\]]/).map((part, n) => n % 2 ? hue(i, part, stated[i] && stated[i] !== line ? 'new' : '') : part), ' ']));
+    stated = lines;
     if (hintText) $('dial-detail').textContent = hintText;
     dialNotes.forEach((n, i) => { n.textContent = DIALS[i][2][state[i]][1]; });
   };
@@ -536,7 +541,8 @@
     });
     dialRows.push(seg);
     dialNotes.push(el('p', { className: 'dial-note m-only' }));
-    $('dials').append(el('div', { className: 'dial' }, el('h3', { textContent: name }), seg, dialNotes[i]));
+    const dial = el('div', { className: 'dial' }, el('h3', { textContent: name }), seg, dialNotes[i]); dial.style.setProperty('--c', HUES[i]);
+    $('dials').append(dial);
   });
   renderContract('Hover or toggle any lever to inspect what it enforces on the runtime.');
 
@@ -546,6 +552,9 @@
     const P = (className, textContent) => el('p', { className, textContent });
     const B = (textContent, className, fn) => { const b = el('button', { type: 'button', textContent, className }); b.addEventListener('click', fn); return b; };
     const show = (...n) => box.replaceChildren(...n);
+    // Two voices: the visitor on the right, the Architect on the left
+    const you = (text) => el('div', { className: 'msg you' }, P('from', 'You'), P('said', text));
+    const architect = (...n) => el('div', { className: 'msg bot' }, P('from', 'Architect'), ...n);
     const settle = (row, text, again) => { row.replaceWith(P('done', text), el('div', { className: 'row' }, B('Reset preview', '', again))); };
 
     const setBadge = (text, cls = '') => { badge.textContent = text; badge.className = 'mode-badge' + (cls ? ' ' + cls : ''); };
@@ -553,15 +562,17 @@
     const MODES = {
       ask: () => {
         setBadge('READ-ONLY · NO CHANGES MADE');
-        const ans1 = el('p', { className: 'told' });
-        ans1.innerHTML = 'Make it an <strong>object</strong> if it only carries out orders—every model-played actor costs an LLM call each turn. Keep changing facts out of prose descriptions and store them as attributes instead.';
-        const ans2 = el('p', { className: 'told' });
-        ans2.innerHTML = 'To hide a fact from players in play, prefix its attribute key with <code>_</code> or <code>hidden_</code> (for example <code>hidden_hull_damage</code>). The referee and your rules still read it, while seats cannot.';
+        const step = (html) => { const li = el('li'); li.innerHTML = html; return li; };
         show(
-          P('said', '“Should a patrol unit be an actor or an object—and how do I hide its damaged hull from the other side?”'),
-          ans1,
-          ans2,
-          P('note', 'Grounded in PyScrAi’s authoring ontology. Ask never mutates your Scenario manifest.')
+          you('Three siblings are dividing an inheritance. How do I make sure only Nora knows the will was changed?'),
+          architect(
+            P('lead', 'Give the secret to Nora, and hide it from everyone else.'),
+            el('ol', { className: 'how-to' },
+              step('<b>Hide the fact.</b> Add <code>hidden_amendment</code> to the will. The referee and your rules can use it, but no seat ever sees it.'),
+              step('<b>Tell Nora.</b> Put it in Nora’s private opening, so one sibling starts out knowing and two don’t.')),
+            P('told', 'After that, it’s Nora’s secret to keep or to share.')
+          ),
+          P('note', 'Answered from the authoring guide. Asking never changes your Scenario.')
         );
       },
       action: () => {
@@ -582,9 +593,8 @@
           row
         );
         show(
-          P('said', '“Knock out the coastal substation at 02:00 and make the harbor master’s backup generator the only live comms hub.”'),
-          P('told', 'Staged a validated diff against your active draft. Review and approve to commit:'),
-          card
+          you('Knock out the coastal substation at 02:00, and make the harbor master’s backup generator the only live comms hub.'),
+          architect(P('told', 'Staged a validated diff against your active draft. Review and approve to commit:'), card)
         );
       },
       ingest: () => {
@@ -599,13 +609,14 @@
         make.disabled = true;
         const row = el('div', { className: 'row' }, make);
         show(
-          P('said', '“A generation ship 80 years from landfall discovers its navigation AI has been quietly altering course while rival factions maneuver for control of the bridge.”'),
+          you('A generation ship 80 years from landfall discovers its navigation AI has been quietly altering course while rival factions maneuver for control of the bridge.'),
+          architect(
           el('div', { className: 'ingest-chips' }, el('span', { textContent: '4 FACTIONS' }), el('span', { textContent: '6 SHIP SECTORS' }), el('span', { textContent: '2 HIDDEN CLOCKS' })),
           el('ul', { className: 'facts-list' }, ...facts.map(([t, q]) => el('li', {},
             el('div', {}, el('strong', { textContent: t }), el('q', { textContent: q })),
             B('Confirm', '', (e) => { const b = e.currentTarget; if (b.classList.contains('ok')) return; b.classList.add('ok'); b.textContent = 'Confirmed'; if (!--left) make.disabled = false; })
           ))),
-          row
+          row)
         );
       },
     };
