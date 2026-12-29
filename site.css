@@ -421,6 +421,14 @@ html.deck { scroll-padding-top: 0; scrollbar-width: none; }
 .deck .last, .deck .pledge { font-size: calc(18px / var(--z, 1)); }
 .deck .fit .note { font-size: calc(13.5px / var(--z, 1)); }
 .deck .fit > .wide { zoom: var(--z, 1); margin-top: auto; margin-bottom: auto; padding-left: calc(var(--gut) / var(--z, 1)); padding-right: calc(var(--gut) / var(--z, 1)); }
+/* Authority on a computer: small labels on top, so the selectors get the full width and fill the height beside the contract */
+.deck .console { grid-template-columns: 384px minmax(0, 1fr); gap: 28px; align-items: stretch; }
+.deck .contract { padding: 18px 22px; } .deck .contract-head { padding-bottom: 11px; } .deck .pipeline { gap: 6px; margin: 12px 0; }
+.deck .pipeline li { padding: 8px 12px; } .deck .pipeline .step-label { letter-spacing: .02em; }
+.deck .dials { grid-auto-rows: 1fr; gap: 9px; }
+.deck .dial { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 6px; align-items: stretch; padding: 8px 12px 11px; }
+.deck .dial h3 { font-size: 13.5px; letter-spacing: .02em; }
+.deck .dial button { min-height: 54px; padding: 8px 10px; font-size: 17px; }
 .deck .hero { --hh: 100svh; }
 /* The opening picture starts under the bar, so the text covers less of the city */
 .deck .stage { top: calc(68px + (var(--hh) - 68px - max(56.25vw, var(--hh))) * .2); transform: translate(-50%, 0); }
